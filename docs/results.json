@@ -1,6 +1,234 @@
 {
  "days": [
   {
+   "date": "2026-11-30",
+   "source": "live",
+   "side": "LONG",
+   "nifty_move_pct": 0.87,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "LODHA",
+      "entry": 1299.0,
+      "passed": 11,
+      "move_pct": 3.77,
+      "sl": 1259.8,
+      "t1": 1377.4,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 2.04,
+      "event": "no"
+     },
+     {
+      "symbol": "OBEROIRLTY",
+      "entry": 1952.9,
+      "passed": 11,
+      "move_pct": 3.37,
+      "sl": 1896.0,
+      "t1": 2066.7,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.97,
+      "event": "no"
+     },
+     {
+      "symbol": "DMART",
+      "entry": 3594.9,
+      "passed": 10,
+      "move_pct": 1.51,
+      "sl": 3542.4,
+      "t1": 3699.9,
+      "failed": [
+       "previous week high",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.06,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "VMM",
+      "entry": 98.12,
+      "passed": 9,
+      "move_pct": 2.05,
+      "sl": 96.54,
+      "t1": 101.28,
+      "failed": [
+       "VWAP distance 0.5%",
+       "RSI limit",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.07,
+      "event": "no"
+     },
+     {
+      "symbol": "PIIND",
+      "entry": 1637.0,
+      "passed": 10,
+      "move_pct": 1.93,
+      "sl": 1593.9,
+      "t1": 1723.2,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.35,
+      "event": "no"
+     },
+     {
+      "symbol": "TRENT",
+      "entry": 3335.7,
+      "passed": 11,
+      "move_pct": 1.92,
+      "sl": 3294.9,
+      "t1": 3417.3,
+      "failed": [
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.07,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "TRENT",
+      "entry": 3335.7,
+      "passed": 11,
+      "move_pct": 1.92,
+      "sl": 3294.9,
+      "t1": 3417.3,
+      "failed": [
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.07,
+      "event": "no"
+     },
+     {
+      "symbol": "PIIND",
+      "entry": 1637.0,
+      "passed": 10,
+      "move_pct": 1.93,
+      "sl": 1593.9,
+      "t1": 1723.2,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.35,
+      "event": "no"
+     },
+     {
+      "symbol": "PREMIERENE",
+      "entry": 825.0,
+      "passed": 11,
+      "move_pct": 1.66,
+      "sl": 812.2,
+      "t1": 850.6,
+      "failed": [
+       "sector strength 1%",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.38,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [
+     {
+      "symbol": "GODFRYPHLP",
+      "side": "LONG",
+      "entry": 1954.8,
+      "passed": 12,
+      "move_pct": 8.78,
+      "sl": 1831.6,
+      "t1": 2201.2,
+      "return_pct": null
+     },
+     {
+      "symbol": "ENRIN",
+      "side": "LONG",
+      "entry": 3307.5,
+      "passed": 12,
+      "move_pct": 6.62,
+      "sl": 3208.7,
+      "t1": 3505.1,
+      "return_pct": null
+     },
+     {
+      "symbol": "FORCEMOT",
+      "side": "LONG",
+      "entry": 21273.0,
+      "passed": 12,
+      "move_pct": 5.42,
+      "sl": 20465.0,
+      "t1": 22889.0,
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "SYRMA",
+      "side": "LONG",
+      "entry": 1579.9,
+      "passed": 12,
+      "move_pct": 5.19,
+      "sl": 1513.8,
+      "t1": 1712.1,
+      "failed": []
+     },
+     {
+      "symbol": "APLAPOLLO",
+      "side": "LONG",
+      "entry": 1583.8,
+      "passed": 11,
+      "move_pct": 4.92,
+      "sl": 1542.2,
+      "t1": 1667.0,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "BOSCHLTD",
+      "side": "LONG",
+      "entry": 50600.0,
+      "passed": 10,
+      "move_pct": 2.91,
+      "sl": 49695.0,
+      "t1": 52410.0,
+      "failed": [
+       "EMA20 distance 3%",
+       "move 3%"
+      ]
+     }
+    ],
+    "no_pick": false
+   }
+  },
+  {
    "date": "2026-11-27",
    "source": "live",
    "side": "SHORT",
@@ -2907,7 +3135,7 @@
  ],
  "scoreboard": {
   "rj": {
-   "days": 16,
+   "days": 17,
    "picks": 17,
    "scored": 17,
    "positive": 9,
@@ -2915,7 +3143,7 @@
    "avg_return": 0.15
   },
   "claude": {
-   "days": 16,
+   "days": 17,
    "picks": 18,
    "scored": 18,
    "positive": 15,
@@ -2923,7 +3151,7 @@
    "avg_return": 1.26
   },
   "trend": {
-   "days": 16,
+   "days": 17,
    "picks": 7,
    "scored": 7,
    "positive": 6,
@@ -2931,13 +3159,13 @@
    "avg_return": 2.06
   },
   "strict": {
-   "days": 4,
-   "picks": 8,
+   "days": 5,
+   "picks": 11,
    "scored": 8,
    "positive": 4,
    "pct_positive": 50.0,
    "avg_return": 0.94
   }
  },
- "updated_at": "2026-11-28T00:54:36+05:30"
+ "updated_at": "2026-11-30T09:50:48+05:30"
 }
