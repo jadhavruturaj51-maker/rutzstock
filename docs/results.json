@@ -1,6 +1,216 @@
 {
  "days": [
   {
+   "date": "2026-12-01",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.59,
+   "rj": {
+    "picks": [
+     {
+      "symbol": "ADANIPOWER",
+      "entry": 200.49,
+      "passed": 12,
+      "move_pct": -0.35,
+      "sl": 204.3,
+      "t1": 192.87,
+      "oi": "pass",
+      "oi_chg_pct": 0.7,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "ADANIGREEN",
+      "entry": 1222.3,
+      "passed": 11,
+      "move_pct": -4.12,
+      "sl": 1269.8,
+      "t1": 1127.3,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 3.15,
+      "event": "no"
+     },
+     {
+      "symbol": "ADANIENSOL",
+      "entry": 1285.0,
+      "passed": 11,
+      "move_pct": -3.3,
+      "sl": 1327.9,
+      "t1": 1199.2,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.19,
+      "event": "no"
+     },
+     {
+      "symbol": "UNITDSPR",
+      "entry": 1456.3,
+      "passed": 10,
+      "move_pct": -1.27,
+      "sl": 1478.4,
+      "t1": 1412.1,
+      "failed": [
+       "opening range",
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.32,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "COROMANDEL",
+      "entry": 1948.2,
+      "passed": 11,
+      "move_pct": -2.1,
+      "sl": 1995.3,
+      "t1": 1854.0,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.24,
+      "event": "no"
+     },
+     {
+      "symbol": "ADANIPOWER",
+      "entry": 200.49,
+      "passed": 11,
+      "move_pct": -0.35,
+      "sl": 204.3,
+      "t1": 192.87,
+      "failed": [
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.7,
+      "event": "no"
+     },
+     {
+      "symbol": "ADANIENT",
+      "entry": 2626.6,
+      "passed": 11,
+      "move_pct": -0.47,
+      "sl": 2684.0,
+      "t1": 2511.8,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.46,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "COROMANDEL",
+      "entry": 1948.2,
+      "passed": 11,
+      "move_pct": -2.1,
+      "sl": 1995.3,
+      "t1": 1854.0,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.24,
+      "event": "no"
+     },
+     {
+      "symbol": "ADANIENT",
+      "entry": 2626.6,
+      "passed": 11,
+      "move_pct": -0.47,
+      "sl": 2684.0,
+      "t1": 2511.8,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.46,
+      "event": "no"
+     },
+     {
+      "symbol": "ADANIPOWER",
+      "entry": 200.49,
+      "passed": 11,
+      "move_pct": -0.35,
+      "sl": 204.3,
+      "t1": 192.87,
+      "failed": [
+       "move band 0.8-2.0%",
+       "VWAP distance 0.5%",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.7,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "ADANIGREEN",
+      "side": "SHORT",
+      "entry": 1222.3,
+      "passed": 11,
+      "move_pct": -4.12,
+      "sl": 1269.8,
+      "t1": 1127.3,
+      "failed": [
+       "5m body"
+      ]
+     },
+     {
+      "symbol": "ADANIENSOL",
+      "side": "SHORT",
+      "entry": 1285.0,
+      "passed": 11,
+      "move_pct": -3.3,
+      "sl": 1327.9,
+      "t1": 1199.2,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "TMPV",
+      "side": "LONG",
+      "entry": 272.9,
+      "passed": 11,
+      "move_pct": 4.62,
+      "sl": 265.7,
+      "t1": 287.3,
+      "failed": [
+       "volume 3x"
+      ]
+     }
+    ],
+    "no_pick": true
+   }
+  },
+  {
    "date": "2026-11-30",
    "source": "live",
    "side": "LONG",
@@ -3138,15 +3348,15 @@
  ],
  "scoreboard": {
   "rj": {
-   "days": 17,
-   "picks": 17,
+   "days": 18,
+   "picks": 18,
    "scored": 17,
    "positive": 9,
    "pct_positive": 52.9,
    "avg_return": 0.15
   },
   "claude": {
-   "days": 17,
+   "days": 18,
    "picks": 18,
    "scored": 18,
    "positive": 15,
@@ -3154,7 +3364,7 @@
    "avg_return": 1.26
   },
   "trend": {
-   "days": 17,
+   "days": 18,
    "picks": 7,
    "scored": 7,
    "positive": 6,
@@ -3162,7 +3372,7 @@
    "avg_return": 2.06
   },
   "strict": {
-   "days": 5,
+   "days": 6,
    "picks": 11,
    "scored": 11,
    "positive": 5,
@@ -3170,5 +3380,5 @@
    "avg_return": 0.49
   }
  },
- "updated_at": "2026-11-30T11:24:58+05:30"
+ "updated_at": "2026-12-01T09:50:34+05:30"
 }
