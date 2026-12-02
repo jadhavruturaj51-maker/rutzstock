@@ -1,6 +1,200 @@
 {
  "days": [
   {
+   "date": "2026-12-02",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.93,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "IOC",
+      "entry": 141.05,
+      "passed": 11,
+      "move_pct": -1.3,
+      "sl": 143.23,
+      "t1": 136.69,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.33,
+      "event": "no"
+     },
+     {
+      "symbol": "RELIANCE",
+      "entry": 1343.1,
+      "passed": 11,
+      "move_pct": -1.9,
+      "sl": 1368.0,
+      "t1": 1293.3,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.43,
+      "event": "no"
+     },
+     {
+      "symbol": "HINDPETRO",
+      "entry": 373.0,
+      "passed": 11,
+      "move_pct": -2.84,
+      "sl": 380.5,
+      "t1": 358.0,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.96,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "RELIANCE",
+      "entry": 1343.1,
+      "passed": 11,
+      "move_pct": -1.9,
+      "sl": 1368.0,
+      "t1": 1293.3,
+      "failed": [
+       "RSI limit"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.43,
+      "event": "no"
+     },
+     {
+      "symbol": "IOC",
+      "entry": 141.05,
+      "passed": 11,
+      "move_pct": -1.3,
+      "sl": 143.23,
+      "t1": 136.69,
+      "failed": [
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.33,
+      "event": "no"
+     },
+     {
+      "symbol": "BAJAJFINSV",
+      "entry": 1818.4,
+      "passed": 11,
+      "move_pct": -1.13,
+      "sl": 1853.8,
+      "t1": 1747.6,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.1,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "RELIANCE",
+      "entry": 1343.1,
+      "passed": 11,
+      "move_pct": -1.9,
+      "sl": 1368.0,
+      "t1": 1293.3,
+      "failed": [
+       "RSI limit"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.43,
+      "event": "no"
+     },
+     {
+      "symbol": "IOC",
+      "entry": 141.05,
+      "passed": 11,
+      "move_pct": -1.3,
+      "sl": 143.23,
+      "t1": 136.69,
+      "failed": [
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.33,
+      "event": "no"
+     },
+     {
+      "symbol": "BAJAJFINSV",
+      "entry": 1818.4,
+      "passed": 11,
+      "move_pct": -1.13,
+      "sl": 1853.8,
+      "t1": 1747.6,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.1,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "APARINDS",
+      "side": "LONG",
+      "entry": 14966.0,
+      "passed": 11,
+      "move_pct": 2.72,
+      "sl": 14662.0,
+      "t1": 15574.0,
+      "failed": [
+       "move 3%"
+      ]
+     },
+     {
+      "symbol": "GODFRYPHLP",
+      "side": "SHORT",
+      "entry": 1816.6,
+      "passed": 10,
+      "move_pct": -5.88,
+      "sl": 1875.0,
+      "t1": 1699.8,
+      "failed": [
+       "EMA20 distance 3%",
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "PAYTM",
+      "side": "SHORT",
+      "entry": 1752.1,
+      "passed": 10,
+      "move_pct": -3.52,
+      "sl": 1785.4,
+      "t1": 1685.5,
+      "failed": [
+       "EMA20 distance 3%",
+       "volume 3x"
+      ]
+     }
+    ],
+    "no_pick": true
+   }
+  },
+  {
    "date": "2026-12-01",
    "source": "live",
    "side": "SHORT",
@@ -3349,7 +3543,7 @@
  ],
  "scoreboard": {
   "rj": {
-   "days": 18,
+   "days": 19,
    "picks": 18,
    "scored": 18,
    "positive": 9,
@@ -3357,7 +3551,7 @@
    "avg_return": 0.14
   },
   "claude": {
-   "days": 18,
+   "days": 19,
    "picks": 18,
    "scored": 18,
    "positive": 15,
@@ -3365,7 +3559,7 @@
    "avg_return": 1.26
   },
   "trend": {
-   "days": 18,
+   "days": 19,
    "picks": 7,
    "scored": 7,
    "positive": 6,
@@ -3373,7 +3567,7 @@
    "avg_return": 2.06
   },
   "strict": {
-   "days": 6,
+   "days": 7,
    "picks": 11,
    "scored": 11,
    "positive": 5,
@@ -3381,5 +3575,5 @@
    "avg_return": 0.49
   }
  },
- "updated_at": "2026-12-01T12:27:02+05:30"
+ "updated_at": "2026-12-02T09:50:28+05:30"
 }
