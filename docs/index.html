@@ -109,9 +109,10 @@ function stockRow(day, p, isPick, key) {
          "<td class='failedcell'>" + failed + "</td></tr>";
 }
 function stockRows(day, s, key) {
-  // Picks only — near-miss rows are hidden on this page (RJ, 2026-12-03).
   var out = "";
   (s.picks || []).forEach(function (p) { out += stockRow(day, p, true, key); });
+  // Scanner D shows picks only (RJ, 2026-12-03); A and C keep near rows.
+  if (key !== "strict") (s.near || []).forEach(function (p) { out += stockRow(day, p, false, key); });
   return out;
 }
 function stockTable(day, s, key) {
@@ -121,7 +122,7 @@ function stockTable(day, s, key) {
 function dayCard(day, key, title) {
   var s = day[key] || { picks: [], near: [] };
   var has = s.picks && s.picks.length;
-  var hasRows = (s.picks && s.picks.length);
+  var hasRows = (s.picks && s.picks.length) || (key !== "strict" && s.near && s.near.length);
   var status = has ? "PICK — " + s.picks.length + " stock" + (s.picks.length > 1 ? "s" : "")
                    : "no pick (no stock passed all checks)";
   var html = '<div class="card"><div class="card-head">' + day.date + ' — <span class="status">' + status + "</span>" +
