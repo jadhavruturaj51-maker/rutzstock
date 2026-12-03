@@ -167,7 +167,8 @@
       "move_pct": 4.62,
       "sl": 2727.0,
       "t1": 3038.7,
-      "return_pct": null
+      "return_pct": 0.0,
+      "close": 2831.0
      },
      {
       "symbol": "CROMPTON",
@@ -177,7 +178,8 @@
       "move_pct": -4.72,
       "sl": 205.0,
       "t1": 195.4,
-      "return_pct": null
+      "return_pct": 2.43,
+      "close": 196.9
      },
      {
       "symbol": "VOLTAS",
@@ -187,7 +189,8 @@
       "move_pct": 3.47,
       "sl": 1213.6,
       "t1": 1258.6,
-      "return_pct": null
+      "return_pct": -1.76,
+      "close": 1207.0
      }
     ],
     "near": [
@@ -3800,11 +3803,11 @@
   "strict": {
    "days": 8,
    "picks": 14,
-   "scored": 11,
-   "positive": 5,
-   "pct_positive": 45.5,
-   "avg_return": 0.49
+   "scored": 14,
+   "positive": 6,
+   "pct_positive": 42.9,
+   "avg_return": 0.43
   }
  },
- "updated_at": "2026-12-03T09:50:35+05:30"
+ "updated_at": "2026-12-03T12:00:21+05:30"
 }
