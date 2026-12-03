@@ -1,6 +1,237 @@
 {
  "days": [
   {
+   "date": "2026-12-03",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.06,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "AUBANK",
+      "entry": 958.0,
+      "passed": 11,
+      "move_pct": -2.39,
+      "sl": 968.0,
+      "t1": 938.0,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.28,
+      "event": "no"
+     },
+     {
+      "symbol": "LICHSGFIN",
+      "entry": 587.6,
+      "passed": 11,
+      "move_pct": -2.38,
+      "sl": 605.05,
+      "t1": 552.7,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.24,
+      "event": "no"
+     },
+     {
+      "symbol": "CANBK",
+      "entry": 129.16,
+      "passed": 11,
+      "move_pct": -1.29,
+      "sl": 131.11,
+      "t1": 125.26,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.03,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "NTPC",
+      "entry": 323.75,
+      "passed": 10,
+      "move_pct": -0.38,
+      "sl": 327.9,
+      "t1": 315.45,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.02,
+      "event": "no"
+     },
+     {
+      "symbol": "JUBLFOOD",
+      "entry": 417.7,
+      "passed": 10,
+      "move_pct": -0.55,
+      "sl": 421.9,
+      "t1": 409.3,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.51,
+      "event": "no"
+     },
+     {
+      "symbol": "CONCOR",
+      "entry": 412.75,
+      "passed": 11,
+      "move_pct": -0.3,
+      "sl": 418.25,
+      "t1": 401.75,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.6,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "CONCOR",
+      "entry": 412.75,
+      "passed": 11,
+      "move_pct": -0.3,
+      "sl": 418.25,
+      "t1": 401.75,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.6,
+      "event": "no"
+     },
+     {
+      "symbol": "JUBLFOOD",
+      "entry": 417.7,
+      "passed": 10,
+      "move_pct": -0.55,
+      "sl": 421.9,
+      "t1": 409.3,
+      "failed": [
+       "move band 0.8-2.0%",
+       "VWAP distance 0.5%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.51,
+      "event": "no"
+     },
+     {
+      "symbol": "NTPC",
+      "entry": 323.75,
+      "passed": 10,
+      "move_pct": -0.38,
+      "sl": 327.9,
+      "t1": 315.45,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%",
+       "OI buildup",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.02,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [
+     {
+      "symbol": "KAYNES",
+      "side": "LONG",
+      "entry": 2830.9,
+      "passed": 12,
+      "move_pct": 4.62,
+      "sl": 2727.0,
+      "t1": 3038.7,
+      "return_pct": null
+     },
+     {
+      "symbol": "CROMPTON",
+      "side": "SHORT",
+      "entry": 201.8,
+      "passed": 12,
+      "move_pct": -4.72,
+      "sl": 205.0,
+      "t1": 195.4,
+      "return_pct": null
+     },
+     {
+      "symbol": "VOLTAS",
+      "side": "LONG",
+      "entry": 1228.6,
+      "passed": 12,
+      "move_pct": 3.47,
+      "sl": 1213.6,
+      "t1": 1258.6,
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "IDEA",
+      "side": "LONG",
+      "entry": 12.11,
+      "passed": 12,
+      "move_pct": 4.04,
+      "sl": 11.68,
+      "t1": 12.97,
+      "failed": []
+     },
+     {
+      "symbol": "UNOMINDA",
+      "side": "LONG",
+      "entry": 1419.2,
+      "passed": 10,
+      "move_pct": 2.84,
+      "sl": 1391.2,
+      "t1": 1475.2,
+      "failed": [
+       "EMA20 distance 3%",
+       "move 3%"
+      ]
+     },
+     {
+      "symbol": "APARINDS",
+      "side": "LONG",
+      "entry": 15398.0,
+      "passed": 10,
+      "move_pct": 2.58,
+      "sl": 15040.0,
+      "t1": 16114.0,
+      "failed": [
+       "EMA20 distance 3%",
+       "move 3%"
+      ]
+     }
+    ],
+    "no_pick": false
+   }
+  },
+  {
    "date": "2026-12-02",
    "source": "live",
    "side": "SHORT",
@@ -3543,7 +3774,7 @@
  ],
  "scoreboard": {
   "rj": {
-   "days": 19,
+   "days": 20,
    "picks": 18,
    "scored": 18,
    "positive": 9,
@@ -3551,7 +3782,7 @@
    "avg_return": 0.14
   },
   "claude": {
-   "days": 19,
+   "days": 20,
    "picks": 18,
    "scored": 18,
    "positive": 15,
@@ -3559,7 +3790,7 @@
    "avg_return": 1.26
   },
   "trend": {
-   "days": 19,
+   "days": 20,
    "picks": 7,
    "scored": 7,
    "positive": 6,
@@ -3567,13 +3798,13 @@
    "avg_return": 2.06
   },
   "strict": {
-   "days": 7,
-   "picks": 11,
+   "days": 8,
+   "picks": 14,
    "scored": 11,
    "positive": 5,
    "pct_positive": 45.5,
    "avg_return": 0.49
   }
  },
- "updated_at": "2026-12-02T12:21:38+05:30"
+ "updated_at": "2026-12-03T09:50:35+05:30"
 }
