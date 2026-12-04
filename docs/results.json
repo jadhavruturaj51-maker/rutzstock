@@ -1,6 +1,216 @@
 {
  "days": [
   {
+   "date": "2026-12-04",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.09,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "GODREJPROP",
+      "entry": 1813.4,
+      "passed": 11,
+      "move_pct": -2.26,
+      "sl": 1854.0,
+      "t1": 1732.2,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.68,
+      "event": "no"
+     },
+     {
+      "symbol": "HYUNDAI",
+      "entry": 1939.5,
+      "passed": 11,
+      "move_pct": -1.25,
+      "sl": 1973.8,
+      "t1": 1870.9,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.57,
+      "event": "no"
+     },
+     {
+      "symbol": "ASHOKLEY",
+      "entry": 148.99,
+      "passed": 10,
+      "move_pct": -0.89,
+      "sl": 150.61,
+      "t1": 145.75,
+      "failed": [
+       "opening range",
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.73,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [
+     {
+      "symbol": "GODREJPROP",
+      "entry": 1813.4,
+      "passed": 12,
+      "move_pct": -2.26,
+      "sl": 1854.0,
+      "t1": 1732.2,
+      "oi": "pass",
+      "oi_chg_pct": 1.68,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "IDFCFIRSTB",
+      "entry": 84.89,
+      "passed": 10,
+      "move_pct": -0.63,
+      "sl": 86.38,
+      "t1": 81.91,
+      "failed": [
+       "sector strength 1%",
+       "no event today"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.8,
+      "event": "yes"
+     },
+     {
+      "symbol": "SWIGGY",
+      "entry": 178.66,
+      "passed": 11,
+      "move_pct": -1.71,
+      "sl": 182.26,
+      "t1": 171.46,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.2,
+      "event": "no"
+     },
+     {
+      "symbol": "ASTRAL",
+      "entry": 1237.4,
+      "passed": 10,
+      "move_pct": -1.95,
+      "sl": 1253.4,
+      "t1": 1205.4,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.58,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "GODREJPROP",
+      "entry": 1813.4,
+      "passed": 12,
+      "move_pct": -2.26,
+      "sl": 1854.0,
+      "t1": 1732.2,
+      "failed": [
+       "move band 0.8-2.0%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.68,
+      "event": "no"
+     },
+     {
+      "symbol": "SWIGGY",
+      "entry": 178.66,
+      "passed": 11,
+      "move_pct": -1.71,
+      "sl": 182.26,
+      "t1": 171.46,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.2,
+      "event": "no"
+     },
+     {
+      "symbol": "ASTRAL",
+      "entry": 1237.4,
+      "passed": 10,
+      "move_pct": -1.95,
+      "sl": 1253.4,
+      "t1": 1205.4,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.58,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "CUB",
+      "side": "SHORT",
+      "entry": 216.25,
+      "passed": 11,
+      "move_pct": -4.06,
+      "sl": 224.61,
+      "t1": 199.53,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "HCLTECH",
+      "side": "LONG",
+      "entry": 1428.2,
+      "passed": 11,
+      "move_pct": 3.61,
+      "sl": 1393.9,
+      "t1": 1496.8,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "TECHM",
+      "side": "LONG",
+      "entry": 923.5,
+      "passed": 10,
+      "move_pct": 3.07,
+      "sl": 905.35,
+      "t1": 959.8,
+      "failed": [
+       "EMA20 distance 3%",
+       "volume 3x"
+      ]
+     }
+    ],
+    "no_pick": true
+   }
+  },
+  {
    "date": "2026-12-03",
    "source": "live",
    "side": "SHORT",
@@ -3777,7 +3987,7 @@
  ],
  "scoreboard": {
   "rj": {
-   "days": 20,
+   "days": 21,
    "picks": 18,
    "scored": 18,
    "positive": 9,
@@ -3785,15 +3995,15 @@
    "avg_return": 0.14
   },
   "claude": {
-   "days": 20,
-   "picks": 18,
+   "days": 21,
+   "picks": 19,
    "scored": 18,
    "positive": 15,
    "pct_positive": 83.3,
    "avg_return": 1.26
   },
   "trend": {
-   "days": 20,
+   "days": 21,
    "picks": 7,
    "scored": 7,
    "positive": 6,
@@ -3801,7 +4011,7 @@
    "avg_return": 2.06
   },
   "strict": {
-   "days": 8,
+   "days": 9,
    "picks": 14,
    "scored": 14,
    "positive": 6,
@@ -3809,5 +4019,5 @@
    "avg_return": 0.43
   }
  },
- "updated_at": "2026-12-03T12:38:00+05:30"
+ "updated_at": "2026-12-04T09:50:27+05:30"
 }
