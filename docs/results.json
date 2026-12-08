@@ -160,7 +160,8 @@
       "move_pct": 13.0,
       "sl": 4657.9,
       "t1": 5566.3,
-      "return_pct": null
+      "return_pct": -3.0,
+      "close": 4812.0
      },
      {
       "symbol": "BANKINDIA",
@@ -170,7 +171,8 @@
       "move_pct": 3.26,
       "sl": 175.47,
       "t1": 192.06,
-      "return_pct": null
+      "return_pct": -2.72,
+      "close": 176.07
      }
     ],
     "near": [
@@ -4459,11 +4461,11 @@
   "strict": {
    "days": 11,
    "picks": 19,
-   "scored": 17,
+   "scored": 19,
    "positive": 7,
-   "pct_positive": 41.2,
-   "avg_return": 0.3
+   "pct_positive": 36.8,
+   "avg_return": -0.04
   }
  },
- "updated_at": "2026-12-08T09:50:48+05:30"
+ "updated_at": "2026-12-08T20:58:50+05:30"
 }
