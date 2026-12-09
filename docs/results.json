@@ -1,6 +1,229 @@
 {
  "days": [
   {
+   "date": "2026-12-09",
+   "source": "live",
+   "side": "LONG",
+   "nifty_move_pct": 0.36,
+   "rj": {
+    "picks": [
+     {
+      "symbol": "HCLTECH",
+      "entry": 1580.3,
+      "passed": 12,
+      "move_pct": 1.63,
+      "sl": 1540.2,
+      "t1": 1660.5,
+      "oi": "pass",
+      "oi_chg_pct": 1.23,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "BANDHANBNK",
+      "entry": 161.59,
+      "passed": 10,
+      "move_pct": 2.34,
+      "sl": 157.53,
+      "t1": 169.71,
+      "failed": [
+       "previous week high",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.01,
+      "event": "no"
+     },
+     {
+      "symbol": "BSE",
+      "entry": 4148.0,
+      "passed": 10,
+      "move_pct": 2.47,
+      "sl": 4030.3,
+      "t1": 4383.4,
+      "failed": [
+       "previous week high",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.04,
+      "event": "no"
+     },
+     {
+      "symbol": "MCX",
+      "entry": 4153.9,
+      "passed": 11,
+      "move_pct": 0.92,
+      "sl": 4053.3,
+      "t1": 4355.1,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.25,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "HCLTECH",
+      "entry": 1580.3,
+      "passed": 11,
+      "move_pct": 1.63,
+      "sl": 1540.2,
+      "t1": 1660.5,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.23,
+      "event": "no"
+     },
+     {
+      "symbol": "MCX",
+      "entry": 4153.9,
+      "passed": 11,
+      "move_pct": 0.92,
+      "sl": 4053.3,
+      "t1": 4355.1,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.25,
+      "event": "no"
+     },
+     {
+      "symbol": "BANDHANBNK",
+      "entry": 161.59,
+      "passed": 9,
+      "move_pct": 2.34,
+      "sl": 157.53,
+      "t1": 169.71,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.01,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "HCLTECH",
+      "entry": 1580.3,
+      "passed": 11,
+      "move_pct": 1.63,
+      "sl": 1540.2,
+      "t1": 1660.5,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.23,
+      "event": "no"
+     },
+     {
+      "symbol": "MCX",
+      "entry": 4153.9,
+      "passed": 11,
+      "move_pct": 0.92,
+      "sl": 4053.3,
+      "t1": 4355.1,
+      "failed": [
+       "sector strength 1%",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.25,
+      "event": "no"
+     },
+     {
+      "symbol": "MPHASIS",
+      "entry": 2501.0,
+      "passed": 11,
+      "move_pct": 1.72,
+      "sl": 2452.3,
+      "t1": 2598.4,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.94,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [
+     {
+      "symbol": "ETERNAL",
+      "side": "LONG",
+      "entry": 395.6,
+      "passed": 12,
+      "move_pct": 4.27,
+      "sl": 381.8,
+      "t1": 423.2,
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "INDUSINDBK",
+      "side": "LONG",
+      "entry": 967.45,
+      "passed": 11,
+      "move_pct": 3.19,
+      "sl": 948.0,
+      "t1": 1006.35,
+      "failed": [
+       "EMA20 distance 3%"
+      ]
+     },
+     {
+      "symbol": "KPITTECH",
+      "side": "LONG",
+      "entry": 564.7,
+      "passed": 10,
+      "move_pct": 3.07,
+      "sl": 554.0,
+      "t1": 586.1,
+      "failed": [
+       "EMA20 distance 3%",
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "MOTILALOFS",
+      "side": "LONG",
+      "entry": 1265.6,
+      "passed": 10,
+      "move_pct": 3.32,
+      "sl": 1222.0,
+      "t1": 1352.8,
+      "failed": [
+       "wick cross",
+       "EMA20 distance 3%"
+      ]
+     }
+    ],
+    "no_pick": false
+   }
+  },
+  {
    "date": "2026-12-08",
    "source": "live",
    "side": "LONG",
@@ -4435,15 +4658,15 @@
  ],
  "scoreboard": {
   "rj": {
-   "days": 23,
-   "picks": 18,
+   "days": 24,
+   "picks": 19,
    "scored": 18,
    "positive": 9,
    "pct_positive": 50.0,
    "avg_return": 0.14
   },
   "claude": {
-   "days": 23,
+   "days": 24,
    "picks": 19,
    "scored": 19,
    "positive": 15,
@@ -4451,7 +4674,7 @@
    "avg_return": 1.13
   },
   "trend": {
-   "days": 23,
+   "days": 24,
    "picks": 7,
    "scored": 7,
    "positive": 6,
@@ -4459,13 +4682,13 @@
    "avg_return": 2.06
   },
   "strict": {
-   "days": 11,
-   "picks": 19,
+   "days": 12,
+   "picks": 20,
    "scored": 19,
    "positive": 7,
    "pct_positive": 36.8,
    "avg_return": -0.04
   }
  },
- "updated_at": "2026-12-08T21:28:35+05:30"
+ "updated_at": "2026-12-09T09:50:43+05:30"
 }
