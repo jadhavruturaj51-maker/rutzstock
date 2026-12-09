@@ -17,7 +17,8 @@
       "oi": "pass",
       "oi_chg_pct": 1.23,
       "event": "no",
-      "return_pct": null
+      "return_pct": 1.54,
+      "close": 1604.6
      }
     ],
     "near": [
@@ -177,7 +178,8 @@
       "move_pct": 4.27,
       "sl": 381.8,
       "t1": 423.2,
-      "return_pct": null
+      "return_pct": 1.71,
+      "close": 402.35
      }
     ],
     "near": [
@@ -4660,10 +4662,10 @@
   "rj": {
    "days": 24,
    "picks": 19,
-   "scored": 18,
-   "positive": 9,
-   "pct_positive": 50.0,
-   "avg_return": 0.14
+   "scored": 19,
+   "positive": 10,
+   "pct_positive": 52.6,
+   "avg_return": 0.22
   },
   "claude": {
    "days": 24,
@@ -4684,11 +4686,11 @@
   "strict": {
    "days": 12,
    "picks": 20,
-   "scored": 19,
-   "positive": 7,
-   "pct_positive": 36.8,
-   "avg_return": -0.04
+   "scored": 20,
+   "positive": 8,
+   "pct_positive": 40.0,
+   "avg_return": 0.05
   }
  },
- "updated_at": "2026-12-09T09:50:43+05:30"
+ "updated_at": "2026-12-09T23:24:48+05:30"
 }
