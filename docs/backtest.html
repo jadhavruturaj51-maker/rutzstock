@@ -91,17 +91,19 @@
       <li>Price above VWAP and above the first 15-min opening range</li>
       <li>Gap less than 3%; stock has not already moved more than 2.5% by 9:50</li>
     </ul>
-    <div class="card-head"><b>M. Scanner</b> (V2-Quality + RSI)</div>
+    <div class="card-head"><b>Scanner D — Strict One-Direction</b> (own-direction winners criteria)</div>
     <ul class="crit">
-      <li>Same base: market direction, Previous Day breakout, EMA10/EMA20, opening range, gap &lt; 3%, move &lt; 2.5%</li>
-      <li>Volume at least 1.0x the 10-day average (not 2x); no Previous-Week or sector top-5 hard gates</li>
-      <li>Quality gate: sector strength at least 1.0% in the trade direction AND VWAP distance at least 0.5%</li>
-      <li>RSI filter: LONG needs 15m RSI(14) at 9:50 of 80 or less; SHORT needs 20 or more</li>
-      <li>Ranked by sector strength + VWAP distance, max 3 per day</li>
+      <li>Each stock judged in its OWN direction only — up vs previous close = LONG, down = SHORT (Nifty ignored)</li>
+      <li>All 7 morning candles (9:15–9:45) close on the EMA20 side, with no wick crossing the running 15m EMA20</li>
+      <li>Directional 15m RSI at least 60 (LONG: RSI 60 or more; SHORT: RSI 40 or less)</li>
+      <li>EMA10 beyond EMA20, and both EMAs sloping in the trade direction</li>
+      <li>Morning breaks the previous day's high (LONG) / low (SHORT); first 5-minute and first 15-minute candle bodies and the opening gap all in the trade direction</li>
+      <li>EMA20 distance at least 3.0%, morning volume at least 3.0x, move by 9:50 at least 3.0%</li>
+      <li>Max 3 per day, ranked by EMA20 distance</li>
     </ul>
     <div class="card-head"><b>Scanner C — One-Direction</b> (Scanner B + clean-trend gates)</div>
     <ul class="crit">
-      <li>Same base as M. Scanner (V2-Quality + RSI), plus two extra gates — a stock is dropped, never swapped for another</li>
+      <li>Same base as Scanner B (V2-Quality + RSI), plus two extra gates — a stock is dropped, never swapped for another</li>
       <li>Efficiency ratio of the 9:15–9:45 morning move at least 0.5 (clean, straight morning move — not zigzag)</li>
       <li>Move by 9:50 between 0.8% and 2.0% (not under-extended, not over-extended)</li>
       <li>Max 3 per day, no replacement picks</li>
@@ -115,7 +117,8 @@
     10 are checked from price/volume data; on live scan days OI buildup is also checked, from Moneycontrol's
     live OI data (maximum 11/12), and from 19 Nov 2026 same-day events are checked too — board meetings via
     Moneycontrol, results and ex-dividend dates via Yahoo — making the maximum 12/12. Unchecked criteria
-    are marked "not checked" in the Failed column. Returns in the
+    are marked "not checked" in the Failed column. Scanner D (Strict) uses price/volume criteria only — it
+    does not check OI or events, and each stock is judged in its own direction (Nifty ignored). Returns in the
     scoreboard are measured from the 9:50 price to that day's close. Days marked
     <span class="tag">backtest</span> were computed later from historical data; unmarked days are live 9:50 scans.
   </div>
@@ -139,10 +142,14 @@ function fmtPct(v) {
 function failedHtml(p, isPick, key) {
   var parts = [];
   if (!isPick && p.failed && p.failed.length) parts.push(esc(p.failed.join(", ")));
-  var nc = [];
-  if (p.oi !== "pass" && p.oi !== "fail") nc.push("OI");
-  if (p.event !== "yes" && p.event !== "no") nc.push("events");
-  if (nc.length) parts.push('<span class="nc">' + nc.join(", ") + " (not checked)</span>");
+  // Scanner D (Strict) uses price/volume criteria only - no OI or event
+  // check applies to it, so never show an OI/events "not checked" note.
+  if (key !== "strict") {
+    var nc = [];
+    if (p.oi !== "pass" && p.oi !== "fail") nc.push("OI");
+    if (p.event !== "yes" && p.event !== "no") nc.push("events");
+    if (nc.length) parts.push('<span class="nc">' + nc.join(", ") + " (not checked)</span>");
+  }
   return parts.join(" · ");
 }
 function stockRow(day, p, isPick, key) {
@@ -220,11 +227,11 @@ fetch("results.json", { cache: "no-store" })
     document.getElementById("scoreboard").innerHTML =
       scoreCard("Scanner A — RJ Scanner", sb.rj) +
       scoreCard("Scanner C — One-Direction", sb.trend) +
-      scoreCard("M. Scanner", sb.claude);
+      scoreCard("Scanner D — Strict One-Direction", sb.strict);
     document.getElementById("scanners").innerHTML =
       historySection(days, "rj", "Scanner A — RJ Scanner") +
       historySection(days, "trend", "Scanner C — One-Direction") +
-      historySection(days, "claude", "M. Scanner");
+      historySection(days, "strict", "Scanner D — Strict One-Direction");
     if (days.length) {
       document.getElementById("footdays").textContent =
         "Days: " + days.map(function (d) { return d.date; }).reverse().join(", ") + ".";
