@@ -55,7 +55,7 @@
 
   <div id="scanners"></div>
 
-  <div class="foot">PASSED is counted out of 12. Live scans check OI buildup from Moneycontrol's live OI data (maximum 11/12) and, from 19 Nov 2026, same-day events too — board meetings via Moneycontrol, results and ex-dividend dates via Yahoo — so the maximum is then 12/12. Backtest days check neither (maximum 10/12). Unchecked criteria are not failed; they are marked "not checked" in the Failed column. Scanner D (Strict) uses price/volume criteria only — it does not check OI or events, and each stock is judged in its own direction (Nifty ignored).</div>
+  <div class="foot">PASSED is counted out of 12. Live scans check OI buildup from Moneycontrol's live OI data (maximum 11/12) and, from 19 Nov 2026, same-day events too — board meetings via Moneycontrol, results and ex-dividend dates via Yahoo — so the maximum is then 12/12. Backtest days check neither (maximum 10/12). Unchecked criteria are not failed; they are marked "not checked" in the Failed column. OG Scanner uses all 13 criteria (5-signal market mood, top 20 F&O, 2x vol vs 10d & 15d avg, PWH/PDH with 15m close, 15m EMA10/20, top-5 sector beating Nifty, VWAP, opening range, gap < 3%, move < 2.5%, live OI buildup, no event today, and 1:2 R:R vs 60d pivots). Scanner D (Strict) uses price/volume criteria only — it does not check OI or events, and each stock is judged in its own direction (Nifty ignored).</div>
   <div class="foot"><a href="backtest.html" style="color:#6b7280;">Backtest results →</a></div>
   <div class="foot">own risk, not advice. This scan is for information only; the decisions and the losses are yours.</div>
 </div>
@@ -84,8 +84,12 @@ function failedHtml(p, isPick, key) {
 }
 function stockRow(day, p, isPick, key) {
   var failed = failedHtml(p, isPick, key);
-  return "<tr" + (isPick ? "" : " class='near'") + "><td class='sym'>" + esc(p.symbol) + "</td><td>" + sideHtml(p.side || day.side) +
-         "</td><td>" + fmtMove(p.move_pct) + "</td><td>" + p.passed + "/12</td>" +
+  var denom = p.of || (key === "og" ? 13 : 12);
+  var symExtra = (key === "og" && p.entry && p.sl && p.t1)
+    ? '<div class="nc" style="font-weight:400;color:var(--dim);">E ' + p.entry + ' · SL ' + p.sl + ' · T1 ' + p.t1 + '</div>'
+    : "";
+  return "<tr" + (isPick ? "" : " class='near'") + "><td class='sym'>" + esc(p.symbol) + symExtra + "</td><td>" + sideHtml(p.side || day.side) +
+         "</td><td>" + fmtMove(p.move_pct) + "</td><td>" + p.passed + "/" + denom + "</td>" +
          "<td class='failedcell'>" + failed + "</td></tr>";
 }
 function stockRows(day, s, key) {
@@ -126,6 +130,7 @@ fetch("results.json", { cache: "no-store" })
     }
     var latest = days[0];
     document.getElementById("scanners").innerHTML =
+      "<h2>OG Scanner <span class='who'>(13 criteria)</span></h2>" + dayCard(latest, "og", "OG Scanner") +
       "<h2>Scanner A — RJ Scanner</h2>" + dayCard(latest, "rj", "Scanner A — RJ Scanner") +
       "<h2>Scanner C — One-Direction</h2>" + dayCard(latest, "trend", "Scanner C — One-Direction") +
       "<h2>Scanner D — Strict One-Direction</h2>" + dayCard(latest, "strict", "Scanner D — Strict One-Direction");

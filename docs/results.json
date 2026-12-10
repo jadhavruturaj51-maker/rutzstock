@@ -197,6 +197,66 @@
      }
     ],
     "no_pick": true
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "DABUR",
+      "side": "SHORT",
+      "entry": 399.0,
+      "move_pct": -2.17,
+      "passed": 11,
+      "of": 13,
+      "sl": 401.55,
+      "t1": 393.9,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "sector top 5"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.4,
+      "event": "no"
+     },
+     {
+      "symbol": "SAGILITY",
+      "side": "SHORT",
+      "entry": 45.8,
+      "move_pct": -2.15,
+      "passed": 11,
+      "of": 13,
+      "sl": 46.35,
+      "t1": 44.7,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "PWL breakdown (15m close)"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.57,
+      "event": "no"
+     },
+     {
+      "symbol": "SAIL",
+      "side": "SHORT",
+      "entry": 153.2,
+      "move_pct": -5.18,
+      "passed": 10,
+      "of": 13,
+      "sl": 156.7,
+      "t1": 146.2,
+      "failed": [
+       "opening range",
+       "gap under 3%",
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 14.16,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "BEARISH",
+    "market_score": -2
    }
   },
   {
@@ -4858,6 +4918,14 @@
   }
  ],
  "scoreboard": {
+  "og": {
+   "days": 1,
+   "picks": 0,
+   "scored": 0,
+   "positive": 0,
+   "pct_positive": null,
+   "avg_return": null
+  },
   "rj": {
    "days": 25,
    "picks": 19,
@@ -4891,5 +4959,5 @@
    "avg_return": 0.05
   }
  },
- "updated_at": "2026-12-10T09:50:40+05:30"
+ "updated_at": "2026-12-10T11:31:00+05:30"
 }

@@ -350,6 +350,81 @@ D_FAIL_NAMES = {"candles": "candles on EMA20 side", "wick": "wick cross",
                 "vol": "volume 3x", "move": "move 3%"}
 
 
+# ---------------------------------------------------------------- OG Scanner (13 criteria — exact Tab scan.py)
+OG_FAIL_NAMES = {
+    "1_market_side": "market direction",
+    "2_volume_2x": "volume 2x (10d & 15d)",
+    "3_breakout_PWH": "PWH breakout (15m close)",
+    "3_breakdown_PWL": "PWL breakdown (15m close)",
+    "4_breakout_PDH": "PDH breakout (15m close)",
+    "4_breakdown_PDL": "PDL breakdown (15m close)",
+    "5_15m_ema_10_20": "15m EMA 10/20",
+    "6_sector_strength": "sector top 5",
+    "A_vwap": "VWAP",
+    "B_opening_range": "opening range",
+    "D_gap_under_3": "gap under 3%",
+    "H_move_under_2_5": "move under 2.5%",
+    "E_oi_buildup": "OI buildup",
+    "F_no_event_today": "event today",
+    "G_risk_reward_2": "risk:reward 1:2",
+}
+
+
+def _og_tick(x):
+    return round(round(float(x) / 0.05) * 0.05, 2)
+
+
+def _og_market_direction(nifty_d, nifty_5, ds, date, prev, base, vix_d=None):
+    """5-signal market mood (-5..+5) matching Tab scan.py exactly."""
+    nday = nifty_5[nifty_5.index.strftime("%Y-%m-%d") == ds]
+    nc = nday[nday.index.strftime("%H:%M") == "09:45"]
+    if not len(nc) or prev not in nifty_d.index:
+        return "SIDEWAYS", 0, None
+    n_last = float(nc["Close"].iloc[0])
+    n_prev = float(nifty_d.loc[prev, "Close"])
+    n_open = float(nday["Open"].iloc[0])
+    n_pct = (n_last / n_prev - 1) * 100
+    n_vs_open = (n_last / n_open - 1) * 100
+
+    # 15m Nifty EMA10/EMA20 at completed 09:30 bar (09:30..09:45)
+    n15_vote = 0
+    nr = ema15(nifty_5)
+    if nr is not None:
+        et = pd.Timestamp(f"{ds} 09:30:00", tz="Asia/Kolkata")
+        if et in nr.index:
+            nrow = nr.loc[et]
+            nlc, ne10, ne20 = float(nrow["Close"]), float(nrow["EMA10"]), float(nrow["EMA20"])
+            if nlc > ne10 > ne20:
+                n15_vote = 1
+            elif nlc < ne10 < ne20:
+                n15_vote = -1
+
+    adv = sum(1 for b in base.values() if (b["st"]["p950"] / b["prev_close"] - 1) * 100 > 0)
+    dec = sum(1 for b in base.values() if (b["st"]["p950"] / b["prev_close"] - 1) * 100 < 0)
+    adr = adv / max(dec, 1)
+
+    vix_vote = 0
+    if vix_d is not None and len(vix_d):
+        vp = vix_d[vix_d.index < date]
+        if len(vp) and date in vix_d.index:
+            vl = float(vix_d.loc[date, "Close"])
+            vprev = float(vp["Close"].iloc[-1])
+            if vprev > 0:
+                vpct = (vl / vprev - 1) * 100
+                vix_vote = 1 if vpct < -2.0 else (-1 if vpct > 2.0 else 0)
+
+    score = (
+        (1 if n_pct > 0.15 else (-1 if n_pct < -0.15 else 0))
+        + n15_vote
+        + (1 if n_vs_open > 0.10 else (-1 if n_vs_open < -0.10 else 0))
+        + (1 if adr >= 1.5 else (-1 if adr <= 0.67 else 0))
+        + vix_vote
+    )
+    direction = "BULLISH" if score >= 2 else ("BEARISH" if score <= -2 else "SIDEWAYS")
+    og_side = "LONG" if direction == "BULLISH" else ("SHORT" if direction == "BEARISH" else None)
+    return direction, score, og_side
+
+
 def strict_features(intr, ds, prev_close, prev_high, prev_low, entry, vol_ratio):
     """The 12 strict one-direction checks for one symbol on one date,
     evaluated in the stock's OWN direction (sign of 9:50 price vs previous
@@ -433,7 +508,7 @@ def strict_features(intr, ds, prev_close, prev_high, prev_low, entry, vol_ratio)
 
 # ---------------------------------------------------------------- evaluation
 def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
-             live_events=False):
+             live_events=False, vix_d=None):
     """Run all three scanners for one trading date. Returns a day dict or
     None when the date is not a trading day / data is missing."""
     ds = date.strftime("%Y-%m-%d")
@@ -585,7 +660,7 @@ def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
     # ---- live OI state (criterion 10); only fetched on live runs, and
     # only for finalist / displayed rows (bounded fetch budget per run).
     oi_cache = {}
-    oi_budget = [25]
+    oi_budget = [60]
 
     def oi_state(sym, fetch=False):
         if not live_oi:
@@ -603,7 +678,7 @@ def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
         return ("pass" if v > 0 else "fail"), v
 
     ev_cache = {}
-    ev_budget = [25]
+    ev_budget = [60]
 
     def ev_state(sym, fetch=False):
         if not live_events:
@@ -911,11 +986,214 @@ def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
     s_near = [s_disp(r, r["strict"]["passed"], r["strict"]["failed"])
               for r in s_near_rows[:3]]
 
+
+    # ---- OG Scanner: exact 13-criteria Tab scanner (scan.py) ----
+    prev15 = prev_list[-15:]
+    og_dir, og_score, og_side = _og_market_direction(nifty_d, nifty_5, ds, date, prev, base, vix_d=vix_d)
+    og_sides = [og_side] if og_side is not None else ["LONG", "SHORT"]
+    og_all_evals = []
+    for sd in og_sides:
+        sgn_og = 1 if sd == "LONG" else -1
+        # Top 20 F&O gainers (LONG) / losers (SHORT) by move %
+        cand_list = []
+        for sym, b in base.items():
+            mv = moves[sym]
+            if mv * sgn_og > 0:
+                cand_list.append((sym, b, mv))
+        cand_list.sort(key=lambda x: x[2], reverse=(sd == "LONG"))
+        cand_list = cand_list[:20]
+
+        for sym, b, mv in cand_list:
+            d, past, st = b["d"], b["past"], b["st"]
+            p950, prev_close = st["p950"], b["prev_close"]
+            prev_row = past.loc[b["prev_row_date"]]
+            iday = b["intr"][b["intr"].index.strftime("%Y-%m-%d") == ds]
+            early_df = iday[iday.index.strftime("%H:%M").isin(EARLY)]
+            if not len(early_df):
+                continue
+
+            # 1. market side
+            c1 = (og_side == sd)
+
+            # 2. volume >= 2x BOTH 10-day and 15-day same window (9:20..9:50)
+            v10_list, v15_list = [], []
+            for p_dt in prev15:
+                pds = p_dt.strftime("%Y-%m-%d")
+                p_day = b["intr"][b["intr"].index.strftime("%Y-%m-%d") == pds]
+                if len(p_day):
+                    pst = day_stats(p_day)
+                    if pst is not None:
+                        v15_list.append(pst["vol_win"])
+                        if p_dt in prev10:
+                            v10_list.append(pst["vol_win"])
+            rvol10 = (st["vol_win"] / float(np.mean(v10_list))) if (len(v10_list) >= 10 and np.mean(v10_list) > 0) else float("nan")
+            rvol15 = (st["vol_win"] / float(np.mean(v15_list))) if (len(v15_list) >= 15 and np.mean(v15_list) > 0) else float("nan")
+            c2 = (not np.isnan(rvol10)) and (not np.isnan(rvol15)) and rvol10 >= 2.0 and rvol15 >= 2.0
+
+            # 3 & 4. PWH/PWL & PDH/PDL breakout WITH at least one completed 15m close beyond level
+            pw = past[(past.index >= pw_start) & (past.index <= pw_end)]
+            pwh = float(pw["High"].max()) if len(pw) else float("nan")
+            pwl = float(pw["Low"].min()) if len(pw) else float("nan")
+            pdh = float(prev_row["High"])
+            pdl = float(prev_row["Low"])
+            r15 = ema15(b["intr"])
+            c3 = False
+            c4 = False
+            e10_og, e20_og = None, None
+            if r15 is not None:
+                cutoff_ts = pd.Timestamp(f"{ds} 09:50:00", tz="Asia/Kolkata")
+                r15_cut = r15[r15.index + pd.Timedelta(minutes=15) <= cutoff_ts]
+                r15_day = r15_cut[r15_cut.index.strftime("%Y-%m-%d") == ds]
+                if len(r15_cut):
+                    e10_og = float(r15_cut["EMA10"].iloc[-1])
+                    e20_og = float(r15_cut["EMA20"].iloc[-1])
+                lvl_pw = pwh if sgn_og > 0 else pwl
+                lvl_pd = pdh if sgn_og > 0 else pdl
+                if not np.isnan(lvl_pw) and len(r15_day):
+                    cb_pw = r15_day[(r15_day["Close"] - lvl_pw) * sgn_og > 0]
+                    c3 = ((p950 - lvl_pw) * sgn_og > 0) and (len(cb_pw) > 0)
+                if len(r15_day):
+                    cb_pd = r15_day[(r15_day["Close"] - lvl_pd) * sgn_og > 0]
+                    c4 = ((p950 - lvl_pd) * sgn_og > 0) and (len(cb_pd) > 0)
+
+            # 5. 15m EMA10 & EMA20
+            c5 = False
+            if e10_og is not None and e20_og is not None:
+                c5 = (p950 > e10_og and p950 > e20_og) if sgn_og > 0 else (p950 < e10_og and p950 < e20_og)
+
+            # 6. Sector strength: top 5 / bottom 5, in trade direction, AND beating Nifty
+            sec = sectors.get(sym)
+            sp = sec_mean.get(sec) if sec else None
+            rank_ok = (sec in top5) if sgn_og > 0 else (sec in bottom5)
+            c6 = (sp is not None) and rank_ok and (sp * sgn_og > 0) and ((sp - float(nmove)) * sgn_og > 0)
+
+            # A. VWAP
+            cA = (p950 - st["vwap"]) * sgn_og > 0
+
+            # B. Opening range (9:15-9:30)
+            cB = (p950 > st["orh"]) if sgn_og > 0 else (p950 < st["orl"])
+
+            # D. Gap < 3%
+            gap_og = (st["open"] / prev_close - 1) * 100
+            cD = abs(gap_og) < 3.0
+
+            # H. Move < 2.5%
+            cH = abs(mv) < 2.5
+
+            # G. Risk:Reward >= 2.0 using 5m entry/SL and 60-day daily swing pivots
+            l5 = early_df.iloc[-6:]
+            if sgn_og > 0:
+                og_entry = _og_tick(max(float(early_df["High"].iloc[-1]), p950) + 0.05)
+                og_sl = _og_tick(float(l5["Low"].min()) - 0.05)
+            else:
+                og_entry = _og_tick(min(float(early_df["Low"].iloc[-1]), p950) - 0.05)
+                og_sl = _og_tick(float(l5["High"].max()) + 0.05)
+            og_risk = (og_entry - og_sl) * sgn_og
+            og_t1 = _og_tick(og_entry + 2 * og_risk * sgn_og) if og_risk > 0 else round(p950, 2)
+            lb = past.iloc[-60:]
+            hi_arr, lo_arr = lb["High"].values, lb["Low"].values
+            piv_hi = [float(hi_arr[i]) for i in range(len(hi_arr)) if hi_arr[i] == max(hi_arr[max(0, i - 2):i + 3])]
+            piv_lo = [float(lo_arr[i]) for i in range(len(lo_arr)) if lo_arr[i] == min(lo_arr[max(0, i - 2):i + 3])]
+            if sgn_og > 0:
+                obst = [x for x in piv_hi if x > og_entry]
+                nearest = min(obst) if obst else None
+            else:
+                obst = [x for x in piv_lo if x < og_entry]
+                nearest = max(obst) if obst else None
+            room_rr = ((nearest - og_entry) * sgn_og / og_risk) if (nearest and og_risk > 0) else float("inf")
+            cG = (og_risk > 0) and (room_rr >= 2.0)
+
+            # E. OI buildup & F. No event today (live fetch on top-20 candidates)
+            oi_st, oi_v = oi_state(sym, fetch=True)
+            ev_st = ev_state(sym, fetch=True)
+            cE = (oi_st == "pass")
+            cF = (ev_st == "no")
+
+            checks_og = [
+                ("1_market_side", c1),
+                ("2_volume_2x", c2),
+                ("3_breakout_PWH" if sgn_og > 0 else "3_breakdown_PWL", c3),
+                ("4_breakout_PDH" if sgn_og > 0 else "4_breakdown_PDL", c4),
+                ("5_15m_ema_10_20", c5),
+                ("6_sector_strength", c6),
+                ("A_vwap", cA),
+                ("B_opening_range", cB),
+                ("D_gap_under_3", cD),
+                ("H_move_under_2_5", cH),
+                ("E_oi_buildup", cE),
+                ("F_no_event_today", cF),
+                ("G_risk_reward_2", cG),
+            ]
+            # For non-live backtest runs, OI & events cannot be checked; exclude them from failed text like RJ scanner
+            og_passed = sum(1 for _, ok in checks_og if ok)
+            og_failed_keys = []
+            for ck, ok in checks_og:
+                if not ok:
+                    if (not live_oi) and ck == "E_oi_buildup":
+                        continue
+                    if (not live_events) and ck == "F_no_event_today":
+                        continue
+                    og_failed_keys.append(ck)
+            all_pass_og = (og_side is not None) and (og_passed == 13)
+            # rank_score matching scan.py
+            lvl_best = max(pdh, pwh if not np.isnan(pwh) else pdh) if sgn_og > 0 else min(pdl, pwl if not np.isnan(pwl) else pdl)
+            brk_dist = (p950 / lvl_best - 1) * 100 * sgn_og
+            edist = ((p950 / e20_og - 1) * 100) if e20_og else 0.0
+            rscore = (
+                min(0.0 if np.isnan(rvol10) else rvol10, 6.0)
+                + min(abs(sp or 0.0), 3.0)
+                + (1.0 if 0.2 <= brk_dist <= 1.5 else 0.3)
+                + max(0.0, 1.5 - abs(edist)) * 0.7
+                + min(99.0 if room_rr == float("inf") else room_rr, 4.0) * 0.3
+            )
+            item = {
+                "symbol": sym,
+                "side": sd,
+                "entry": round(og_entry, 2) if og_risk > 0 else round(p950, 2),
+                "sl": round(og_sl, 2) if og_risk > 0 else None,
+                "t1": round(og_t1, 2) if og_risk > 0 else None,
+                "move_pct": round(float(mv), 2),
+                "passed": og_passed,
+                "of": 13,
+                "failed": [OG_FAIL_NAMES.get(k, k) for k in og_failed_keys],
+                "all_pass": all_pass_og,
+                "rank_score": round(rscore, 3),
+                "oi": oi_st,
+                "event": ev_st,
+            }
+            if oi_v is not None:
+                item["oi_chg_pct"] = round(float(oi_v), 2)
+            og_all_evals.append(item)
+
+    og_pick_rows = sorted([x for x in og_all_evals if x["all_pass"]], key=lambda x: -x["rank_score"])[:3]
+    og_pick_syms = {x["symbol"] for x in og_pick_rows}
+    og_near_rows = sorted([x for x in og_all_evals if x["symbol"] not in og_pick_syms], key=lambda x: -x["passed"])[:3]
+
+    def _og_clean(x, is_pick=False):
+        d = {k: x[k] for k in ("symbol", "side", "entry", "move_pct", "passed", "of") if k in x}
+        if x.get("sl") is not None:
+            d["sl"] = x["sl"]
+        if x.get("t1") is not None:
+            d["t1"] = x["t1"]
+        if not is_pick:
+            d["failed"] = x["failed"]
+        if live_oi:
+            d["oi"] = x["oi"]
+            if "oi_chg_pct" in x:
+                d["oi_chg_pct"] = x["oi_chg_pct"]
+        if live_events:
+            d["event"] = x["event"]
+        return d
+
+    og_picks = [_og_clean(x, True) for x in og_pick_rows]
+    og_near = [_og_clean(x, False) for x in og_near_rows]
+
     return {"date": ds, "side": side, "nifty_move_pct": round(float(nmove), 2),
             "rj": {"picks": a_picks, "near": a_near, "no_pick": len(a_picks) == 0},
             "claude": {"picks": b_picks, "near": b_near, "no_pick": len(b_picks) == 0},
             "trend": {"picks": c_picks, "near": c_near, "no_pick": len(c_picks) == 0},
             "strict": {"picks": s_picks, "near": s_near, "no_pick": len(s_picks) == 0},
+            "og": {"picks": og_picks, "near": og_near, "no_pick": len(og_picks) == 0, "market_dir": og_dir, "market_score": og_score},
             "_rows": rows}
 
 
@@ -928,7 +1206,7 @@ def load_results():
 
 def scoreboard(days):
     out = {}
-    for key in ("rj", "claude", "trend", "strict"):
+    for key in ("og", "rj", "claude", "trend", "strict"):
         # days counted per scanner: a scanner only counts days on which it
         # has an entry (Strict starts 2026-11-23, the others cover all days).
         key_days = [d for d in days if key in d]
@@ -959,7 +1237,7 @@ def score_pending(store, daily):
     """Fill return_pct for picks from earlier days using daily closes."""
     for d in store["days"]:
         date = pd.Timestamp(d["date"])
-        for key in ("rj", "claude", "trend", "strict"):
+        for key in ("og", "rj", "claude", "trend", "strict"):
             for p in (d.get(key) or {}).get("picks", []):
                 if p.get("return_pct") is not None:
                     continue
@@ -978,8 +1256,8 @@ def record_day(store, day, source, rows_by_symbol):
     entry = {"date": day["date"], "source": source, "side": day["side"],
              "nifty_move_pct": day["nifty_move_pct"],
              "rj": day["rj"], "claude": day["claude"], "trend": day["trend"],
-             "strict": day["strict"]}
-    for key in ("rj", "claude", "trend", "strict"):
+             "strict": day["strict"], "og": day["og"]}
+    for key in ("og", "rj", "claude", "trend", "strict"):
         for p in entry[key]["picks"]:
             r = rows_by_symbol.get(p["symbol"])
             psgn = 1 if p.get("side", day["side"]) == "LONG" else -1
@@ -1052,6 +1330,13 @@ def main():
         return
     nifty_d = norm_daily(nd)
     nifty_5 = norm_intra(n5)
+    vix_d = None
+    try:
+        vx = yf.download("^INDIAVIX", period="2mo", interval="1d", auto_adjust=False, progress=False)
+        if len(vx):
+            vix_d = norm_daily(vx)
+    except Exception:
+        vix_d = None
     print("Data ready: daily", len(daily), "intraday", len(m5), flush=True)
 
     store = load_results()
@@ -1069,7 +1354,8 @@ def main():
     # Events check (criterion 11) starts Day 4, 2026-11-19 (RJ's call).
     day = evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms,
                    live_oi=live,
-                   live_events=live and date >= pd.Timestamp("2026-11-19"))
+                   live_events=live and date >= pd.Timestamp("2026-11-19"),
+                   vix_d=vix_d)
     if day is None:
         print("Not a trading day (or insufficient data) for", date.strftime("%Y-%m-%d"))
         if not args.dry_run:
@@ -1082,6 +1368,7 @@ def main():
     print("Claude Scanner picks:", [p["symbol"] for p in day["claude"]["picks"]] or "no pick")
     print("One-Direction picks: ", [p["symbol"] for p in day["trend"]["picks"]] or "no pick")
     print("Strict picks:        ", [p["symbol"] for p in day["strict"]["picks"]] or "no pick")
+    print("OG Scanner picks:    ", [p["symbol"] for p in day["og"]["picks"]] or "no pick", "| near:", [(p["symbol"], p["passed"]) for p in day["og"]["near"]])
 
     if not args.dry_run:
         source = "live" if live else ("backtest" if args.backfill else "live")
@@ -1093,7 +1380,7 @@ def main():
             # they are scored properly by the next run
             for d in store["days"]:
                 if d["date"] == day["date"]:
-                    for key in ("rj", "claude", "trend", "strict"):
+                    for key in ("og", "rj", "claude", "trend", "strict"):
                         for p in (d.get(key) or {}).get("picks", []):
                             p.pop("close", None)
                             p["return_pct"] = None

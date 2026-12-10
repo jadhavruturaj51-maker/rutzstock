@@ -54,7 +54,7 @@
   <div class="snapshot"><a href="index.html" style="color:#6b7280;">← Today's 9:50 list</a></div>
   <div class="snapshot" id="snapshot">Loading…</div>
 
-  <h2>Scoreboard <span class="who">— RJ Scanner vs One-Direction vs Strict</span></h2>
+  <h2>Scoreboard <span class="who">— OG Scanner vs RJ Scanner vs One-Direction vs Strict</span></h2>
   <div class="scores" id="scoreboard"></div>
 
   <div id="scanners"></div>
@@ -205,10 +205,12 @@ fetch("results.json", { cache: "no-store" })
       (data.updated_at ? " · Last updated: " + new Date(data.updated_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST" : "");
     var sb = data.scoreboard || {};
     document.getElementById("scoreboard").innerHTML =
+      scoreCard("OG Scanner (13 criteria)", sb.og) +
       scoreCard("Scanner A — RJ Scanner", sb.rj) +
       scoreCard("Scanner C — One-Direction", sb.trend) +
       scoreCard("Scanner D — Strict One-Direction", sb.strict);
     document.getElementById("scanners").innerHTML =
+      historySection(days, "og", "OG Scanner") +
       historySection(days, "rj", "Scanner A — RJ Scanner") +
       historySection(days, "trend", "Scanner C — One-Direction") +
       historySection(days, "strict", "Scanner D — Strict One-Direction");
