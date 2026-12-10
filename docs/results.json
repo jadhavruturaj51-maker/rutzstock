@@ -1,6 +1,205 @@
 {
  "days": [
   {
+   "date": "2026-12-10",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.23,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "NMDC",
+      "entry": 66.79,
+      "passed": 11,
+      "move_pct": -1.05,
+      "sl": 67.4,
+      "t1": 65.57,
+      "failed": [
+       "previous week low"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.31,
+      "event": "no"
+     },
+     {
+      "symbol": "KAYNES",
+      "entry": 2719.0,
+      "passed": 9,
+      "move_pct": -0.87,
+      "sl": 2739.3,
+      "t1": 2678.4,
+      "failed": [
+       "previous week low",
+       "volume 2x",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.07,
+      "event": "no"
+     },
+     {
+      "symbol": "KFINTECH",
+      "entry": 967.15,
+      "passed": 10,
+      "move_pct": -0.91,
+      "sl": 976.25,
+      "t1": 948.95,
+      "failed": [
+       "previous week low",
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.45,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "JSWSTEEL",
+      "entry": 1333.0,
+      "passed": 10,
+      "move_pct": -1.88,
+      "sl": 1353.7,
+      "t1": 1291.6,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.01,
+      "event": "no"
+     },
+     {
+      "symbol": "BANDHANBNK",
+      "entry": 156.81,
+      "passed": 11,
+      "move_pct": -2.15,
+      "sl": 159.02,
+      "t1": 152.39,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.7,
+      "event": "no"
+     },
+     {
+      "symbol": "POWERGRID",
+      "entry": 263.25,
+      "passed": 11,
+      "move_pct": -2.14,
+      "sl": 270.65,
+      "t1": 248.45,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.8,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "JSWSTEEL",
+      "entry": 1333.0,
+      "passed": 10,
+      "move_pct": -1.88,
+      "sl": 1353.7,
+      "t1": 1291.6,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.01,
+      "event": "no"
+     },
+     {
+      "symbol": "BANDHANBNK",
+      "entry": 156.81,
+      "passed": 11,
+      "move_pct": -2.15,
+      "sl": 159.02,
+      "t1": 152.39,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.7,
+      "event": "no"
+     },
+     {
+      "symbol": "POWERGRID",
+      "entry": 263.25,
+      "passed": 11,
+      "move_pct": -2.14,
+      "sl": 270.65,
+      "t1": 248.45,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.8,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "SAIL",
+      "side": "SHORT",
+      "entry": 153.9,
+      "passed": 11,
+      "move_pct": -5.15,
+      "sl": 156.67,
+      "t1": 148.36,
+      "failed": [
+       "5m body"
+      ]
+     },
+     {
+      "symbol": "BDL",
+      "side": "LONG",
+      "entry": 1173.7,
+      "passed": 11,
+      "move_pct": 4.11,
+      "sl": 1128.1,
+      "t1": 1264.9,
+      "failed": [
+       "wick cross"
+      ]
+     },
+     {
+      "symbol": "HAL",
+      "side": "LONG",
+      "entry": 5665.5,
+      "passed": 11,
+      "move_pct": 4.18,
+      "sl": 5458.5,
+      "t1": 6079.5,
+      "failed": [
+       "wick cross"
+      ]
+     }
+    ],
+    "no_pick": true
+   }
+  },
+  {
    "date": "2026-12-09",
    "source": "live",
    "side": "LONG",
@@ -4660,7 +4859,7 @@
  ],
  "scoreboard": {
   "rj": {
-   "days": 24,
+   "days": 25,
    "picks": 19,
    "scored": 19,
    "positive": 10,
@@ -4668,7 +4867,7 @@
    "avg_return": 0.22
   },
   "claude": {
-   "days": 24,
+   "days": 25,
    "picks": 19,
    "scored": 19,
    "positive": 15,
@@ -4676,7 +4875,7 @@
    "avg_return": 1.13
   },
   "trend": {
-   "days": 24,
+   "days": 25,
    "picks": 7,
    "scored": 7,
    "positive": 6,
@@ -4684,7 +4883,7 @@
    "avg_return": 2.06
   },
   "strict": {
-   "days": 12,
+   "days": 13,
    "picks": 20,
    "scored": 20,
    "positive": 8,
@@ -4692,5 +4891,5 @@
    "avg_return": 0.05
   }
  },
- "updated_at": "2026-12-09T23:59:25+05:30"
+ "updated_at": "2026-12-10T09:50:40+05:30"
 }
