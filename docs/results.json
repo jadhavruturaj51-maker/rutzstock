@@ -1,6 +1,276 @@
 {
  "days": [
   {
+   "date": "2026-12-15",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.14,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "OIL",
+      "entry": 420.75,
+      "passed": 11,
+      "move_pct": -1.46,
+      "sl": 424.15,
+      "t1": 413.95,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.13,
+      "event": "no"
+     },
+     {
+      "symbol": "GODFRYPHLP",
+      "entry": 1701.0,
+      "passed": 11,
+      "move_pct": -2.28,
+      "sl": 1733.5,
+      "t1": 1636.0,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.32,
+      "event": "no"
+     },
+     {
+      "symbol": "RADICO",
+      "entry": 4541.5,
+      "passed": 11,
+      "move_pct": -1.38,
+      "sl": 4645.3,
+      "t1": 4333.9,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.47,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "JINDALSTEL",
+      "entry": 1086.0,
+      "passed": 11,
+      "move_pct": -1.31,
+      "sl": 1102.6,
+      "t1": 1052.8,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.42,
+      "event": "no"
+     },
+     {
+      "symbol": "VEDL",
+      "entry": 229.64,
+      "passed": 10,
+      "move_pct": -1.93,
+      "sl": 233.35,
+      "t1": 222.22,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.57,
+      "event": "no"
+     },
+     {
+      "symbol": "SHRIRAMFIN",
+      "entry": 891.8,
+      "passed": 11,
+      "move_pct": -0.69,
+      "sl": 909.8,
+      "t1": 855.8,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.33,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "JINDALSTEL",
+      "entry": 1086.0,
+      "passed": 11,
+      "move_pct": -1.31,
+      "sl": 1102.6,
+      "t1": 1052.8,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.42,
+      "event": "no"
+     },
+     {
+      "symbol": "VEDL",
+      "entry": 229.64,
+      "passed": 10,
+      "move_pct": -1.93,
+      "sl": 233.35,
+      "t1": 222.22,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.57,
+      "event": "no"
+     },
+     {
+      "symbol": "SHRIRAMFIN",
+      "entry": 891.8,
+      "passed": 11,
+      "move_pct": -0.69,
+      "sl": 909.8,
+      "t1": 855.8,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.33,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [
+     {
+      "symbol": "GAIL",
+      "side": "SHORT",
+      "entry": 188.97,
+      "passed": 12,
+      "move_pct": -5.93,
+      "sl": 197.3,
+      "t1": 172.31,
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "PATANJALI",
+      "side": "SHORT",
+      "entry": 338.55,
+      "passed": 11,
+      "move_pct": -4.35,
+      "sl": 356.0,
+      "t1": 303.65,
+      "failed": [
+       "wick cross"
+      ]
+     },
+     {
+      "symbol": "SHREECEM",
+      "side": "SHORT",
+      "entry": 23325.0,
+      "passed": 10,
+      "move_pct": -3.34,
+      "sl": 23680.0,
+      "t1": 22615.0,
+      "failed": [
+       "EMA20 distance 3%",
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "MPHASIS",
+      "side": "LONG",
+      "entry": 2493.8,
+      "passed": 10,
+      "move_pct": 3.05,
+      "sl": 2432.4,
+      "t1": 2616.6,
+      "failed": [
+       "wick cross",
+       "EMA20 distance 3%"
+      ]
+     }
+    ],
+    "no_pick": false
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "VEDL",
+      "side": "SHORT",
+      "entry": 229.4,
+      "move_pct": -1.93,
+      "passed": 11,
+      "of": 13,
+      "sl": 231.35,
+      "t1": 225.5,
+      "failed": [
+       "market direction",
+       "volume 2x (10d & 15d)"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.57,
+      "event": "no"
+     },
+     {
+      "symbol": "SHREECEM",
+      "side": "SHORT",
+      "entry": 23324.95,
+      "move_pct": -3.34,
+      "passed": 10,
+      "of": 13,
+      "sl": 23650.05,
+      "t1": 22674.75,
+      "failed": [
+       "market direction",
+       "move under 2.5%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.28,
+      "event": "no"
+     },
+     {
+      "symbol": "OIL",
+      "side": "SHORT",
+      "entry": 420.65,
+      "move_pct": -1.46,
+      "passed": 10,
+      "of": 13,
+      "sl": 423.2,
+      "t1": 415.55,
+      "failed": [
+       "market direction",
+       "volume 2x (10d & 15d)",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.13,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "SIDEWAYS",
+    "market_score": -1
+   }
+  },
+  {
    "date": "2026-12-14",
    "source": "live",
    "side": "LONG",
@@ -166,7 +436,8 @@
       "move_pct": -5.42,
       "sl": 5309.5,
       "t1": 4993.0,
-      "return_pct": null
+      "return_pct": -1.03,
+      "close": 5257.5
      }
     ],
     "near": [
@@ -5464,7 +5735,7 @@
  ],
  "scoreboard": {
   "og": {
-   "days": 3,
+   "days": 4,
    "picks": 0,
    "scored": 0,
    "positive": 0,
@@ -5472,7 +5743,7 @@
    "avg_return": null
   },
   "rj": {
-   "days": 27,
+   "days": 28,
    "picks": 19,
    "scored": 19,
    "positive": 10,
@@ -5480,7 +5751,7 @@
    "avg_return": 0.22
   },
   "claude": {
-   "days": 27,
+   "days": 28,
    "picks": 19,
    "scored": 19,
    "positive": 15,
@@ -5488,7 +5759,7 @@
    "avg_return": 1.13
   },
   "trend": {
-   "days": 27,
+   "days": 28,
    "picks": 7,
    "scored": 7,
    "positive": 6,
@@ -5496,13 +5767,13 @@
    "avg_return": 2.06
   },
   "strict": {
-   "days": 15,
-   "picks": 22,
-   "scored": 21,
+   "days": 16,
+   "picks": 23,
+   "scored": 22,
    "positive": 9,
-   "pct_positive": 42.9,
-   "avg_return": 0.06
+   "pct_positive": 40.9,
+   "avg_return": 0.01
   }
  },
- "updated_at": "2026-12-14T09:52:26+05:30"
+ "updated_at": "2026-12-15T09:49:16+05:30"
 }
