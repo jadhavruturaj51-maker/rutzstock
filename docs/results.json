@@ -163,7 +163,8 @@
       "move_pct": -5.93,
       "sl": 197.3,
       "t1": 172.31,
-      "return_pct": null
+      "return_pct": 1.23,
+      "close": 186.65
      }
     ],
     "near": [
@@ -5769,11 +5770,11 @@
   "strict": {
    "days": 16,
    "picks": 23,
-   "scored": 22,
-   "positive": 9,
-   "pct_positive": 40.9,
-   "avg_return": 0.01
+   "scored": 23,
+   "positive": 10,
+   "pct_positive": 43.5,
+   "avg_return": 0.06
   }
  },
- "updated_at": "2026-12-15T09:49:16+05:30"
+ "updated_at": "2026-12-16T09:45:58+05:30"
 }
