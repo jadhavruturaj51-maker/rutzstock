@@ -1,6 +1,336 @@
 {
  "days": [
   {
+   "date": "2026-12-16",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.82,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "KAYNES",
+      "entry": 2611.6,
+      "passed": 10,
+      "move_pct": -1.75,
+      "sl": 2639.0,
+      "t1": 2556.8,
+      "failed": [
+       "volume 2x",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.41,
+      "event": "no"
+     },
+     {
+      "symbol": "WIPRO",
+      "entry": 192.03,
+      "passed": 11,
+      "move_pct": -1.11,
+      "sl": 194.06,
+      "t1": 187.97,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.14,
+      "event": "no"
+     },
+     {
+      "symbol": "OFSS",
+      "entry": 9356.0,
+      "passed": 11,
+      "move_pct": -1.51,
+      "sl": 9630.0,
+      "t1": 8808.0,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.63,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [
+     {
+      "symbol": "OFSS",
+      "entry": 9356.0,
+      "passed": 12,
+      "move_pct": -1.51,
+      "sl": 9630.0,
+      "t1": 8808.0,
+      "oi": "pass",
+      "oi_chg_pct": 1.63,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "PNB",
+      "entry": 143.1,
+      "passed": 12,
+      "move_pct": -1.41,
+      "sl": 145.8,
+      "t1": 137.7,
+      "oi": "pass",
+      "oi_chg_pct": 2.11,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "SBIN",
+      "entry": 1097.9,
+      "passed": 12,
+      "move_pct": -1.92,
+      "sl": 1120.5,
+      "t1": 1052.7,
+      "oi": "pass",
+      "oi_chg_pct": 0.82,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "BANDHANBNK",
+      "entry": 151.0,
+      "passed": 11,
+      "move_pct": -2.33,
+      "sl": 154.34,
+      "t1": 144.32,
+      "failed": [
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.15,
+      "event": "no"
+     },
+     {
+      "symbol": "VMM",
+      "entry": 78.47,
+      "passed": 11,
+      "move_pct": -0.98,
+      "sl": 80.27,
+      "t1": 74.87,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.5,
+      "event": "no"
+     },
+     {
+      "symbol": "BANKBARODA",
+      "entry": 290.1,
+      "passed": 11,
+      "move_pct": -2.14,
+      "sl": 295.9,
+      "t1": 278.5,
+      "failed": [
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": 0.0,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "trend": {
+    "picks": [
+     {
+      "symbol": "OFSS",
+      "entry": 9356.0,
+      "passed": 12,
+      "move_pct": -1.51,
+      "sl": 9630.0,
+      "t1": 8808.0,
+      "oi": "pass",
+      "oi_chg_pct": 1.63,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "SBIN",
+      "entry": 1097.9,
+      "passed": 12,
+      "move_pct": -1.92,
+      "sl": 1120.5,
+      "t1": 1052.7,
+      "oi": "pass",
+      "oi_chg_pct": 0.82,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "PNB",
+      "entry": 143.1,
+      "passed": 12,
+      "move_pct": -1.41,
+      "sl": 145.8,
+      "t1": 137.7,
+      "failed": [
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 2.11,
+      "event": "no"
+     },
+     {
+      "symbol": "BANDHANBNK",
+      "entry": 151.0,
+      "passed": 11,
+      "move_pct": -2.33,
+      "sl": 154.34,
+      "t1": 144.32,
+      "failed": [
+       "move band 0.8-2.0%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.15,
+      "event": "no"
+     },
+     {
+      "symbol": "VMM",
+      "entry": 78.47,
+      "passed": 11,
+      "move_pct": -0.98,
+      "sl": 80.27,
+      "t1": 74.87,
+      "failed": [
+       "sector strength 1%",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.5,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "strict": {
+    "picks": [
+     {
+      "symbol": "MAHABANK",
+      "side": "SHORT",
+      "entry": 94.3,
+      "passed": 12,
+      "move_pct": -9.55,
+      "sl": 102.8,
+      "t1": 77.3,
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "HCLTECH",
+      "side": "SHORT",
+      "entry": 1475.5,
+      "passed": 11,
+      "move_pct": -3.49,
+      "sl": 1511.4,
+      "t1": 1403.7,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "DATAPATTNS",
+      "side": "LONG",
+      "entry": 4960.0,
+      "passed": 10,
+      "move_pct": 6.44,
+      "sl": 4627.0,
+      "t1": 5626.0,
+      "failed": [
+       "wick cross",
+       "gap"
+      ]
+     },
+     {
+      "symbol": "BANKINDIA",
+      "side": "SHORT",
+      "entry": 167.64,
+      "passed": 10,
+      "move_pct": -3.16,
+      "sl": 173.97,
+      "t1": 154.98,
+      "failed": [
+       "gap",
+       "volume 3x"
+      ]
+     }
+    ],
+    "no_pick": false
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "GLENMARK",
+      "side": "LONG",
+      "entry": 3119.65,
+      "move_pct": 1.09,
+      "passed": 11,
+      "of": 13,
+      "sl": 3086.45,
+      "t1": 3186.05,
+      "failed": [
+       "market direction",
+       "sector top 5"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.5,
+      "event": "no"
+     },
+     {
+      "symbol": "INDIANB",
+      "side": "SHORT",
+      "entry": 888.1,
+      "move_pct": -2.87,
+      "passed": 11,
+      "of": 13,
+      "sl": 904.7,
+      "t1": 854.9,
+      "failed": [
+       "market direction",
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.54,
+      "event": "no"
+     },
+     {
+      "symbol": "MAHABANK",
+      "side": "SHORT",
+      "entry": 94.1,
+      "move_pct": -9.55,
+      "passed": 10,
+      "of": 13,
+      "sl": 98.85,
+      "t1": 84.6,
+      "failed": [
+       "market direction",
+       "move under 2.5%",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 38.04,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "SIDEWAYS",
+    "market_score": 0
+   }
+  },
+  {
    "date": "2026-12-15",
    "source": "live",
    "side": "SHORT",
@@ -5736,7 +6066,7 @@
  ],
  "scoreboard": {
   "og": {
-   "days": 4,
+   "days": 5,
    "picks": 0,
    "scored": 0,
    "positive": 0,
@@ -5744,7 +6074,7 @@
    "avg_return": null
   },
   "rj": {
-   "days": 28,
+   "days": 29,
    "picks": 19,
    "scored": 19,
    "positive": 10,
@@ -5752,29 +6082,29 @@
    "avg_return": 0.22
   },
   "claude": {
-   "days": 28,
-   "picks": 19,
+   "days": 29,
+   "picks": 22,
    "scored": 19,
    "positive": 15,
    "pct_positive": 78.9,
    "avg_return": 1.13
   },
   "trend": {
-   "days": 28,
-   "picks": 7,
+   "days": 29,
+   "picks": 9,
    "scored": 7,
    "positive": 6,
    "pct_positive": 85.7,
    "avg_return": 2.06
   },
   "strict": {
-   "days": 16,
-   "picks": 23,
+   "days": 17,
+   "picks": 24,
    "scored": 23,
    "positive": 10,
    "pct_positive": 43.5,
    "avg_return": 0.06
   }
  },
- "updated_at": "2026-12-16T09:50:06+05:30"
+ "updated_at": "2026-12-16T10:40:18+05:30"
 }
