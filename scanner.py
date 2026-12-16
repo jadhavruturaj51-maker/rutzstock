@@ -525,10 +525,21 @@ def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
     # Nifty direction at 9:50
     nday = nifty_5[nifty_5.index.strftime("%Y-%m-%d") == ds]
     nc = nday[nday.index.strftime("%H:%M") == "09:45"]
-    if not len(nc) or prev not in nifty_d.index:
+    if not len(nc):
         return None
+    if prev in nifty_d.index:
+        nprev_close = float(nifty_d.loc[prev, "Close"])
+    else:
+        # Yahoo sometimes drops a day from ^NSEI daily (2026-12-15 was
+        # missing, which silently skipped the whole 2026-12-16 scan) -
+        # fall back to the previous day's last 5m close.
+        pday = nifty_5[nifty_5.index.strftime("%Y-%m-%d")
+                       == prev.strftime("%Y-%m-%d")]
+        if not len(pday):
+            return None
+        nprev_close = float(pday["Close"].iloc[-1])
     n950 = float(nc["Close"].iloc[0])
-    nmove = (n950 / float(nifty_d.loc[prev, "Close"]) - 1) * 100
+    nmove = (n950 / nprev_close - 1) * 100
     side = "LONG" if nmove > 0 else "SHORT"
     sgn = 1 if side == "LONG" else -1
     long_side = sgn > 0
@@ -1273,18 +1284,27 @@ def record_day(store, day, source, rows_by_symbol):
 
 # ---------------------------------------------------------------- main
 def wait_for_candle(today_ds):
-    """Live mode: poll until today's 09:45 candle exists (data lag buffer),
-    or give up at 10:25 IST (holiday / no data)."""
+    """Live mode: poll until today's 09:45 candle exists for RELIANCE and
+    Nifty (data lag buffer), or give up at 10:25 IST (holiday / no data).
+    Nifty is included because evaluate() needs its 09:45 candle; waiting
+    only for RELIANCE let a lagging Nifty feed silently skip the day."""
     deadline = datetime.now(IST).replace(hour=10, minute=25, second=0, microsecond=0)
     while True:
         try:
-            df = yf.download(["RELIANCE.NS"], period="5d", interval="5m",
-                             auto_adjust=False, progress=False)
-            if len(df):
+            ok = True
+            for ticker in ("RELIANCE.NS", "^NSEI"):
+                df = yf.download([ticker], period="5d", interval="5m",
+                                 auto_adjust=False, progress=False)
+                if not len(df):
+                    ok = False
+                    break
                 d = norm_intra(df)
                 day = d[d.index.strftime("%Y-%m-%d") == today_ds]
-                if len(day) and "09:45" in set(day.index.strftime("%H:%M")):
-                    return True
+                if not len(day) or "09:45" not in set(day.index.strftime("%H:%M")):
+                    ok = False
+                    break
+            if ok:
+                return True
         except Exception as e:
             print("poll error", e, flush=True)
         if datetime.now(IST) >= deadline:
