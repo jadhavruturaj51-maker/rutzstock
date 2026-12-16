@@ -66,7 +66,8 @@
       "oi": "pass",
       "oi_chg_pct": 1.63,
       "event": "no",
-      "return_pct": null
+      "return_pct": -0.36,
+      "close": 9390.0
      },
      {
       "symbol": "PNB",
@@ -78,7 +79,8 @@
       "oi": "pass",
       "oi_chg_pct": 2.11,
       "event": "no",
-      "return_pct": null
+      "return_pct": -0.0,
+      "close": 143.1
      },
      {
       "symbol": "SBIN",
@@ -90,7 +92,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.82,
       "event": "no",
-      "return_pct": null
+      "return_pct": 2.18,
+      "close": 1074.0
      }
     ],
     "near": [
@@ -151,7 +154,8 @@
       "oi": "pass",
       "oi_chg_pct": 1.63,
       "event": "no",
-      "return_pct": null
+      "return_pct": -0.36,
+      "close": 9390.0
      },
      {
       "symbol": "SBIN",
@@ -163,7 +167,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.82,
       "event": "no",
-      "return_pct": null
+      "return_pct": 2.18,
+      "close": 1074.0
      }
     ],
     "near": [
@@ -224,7 +229,8 @@
       "move_pct": -9.55,
       "sl": 102.8,
       "t1": 77.3,
-      "return_pct": null
+      "return_pct": -0.58,
+      "close": 94.85
      }
     ],
     "near": [
@@ -6084,27 +6090,27 @@
   "claude": {
    "days": 29,
    "picks": 22,
-   "scored": 19,
-   "positive": 15,
-   "pct_positive": 78.9,
-   "avg_return": 1.13
+   "scored": 22,
+   "positive": 16,
+   "pct_positive": 72.7,
+   "avg_return": 1.05
   },
   "trend": {
    "days": 29,
    "picks": 9,
-   "scored": 7,
-   "positive": 6,
-   "pct_positive": 85.7,
-   "avg_return": 2.06
+   "scored": 9,
+   "positive": 7,
+   "pct_positive": 77.8,
+   "avg_return": 1.8
   },
   "strict": {
    "days": 17,
    "picks": 24,
-   "scored": 23,
+   "scored": 24,
    "positive": 10,
-   "pct_positive": 43.5,
-   "avg_return": 0.06
+   "pct_positive": 41.7,
+   "avg_return": 0.03
   }
  },
- "updated_at": "2026-12-16T10:40:18+05:30"
+ "updated_at": "2026-12-16T20:53:00+05:30"
 }
