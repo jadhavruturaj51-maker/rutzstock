@@ -61,9 +61,6 @@
 
   <div id="scanners"></div>
 
-  <h2>Swing Trading <span class="who">(7-day big-move · experimental)</span></h2>
-  <div id="swing"><div class="card"><div class="nopick">Loading…</div></div></div>
-
   <div class="foot">PASSED is counted out of 12. Live scans check OI buildup from Moneycontrol's live OI data (maximum 11/12) and, from 19 Nov 2026, same-day events too — board meetings via Moneycontrol, results and ex-dividend dates via Yahoo — so the maximum is then 12/12. Backtest days check neither (maximum 10/12). Unchecked criteria are not failed; they are marked "not checked" in the Failed column. OG Scanner uses all 13 criteria (5-signal market mood, top 20 F&O, 2x vol vs 10d & 15d avg, PWH/PDH with 15m close, 15m EMA10/20, top-5 sector beating Nifty, VWAP, opening range, gap < 3%, move < 2.5%, live OI buildup, no event today, and 1:2 R:R vs 60d pivots). Scanner D (Strict) uses price/volume criteria only — it does not check OI or events, and each stock is judged in its own direction (Nifty ignored).</div>
   <div class="foot"><a href="backtest.html" style="color:#6b7280;">Backtest results →</a></div>
   <div class="foot">own risk, not advice. This scan is for information only; the decisions and the losses are yours.</div>
@@ -149,91 +146,6 @@ fetch("results.json", { cache: "no-store" })
   });
 }
 loadData();
-
-// ---- Swing Trading (docs/swing.json, updated weekday evenings ~16:45 IST)
-function fmtPrice(v) {
-  if (v === null || v === undefined) return "—";
-  return Number(v).toFixed(2);
-}
-function swingNewRow(p) {
-  // Entry is next session's open; until then levels are indicative (~)
-  // from the signal close.
-  var entered = p.entry !== null && p.entry !== undefined;
-  var entry = entered ? fmtPrice(p.entry) : "~" + fmtPrice(p.signal_close);
-  var target = entered ? fmtPrice(p.target) : "~" + fmtPrice(p.signal_close * 1.20);
-  var sl = entered ? fmtPrice(p.sl) : "~" + fmtPrice(p.signal_close * 0.95);
-  return "<tr><td class='sym'>" + esc(p.symbol) + "</td><td>" + entry +
-         "</td><td>" + target + "</td><td>" + sl + "</td></tr>";
-}
-function swingOpenRow(p) {
-  var ret = fmtMove(p.return_pct);
-  var cls = (p.return_pct === null || p.return_pct === undefined) ? ""
-            : (p.return_pct >= 0 ? "pos" : "neg");
-  return "<tr><td class='sym'>" + esc(p.symbol) +
-         "<div class='nc' style='font-weight:400;color:var(--dim);'>signal " + p.signal_date + "</div></td>" +
-         "<td>" + fmtPrice(p.entry) + "</td><td>" + fmtPrice(p.target) +
-         "</td><td>" + fmtPrice(p.sl) + "</td><td>" + p.sessions_held + "/7</td>" +
-         "<td class='" + cls + "' style='font-weight:700;'>" + ret + "</td></tr>";
-}
-function swingSection(data) {
-  var open = data.open || [], closed = data.closed || [];
-  var sb = data.scoreboard || {};
-  var newPicks = open.filter(function (p) { return p.signal_date === data.last_signal_date; });
-  var olderOpen = open.filter(function (p) { return p.signal_date !== data.last_signal_date; });
-  var status = newPicks.length
-    ? "NEW PICK — " + newPicks.length + " stock" + (newPicks.length > 1 ? "s" : "") + " (entry at next open)"
-    : "no new pick today";
-  var html = '<div class="card"><div class="card-head">' +
-             (data.last_signal_date || "—") + ' — <span class="status">' + status + "</span>" +
-             '<span class="tag">evening scan</span></div>';
-  if (newPicks.length) {
-    html += "<table><thead><tr><th>Stock</th><th>Entry ref</th><th>Target +20%</th><th>SL −5%</th></tr></thead><tbody>" +
-            newPicks.map(swingNewRow).join("") + "</tbody></table>" +
-            '<div class="nopick">~ levels are indicative from the signal close; final entry/target/SL fix at the next session\'s open.</div>';
-  } else {
-    html += '<div class="nopick">No swing pick today — this scanner gives only ~5–6 picks a month, so most days are empty.</div>';
-  }
-  if (olderOpen.length) {
-    html += '<div class="card-head" style="margin-top:12px;">Open picks</div>' +
-            "<table><thead><tr><th>Stock</th><th>Entry</th><th>Target</th><th>SL</th><th>Day</th><th>Return</th></tr></thead><tbody>" +
-            olderOpen.map(swingOpenRow).join("") + "</tbody></table>";
-  }
-  if (sb.total) {
-    html += '<div class="card-head" style="margin-top:12px;">Live scoreboard — ' +
-            sb.total + " closed · " + sb.positive_pct + "% positive · avg " +
-            fmtMove(sb.avg_return_pct) + " per pick · " + sb.target_hits +
-            " hit +20% target</div>";
-    var recent = closed.slice(-5).reverse();
-    html += "<table><thead><tr><th>Stock</th><th>Outcome</th><th>Return</th></tr></thead><tbody>" +
-            recent.map(function (p) {
-              var cls = p.return_pct >= 0 ? "pos" : "neg";
-              return "<tr class='near'><td class='sym'>" + esc(p.symbol) +
-                     "<div class='nc' style='font-weight:400;'>signal " + p.signal_date + "</div></td>" +
-                     "<td>" + p.outcome + "</td><td class='" + cls + "'>" +
-                     fmtMove(p.return_pct) + "</td></tr>";
-            }).join("") + "</tbody></table>";
-  } else {
-    html += '<div class="nopick" style="margin-top:8px;">Live scoreboard: no closed picks yet — it starts with the first completed pick.</div>';
-  }
-  html += '<div class="foot">Experimental — backtest (2 years, 218 F&amp;O stocks): ~54% of picks positive, ' +
-          'average +2.4% per pick, ~12% hit the +20% target, ~5–6 picks a month. ' +
-          'No profit guarantee; not a recommendation. Rules: close above 20 EMA after a sharp ' +
-          '5-day fall (≤ −5%) in a volatile stock (ATR ≥ 4%); entry next open, +20% target, ' +
-          '−5% stoploss, exit after 7 sessions. Updated weekday evenings ~16:45 IST.</div>';
-  return html + "</div>";
-}
-function loadSwing() {
-  fetch("swing.json", { cache: "no-store" })
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      document.getElementById("swing").innerHTML = swingSection(data);
-    })
-    .catch(function () {
-      document.getElementById("swing").innerHTML =
-        '<div class="card"><div class="nopick">Swing data not available yet.</div></div>';
-    });
-}
-loadSwing();
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(function () {});
 }
