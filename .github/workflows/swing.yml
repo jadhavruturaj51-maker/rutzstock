@@ -1,0 +1,48 @@
+name: Swing Trading scan
+
+# Weekday evenings 16:45 IST (11:15 UTC), after market close: swing signals
+# are computed on the completed daily candle, entry is next session's open.
+# Separate from the 09:50 intraday scan (scan.yml) — own concurrency group,
+# own state file (docs/swing.json). swing_scan.py is idempotent, so the
+# backup trigger and manual re-runs are harmless no-ops.
+on:
+  schedule:
+    - cron: "15 11 * * 1-5"
+    # Backup in case GitHub's scheduler drops/delays the first trigger.
+    - cron: "0 12 * * 1-5"
+  workflow_dispatch: {}
+
+concurrency:
+  group: swing-scan
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  swing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run swing scanner
+        run: python swing_scan.py
+
+      - name: Commit swing results
+        run: |
+          git config user.name "fo-scanner-bot"
+          git config user.email "actions@github.com"
+          git add docs/swing.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "swing: $(date -u +%F)"
+            git push
+          fi
