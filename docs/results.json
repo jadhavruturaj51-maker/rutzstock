@@ -65,7 +65,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.34,
       "event": "no",
-      "return_pct": null
+      "return_pct": -1.92,
+      "close": 3492.4
      },
      {
       "symbol": "MARUTI",
@@ -77,7 +78,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.58,
       "event": "no",
-      "return_pct": null
+      "return_pct": -1.04,
+      "close": 13507.0
      },
      {
       "symbol": "TMPV",
@@ -89,7 +91,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.73,
       "event": "no",
-      "return_pct": null
+      "return_pct": 0.14,
+      "close": 254.0
      }
     ],
     "near": [
@@ -153,7 +156,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.34,
       "event": "no",
-      "return_pct": null
+      "return_pct": -1.92,
+      "close": 3492.4
      },
      {
       "symbol": "MARUTI",
@@ -165,7 +169,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.58,
       "event": "no",
-      "return_pct": null
+      "return_pct": -1.04,
+      "close": 13507.0
      },
      {
       "symbol": "TMPV",
@@ -177,7 +182,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.73,
       "event": "no",
-      "return_pct": null
+      "return_pct": 0.14,
+      "close": 254.0
      }
     ],
     "near": [
@@ -240,7 +246,8 @@
       "move_pct": 6.35,
       "sl": 3814.4,
       "t1": 4383.5,
-      "return_pct": null
+      "return_pct": -4.92,
+      "close": 3807.0
      },
      {
       "symbol": "CGPOWER",
@@ -250,7 +257,8 @@
       "move_pct": 4.58,
       "sl": 803.45,
       "t1": 878.0,
-      "return_pct": null
+      "return_pct": -1.73,
+      "close": 814.0
      },
      {
       "symbol": "ABB",
@@ -260,7 +268,8 @@
       "move_pct": 3.81,
       "sl": 7509.0,
       "t1": 8178.0,
-      "return_pct": null
+      "return_pct": -2.48,
+      "close": 7540.0
      }
     ],
     "near": [
@@ -6450,27 +6459,27 @@
   "claude": {
    "days": 30,
    "picks": 25,
-   "scored": 22,
-   "positive": 16,
-   "pct_positive": 72.7,
-   "avg_return": 1.05
+   "scored": 25,
+   "positive": 17,
+   "pct_positive": 68.0,
+   "avg_return": 0.82
   },
   "trend": {
    "days": 30,
    "picks": 12,
-   "scored": 9,
-   "positive": 7,
-   "pct_positive": 77.8,
-   "avg_return": 1.8
+   "scored": 12,
+   "positive": 8,
+   "pct_positive": 66.7,
+   "avg_return": 1.12
   },
   "strict": {
    "days": 18,
    "picks": 27,
-   "scored": 24,
+   "scored": 27,
    "positive": 10,
-   "pct_positive": 41.7,
-   "avg_return": 0.03
+   "pct_positive": 37.0,
+   "avg_return": -0.31
   }
  },
- "updated_at": "2026-12-17T09:51:42+05:30"
+ "updated_at": "2026-12-17T16:27:10+05:30"
 }
