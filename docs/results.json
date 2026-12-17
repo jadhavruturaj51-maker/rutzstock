@@ -1,6 +1,366 @@
 {
  "days": [
   {
+   "date": "2026-12-17",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.61,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "AMBER",
+      "entry": 6447.5,
+      "passed": 11,
+      "move_pct": -3.8,
+      "sl": 6683.5,
+      "t1": 5975.5,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.32,
+      "event": "no"
+     },
+     {
+      "symbol": "MARUTI",
+      "entry": 13368.0,
+      "passed": 11,
+      "move_pct": -1.71,
+      "sl": 13598.0,
+      "t1": 12908.0,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.58,
+      "event": "no"
+     },
+     {
+      "symbol": "VMM",
+      "entry": 76.5,
+      "passed": 11,
+      "move_pct": -2.58,
+      "sl": 78.25,
+      "t1": 73.0,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.57,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [
+     {
+      "symbol": "M&M",
+      "entry": 3426.7,
+      "passed": 12,
+      "move_pct": -1.79,
+      "sl": 3497.1,
+      "t1": 3285.9,
+      "oi": "pass",
+      "oi_chg_pct": 0.34,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "MARUTI",
+      "entry": 13368.0,
+      "passed": 12,
+      "move_pct": -1.71,
+      "sl": 13598.0,
+      "t1": 12908.0,
+      "oi": "pass",
+      "oi_chg_pct": 0.58,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "TMPV",
+      "entry": 254.35,
+      "passed": 12,
+      "move_pct": -1.2,
+      "sl": 259.45,
+      "t1": 244.15,
+      "oi": "pass",
+      "oi_chg_pct": 0.73,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "JIOFIN",
+      "entry": 209.4,
+      "passed": 11,
+      "move_pct": -0.55,
+      "sl": 212.62,
+      "t1": 202.96,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.28,
+      "event": "no"
+     },
+     {
+      "symbol": "GODFRYPHLP",
+      "entry": 1649.0,
+      "passed": 9,
+      "move_pct": -0.66,
+      "sl": 1665.0,
+      "t1": 1617.0,
+      "failed": [
+       "VWAP distance 0.5%",
+       "RSI limit",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.18,
+      "event": "no"
+     },
+     {
+      "symbol": "ITC",
+      "entry": 294.2,
+      "passed": 10,
+      "move_pct": -1.51,
+      "sl": 297.25,
+      "t1": 288.1,
+      "failed": [
+       "VWAP distance 0.5%",
+       "RSI limit"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.57,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "trend": {
+    "picks": [
+     {
+      "symbol": "M&M",
+      "entry": 3426.7,
+      "passed": 12,
+      "move_pct": -1.79,
+      "sl": 3497.1,
+      "t1": 3285.9,
+      "oi": "pass",
+      "oi_chg_pct": 0.34,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "MARUTI",
+      "entry": 13368.0,
+      "passed": 12,
+      "move_pct": -1.71,
+      "sl": 13598.0,
+      "t1": 12908.0,
+      "oi": "pass",
+      "oi_chg_pct": 0.58,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "TMPV",
+      "entry": 254.35,
+      "passed": 12,
+      "move_pct": -1.2,
+      "sl": 259.45,
+      "t1": 244.15,
+      "oi": "pass",
+      "oi_chg_pct": 0.73,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "JIOFIN",
+      "entry": 209.4,
+      "passed": 11,
+      "move_pct": -0.55,
+      "sl": 212.62,
+      "t1": 202.96,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.28,
+      "event": "no"
+     },
+     {
+      "symbol": "ITC",
+      "entry": 294.2,
+      "passed": 10,
+      "move_pct": -1.51,
+      "sl": 297.25,
+      "t1": 288.1,
+      "failed": [
+       "VWAP distance 0.5%",
+       "RSI limit",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.57,
+      "event": "no"
+     },
+     {
+      "symbol": "INOXWIND",
+      "entry": 48.75,
+      "passed": 10,
+      "move_pct": -1.24,
+      "sl": 49.19,
+      "t1": 47.87,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.14,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "strict": {
+    "picks": [
+     {
+      "symbol": "SIEMENS",
+      "side": "LONG",
+      "entry": 4004.1,
+      "passed": 12,
+      "move_pct": 6.35,
+      "sl": 3814.4,
+      "t1": 4383.5,
+      "return_pct": null
+     },
+     {
+      "symbol": "CGPOWER",
+      "side": "LONG",
+      "entry": 828.3,
+      "passed": 12,
+      "move_pct": 4.58,
+      "sl": 803.45,
+      "t1": 878.0,
+      "return_pct": null
+     },
+     {
+      "symbol": "ABB",
+      "side": "LONG",
+      "entry": 7732.0,
+      "passed": 12,
+      "move_pct": 3.81,
+      "sl": 7509.0,
+      "t1": 8178.0,
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "POWERINDIA",
+      "side": "LONG",
+      "entry": 32375.0,
+      "passed": 12,
+      "move_pct": 4.07,
+      "sl": 31560.0,
+      "t1": 34005.0,
+      "failed": []
+     },
+     {
+      "symbol": "AMBER",
+      "side": "SHORT",
+      "entry": 6447.5,
+      "passed": 11,
+      "move_pct": -3.8,
+      "sl": 6683.5,
+      "t1": 5975.5,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "PATANJALI",
+      "side": "SHORT",
+      "entry": 308.6,
+      "passed": 10,
+      "move_pct": -6.48,
+      "sl": 336.2,
+      "t1": 253.4,
+      "failed": [
+       "wick cross",
+       "gap"
+      ]
+     }
+    ],
+    "no_pick": false
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "PATANJALI",
+      "side": "SHORT",
+      "entry": 304.25,
+      "move_pct": -6.48,
+      "passed": 12,
+      "of": 13,
+      "sl": 325.05,
+      "t1": 262.65,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 6.37,
+      "event": "no"
+     },
+     {
+      "symbol": "VMM",
+      "side": "SHORT",
+      "entry": 76.35,
+      "move_pct": -2.58,
+      "passed": 12,
+      "of": 13,
+      "sl": 77.5,
+      "t1": 74.05,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.57,
+      "event": "no"
+     },
+     {
+      "symbol": "AMBER",
+      "side": "SHORT",
+      "entry": 6420.95,
+      "move_pct": -3.8,
+      "passed": 11,
+      "of": 13,
+      "sl": 6649.05,
+      "t1": 5964.75,
+      "failed": [
+       "move under 2.5%",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.32,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "BEARISH",
+    "market_score": -4
+   }
+  },
+  {
    "date": "2026-12-16",
    "source": "live",
    "side": "SHORT",
@@ -6072,7 +6432,7 @@
  ],
  "scoreboard": {
   "og": {
-   "days": 5,
+   "days": 6,
    "picks": 0,
    "scored": 0,
    "positive": 0,
@@ -6080,7 +6440,7 @@
    "avg_return": null
   },
   "rj": {
-   "days": 29,
+   "days": 30,
    "picks": 19,
    "scored": 19,
    "positive": 10,
@@ -6088,29 +6448,29 @@
    "avg_return": 0.22
   },
   "claude": {
-   "days": 29,
-   "picks": 22,
+   "days": 30,
+   "picks": 25,
    "scored": 22,
    "positive": 16,
    "pct_positive": 72.7,
    "avg_return": 1.05
   },
   "trend": {
-   "days": 29,
-   "picks": 9,
+   "days": 30,
+   "picks": 12,
    "scored": 9,
    "positive": 7,
    "pct_positive": 77.8,
    "avg_return": 1.8
   },
   "strict": {
-   "days": 17,
-   "picks": 24,
+   "days": 18,
+   "picks": 27,
    "scored": 24,
    "positive": 10,
    "pct_positive": 41.7,
    "avg_return": 0.03
   }
  },
- "updated_at": "2026-12-16T21:10:05+05:30"
+ "updated_at": "2026-12-17T09:51:42+05:30"
 }
