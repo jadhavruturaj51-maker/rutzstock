@@ -1,6 +1,271 @@
 {
  "days": [
   {
+   "date": "2026-12-18",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.15,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "DABUR",
+      "entry": 387.1,
+      "passed": 11,
+      "move_pct": -1.84,
+      "sl": 396.45,
+      "t1": 368.4,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.97,
+      "event": "no"
+     },
+     {
+      "symbol": "GODREJCP",
+      "entry": 866.45,
+      "passed": 11,
+      "move_pct": -3.29,
+      "sl": 882.2,
+      "t1": 834.95,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.7,
+      "event": "no"
+     },
+     {
+      "symbol": "HINDUNILVR",
+      "entry": 2143.2,
+      "passed": 10,
+      "move_pct": -1.46,
+      "sl": 2169.1,
+      "t1": 2091.4,
+      "failed": [
+       "volume 2x",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.07,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "DABUR",
+      "entry": 387.1,
+      "passed": 11,
+      "move_pct": -1.84,
+      "sl": 396.45,
+      "t1": 368.4,
+      "failed": [
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.97,
+      "event": "no"
+     },
+     {
+      "symbol": "GODFRYPHLP",
+      "entry": 1650.5,
+      "passed": 11,
+      "move_pct": -0.57,
+      "sl": 1683.3,
+      "t1": 1584.9,
+      "failed": [
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.29,
+      "event": "no"
+     },
+     {
+      "symbol": "GODREJCP",
+      "entry": 866.45,
+      "passed": 10,
+      "move_pct": -3.29,
+      "sl": 882.2,
+      "t1": 834.95,
+      "failed": [
+       "move under 2.5%",
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.7,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "DABUR",
+      "entry": 387.1,
+      "passed": 11,
+      "move_pct": -1.84,
+      "sl": 396.45,
+      "t1": 368.4,
+      "failed": [
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.97,
+      "event": "no"
+     },
+     {
+      "symbol": "GODFRYPHLP",
+      "entry": 1650.5,
+      "passed": 11,
+      "move_pct": -0.57,
+      "sl": 1683.3,
+      "t1": 1584.9,
+      "failed": [
+       "move band 0.8-2.0%",
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.29,
+      "event": "no"
+     },
+     {
+      "symbol": "GODREJCP",
+      "entry": 866.45,
+      "passed": 10,
+      "move_pct": -3.29,
+      "sl": 882.2,
+      "t1": 834.95,
+      "failed": [
+       "move band 0.8-2.0%",
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.7,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [
+     {
+      "symbol": "WAAREEENER",
+      "side": "SHORT",
+      "entry": 2184.7,
+      "passed": 12,
+      "move_pct": -5.79,
+      "sl": 2310.0,
+      "t1": 1934.1,
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "PREMIERENE",
+      "side": "SHORT",
+      "entry": 752.05,
+      "passed": 11,
+      "move_pct": -2.97,
+      "sl": 773.1,
+      "t1": 709.95,
+      "failed": [
+       "move 3%"
+      ]
+     },
+     {
+      "symbol": "TATAELXSI",
+      "side": "SHORT",
+      "entry": 3652.1,
+      "passed": 11,
+      "move_pct": -3.85,
+      "sl": 3763.6,
+      "t1": 3429.1,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "INDIGO",
+      "side": "SHORT",
+      "entry": 5496.0,
+      "passed": 11,
+      "move_pct": -3.75,
+      "sl": 5539.5,
+      "t1": 5409.0,
+      "failed": [
+       "5m body"
+      ]
+     }
+    ],
+    "no_pick": false
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "PREMIERENE",
+      "side": "SHORT",
+      "entry": 751.85,
+      "move_pct": -2.97,
+      "passed": 12,
+      "of": 13,
+      "sl": 767.2,
+      "t1": 721.15,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.93,
+      "event": "no"
+     },
+     {
+      "symbol": "WAAREEENER",
+      "side": "SHORT",
+      "entry": 2184.65,
+      "move_pct": -5.79,
+      "passed": 11,
+      "of": 13,
+      "sl": 2276.35,
+      "t1": 2001.25,
+      "failed": [
+       "move under 2.5%",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 3.56,
+      "event": "no"
+     },
+     {
+      "symbol": "GODREJCP",
+      "side": "SHORT",
+      "entry": 865.5,
+      "move_pct": -3.29,
+      "passed": 11,
+      "of": 13,
+      "sl": 873.6,
+      "t1": 849.3,
+      "failed": [
+       "move under 2.5%",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.7,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "BEARISH",
+    "market_score": -2
+   }
+  },
+  {
    "date": "2026-12-17",
    "source": "live",
    "side": "SHORT",
@@ -6441,7 +6706,7 @@
  ],
  "scoreboard": {
   "og": {
-   "days": 6,
+   "days": 7,
    "picks": 0,
    "scored": 0,
    "positive": 0,
@@ -6449,7 +6714,7 @@
    "avg_return": null
   },
   "rj": {
-   "days": 30,
+   "days": 31,
    "picks": 19,
    "scored": 19,
    "positive": 10,
@@ -6457,7 +6722,7 @@
    "avg_return": 0.22
   },
   "claude": {
-   "days": 30,
+   "days": 31,
    "picks": 25,
    "scored": 25,
    "positive": 17,
@@ -6465,7 +6730,7 @@
    "avg_return": 0.82
   },
   "trend": {
-   "days": 30,
+   "days": 31,
    "picks": 12,
    "scored": 12,
    "positive": 8,
@@ -6473,13 +6738,13 @@
    "avg_return": 1.12
   },
   "strict": {
-   "days": 18,
-   "picks": 27,
+   "days": 19,
+   "picks": 28,
    "scored": 27,
    "positive": 10,
    "pct_positive": 37.0,
    "avg_return": -0.31
   }
  },
- "updated_at": "2026-12-17T16:46:43+05:30"
+ "updated_at": "2026-12-18T09:51:37+05:30"
 }
