@@ -201,7 +201,7 @@ function historyTable(days, key) {
     rows.forEach(function (p) {
       var failed = failedHtml(p, has, key);
       out += "<tr><td>" + d.date + "</td><td class='sym'>" + esc(p.symbol) + "</td><td>" + sideHtml(p.side || d.side) +
-             "</td><td>" + p.passed + "/12</td><td>" +
+             "</td><td class='passed'><span>" + p.passed + "/12</span></td><td>" +
              (has ? '<span class="pick-badge">PICK</span>' : '<span class="nopick">no pick</span>') + "</td>" +
              "<td class='failedcell'>" + failed + "</td></tr>";
     });
