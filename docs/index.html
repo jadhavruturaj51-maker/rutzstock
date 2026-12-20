@@ -6,15 +6,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#0d1117">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rutzstock">
 <title>Rutzstock — 9:50 list</title>
 <style>
-  :root { --bg:#f2f3f5; --card:#ffffff; --line:#e3e6ea; --txt:#111827; --dim:#6b7280;
-          --green:#1a7f37; --red:#b42318; --badge:#dcf2e3; --badge-txt:#137333; }
+  :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --txt:#e6edf3; --dim:#8b949e;
+          --green:#3fb950; --red:#f85149; --badge:#123524; --badge-txt:#3fb950; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--txt);
          font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -55,7 +55,7 @@
   .err { color: var(--red); font-size: 13px; }
   .brand { font-family: "Poppins", -apple-system, "Segoe UI", Roboto, sans-serif;
            font-size: 52px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; margin: 0;
-           background: linear-gradient(180deg, #00b37a, #009e6e 50%, #0077cc);
+           background: linear-gradient(90deg, #00ffaa, #00beff);
            -webkit-background-clip: text; background-clip: text; color: transparent; }
   .brand-sub { color: var(--dim); font-size: 13.5px; font-weight: 600; margin: 2px 0 10px; }
 
@@ -79,7 +79,7 @@
   <div id="movers"></div>
 
   <div class="foot">PASSED is counted out of 12. Live scans check OI buildup from Moneycontrol's live OI data (maximum 11/12) and, from 19 Nov 2026, same-day events too — board meetings via Moneycontrol, results and ex-dividend dates via Yahoo — so the maximum is then 12/12. Backtest days check neither (maximum 10/12). Unchecked criteria are not failed; they are marked "not checked" in the Failed column. OG Scanner uses all 13 criteria (5-signal market mood, top 20 F&O, 2x vol vs 10d & 15d avg, PWH/PDH with 15m close, 15m EMA10/20, top-5 sector beating Nifty, VWAP, opening range, gap < 3%, move < 2.5%, live OI buildup, no event today, and 1:2 R:R vs 60d pivots). Scanner D (Strict) uses price/volume criteria only — it does not check OI or events, and each stock is judged in its own direction (Nifty ignored).</div>
-  <div class="foot"><a href="backtest.html" style="color:#6b7280;">Backtest results →</a></div>
+  <div class="foot"><a href="backtest.html" style="color:#8b949e;">Backtest results →</a></div>
   <div class="foot">own risk, not advice. This scan is for information only; the decisions and the losses are yours.</div>
 </div>
 
@@ -194,7 +194,7 @@ function loadMovers() {
       // page (RJ, 2026-12-20).
       var html = "<h2>9:50 Top Movers <span class='who'>(top 3 gainers / losers, 218 F&amp;O)</span></h2>" +
                  moverDayCard(days[0], "latest") +
-                 '<div class="foot"><a href="backtest.html#movers" style="color:#6b7280;">Top Movers last 10 days backtest →</a></div>';
+                 '<div class="foot"><a href="backtest.html#movers" style="color:#8b949e;">Top Movers last 10 days backtest →</a></div>';
       document.getElementById("movers").innerHTML = html;
     })
     .catch(function () { /* movers section is optional; stay silent */ });
