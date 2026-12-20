@@ -51,6 +51,11 @@
   .tag { display: inline-block; font-size: 10.5px; border: 1px solid var(--line);
          border-radius: 20px; padding: 0 7px; color: var(--dim); margin-left: 6px; }
   .err { color: var(--red); font-size: 13px; }
+  .brand { font-size: 44px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1;
+           background: linear-gradient(90deg, #1a7f37, #2563eb);
+           -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand-sub { color: var(--dim); font-size: 13.5px; font-weight: 600; margin: 2px 0 4px; }
+
   .movers-cols { display: flex; gap: 12px; }
   .movers-col { flex: 1 1 0; min-width: 0; background: var(--card);
                 border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 6px; }
@@ -62,7 +67,8 @@
 </head>
 <body>
 <div class="wrap" id="app">
-  <h1>Rutzstock <span style="color:#6b7280;font-size:13.5px;font-weight:600;">— F&amp;O criteria · 9:50 list</span></h1>
+  <h1 class="brand">Rutzstock</h1>
+  <div class="brand-sub">F&amp;O criteria · 9:50 list</div>
   <div class="snapshot" id="snapshot">Loading…</div>
 
   <div id="scanners"></div>
