@@ -181,12 +181,11 @@ function loadMovers() {
     .then(function (data) {
       var days = data.days || [];
       if (!days.length) return;
+      // First page shows scanners only; past days live on the backtest
+      // page (RJ, 2026-12-20).
       var html = "<h2>9:50 Top Movers <span class='who'>(top 3 gainers / losers, 218 F&amp;O)</span></h2>" +
-                 moverDayCard(days[0], "latest");
-      if (days.length > 1) {
-        html += "<h2>Top Movers — last " + (days.length - 1) + " days</h2>";
-        for (var i = 1; i < days.length; i++) html += moverDayCard(days[i], "backtest");
-      }
+                 moverDayCard(days[0], "latest") +
+                 '<div class="foot"><a href="backtest.html#movers" style="color:#6b7280;">Top Movers last 10 days backtest →</a></div>';
       document.getElementById("movers").innerHTML = html;
     })
     .catch(function () { /* movers section is optional; stay silent */ });
