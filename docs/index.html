@@ -116,7 +116,9 @@ function stockRow(day, p, isPick, key) {
     ? '<div class="nc" style="font-weight:400;color:var(--dim);">E ' + p.entry + ' · SL ' + p.sl + ' · T1 ' + p.t1 + '</div>'
     : "";
   return "<tr" + (isPick ? "" : " class='near'") + "><td class='sym'>" + esc(p.symbol) + symExtra + "</td><td>" + sideHtml(p.side || day.side) +
-         "</td><td>" + fmtMove(p.move_pct) + "</td><td class='passed'><span>" + p.passed + "/" + denom + "</span></td>" +
+         "</td><td>" + fmtMove(p.move_pct) + "</td>" +
+         (isPick ? "<td class='passed'><span>" + p.passed + "/" + denom + "</span></td>"
+                 : "<td>" + p.passed + "/" + denom + "</td>") +
          "<td class='failedcell'>" + failed + "</td></tr>";
 }
 function stockRows(day, s, key) {
