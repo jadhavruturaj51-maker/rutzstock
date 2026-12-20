@@ -53,13 +53,11 @@
   .tag { display: inline-block; font-size: 10.5px; border: 1px solid var(--line);
          border-radius: 20px; padding: 0 7px; color: var(--dim); margin-left: 6px; }
   .err { color: var(--red); font-size: 13px; }
-  .brand-wrap { background: #111827; border-radius: 16px; padding: 16px 20px 12px; margin-bottom: 14px; }
   .brand { font-family: "Poppins", -apple-system, "Segoe UI", Roboto, sans-serif;
            font-size: 52px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; margin: 0;
-           background: linear-gradient(180deg, #beffe1, #00ffaa 50%, #00beff);
-           -webkit-background-clip: text; background-clip: text; color: transparent;
-           filter: drop-shadow(0 0 3px rgba(0,255,170,.35)); }
-  .brand-sub { color: #9ca3af; font-size: 13.5px; font-weight: 600; margin: 2px 0 4px; }
+           background: linear-gradient(180deg, #00b37a, #009e6e 50%, #0077cc);
+           -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand-sub { color: var(--dim); font-size: 13.5px; font-weight: 600; margin: 2px 0 10px; }
 
   .movers-cols { display: flex; gap: 12px; }
   .movers-col { flex: 1 1 0; min-width: 0; background: var(--card);
@@ -72,8 +70,8 @@
 </head>
 <body>
 <div class="wrap" id="app">
-  <div class="brand-wrap"><h1 class="brand">Rutzstock</h1>
-  <div class="brand-sub">Backtest results</div></div>
+  <h1 class="brand">Rutzstock</h1>
+  <div class="brand-sub">Backtest results</div>
   <div class="snapshot"><a href="index.html" style="color:#6b7280;">← Today's 9:50 list</a></div>
   <div class="snapshot" id="snapshot">Loading…</div>
 
