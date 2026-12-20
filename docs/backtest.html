@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111827">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -51,10 +53,13 @@
   .tag { display: inline-block; font-size: 10.5px; border: 1px solid var(--line);
          border-radius: 20px; padding: 0 7px; color: var(--dim); margin-left: 6px; }
   .err { color: var(--red); font-size: 13px; }
-  .brand { font-size: 44px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1;
-           background: linear-gradient(90deg, #1a7f37, #2563eb);
-           -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .brand-sub { color: var(--dim); font-size: 13.5px; font-weight: 600; margin: 2px 0 4px; }
+  .brand-wrap { background: #111827; border-radius: 16px; padding: 16px 20px 12px; margin-bottom: 14px; }
+  .brand { font-family: "Poppins", -apple-system, "Segoe UI", Roboto, sans-serif;
+           font-size: 52px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; margin: 0;
+           background: linear-gradient(180deg, #beffe1, #00ffaa 50%, #00beff);
+           -webkit-background-clip: text; background-clip: text; color: transparent;
+           filter: drop-shadow(0 0 12px rgba(0,255,170,.55)); }
+  .brand-sub { color: #9ca3af; font-size: 13.5px; font-weight: 600; margin: 2px 0 4px; }
 
   .movers-cols { display: flex; gap: 12px; }
   .movers-col { flex: 1 1 0; min-width: 0; background: var(--card);
@@ -67,8 +72,8 @@
 </head>
 <body>
 <div class="wrap" id="app">
-  <h1 class="brand">Rutzstock</h1>
-  <div class="brand-sub">Backtest results</div>
+  <div class="brand-wrap"><h1 class="brand">Rutzstock</h1>
+  <div class="brand-sub">Backtest results</div></div>
   <div class="snapshot"><a href="index.html" style="color:#6b7280;">← Today's 9:50 list</a></div>
   <div class="snapshot" id="snapshot">Loading…</div>
 
