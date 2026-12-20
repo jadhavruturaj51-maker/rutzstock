@@ -61,6 +61,8 @@
 
   <div id="scanners"></div>
 
+  <div id="movers"></div>
+
   <div class="foot">PASSED is counted out of 12. Live scans check OI buildup from Moneycontrol's live OI data (maximum 11/12) and, from 19 Nov 2026, same-day events too — board meetings via Moneycontrol, results and ex-dividend dates via Yahoo — so the maximum is then 12/12. Backtest days check neither (maximum 10/12). Unchecked criteria are not failed; they are marked "not checked" in the Failed column. OG Scanner uses all 13 criteria (5-signal market mood, top 20 F&O, 2x vol vs 10d & 15d avg, PWH/PDH with 15m close, 15m EMA10/20, top-5 sector beating Nifty, VWAP, opening range, gap < 3%, move < 2.5%, live OI buildup, no event today, and 1:2 R:R vs 60d pivots). Scanner D (Strict) uses price/volume criteria only — it does not check OI or events, and each stock is judged in its own direction (Nifty ignored).</div>
   <div class="foot"><a href="backtest.html" style="color:#6b7280;">Backtest results →</a></div>
   <div class="foot">own risk, not advice. This scan is for information only; the decisions and the losses are yours.</div>
@@ -145,7 +147,48 @@ fetch("results.json", { cache: "no-store" })
     document.getElementById("snapshot").innerHTML = '<span class="err">Could not load results.json yet.</span>';
   });
 }
+function moverRow(r, cls) {
+  return "<tr><td class='sym'>" + esc(r.symbol) + "</td><td class='" + cls + "'>" +
+         fmtMove(r.move_pct) + "</td><td>" + (r.rel_vol === null || r.rel_vol === undefined ? "—" : "[" + Number(r.rel_vol).toFixed(1) + "x]") +
+         "</td></tr>";
+}
+function moverList(title, list, cls) {
+  if (!list || !list.length) return "";
+  var rows = "";
+  list.forEach(function (r) { rows += moverRow(r, cls); });
+  return "<div class='card-head' style='margin-top:8px;'><b>" + title + "</b></div>" +
+         "<table><thead><tr><th>Stock</th><th>Move</th><th>Rel vol</th></tr></thead><tbody>" + rows + "</tbody></table>";
+}
+function moverDayCard(day, tag) {
+  var html = '<div class="card"><div class="card-head">' + day.date +
+             ' — <span class="status">coverage ' + day.coverage + "</span>" +
+             '<span class="tag">' + tag + "</span></div>";
+  html += moverList("Top 3 Gainers", day.gainers, "pos");
+  html += moverList("Top 3 Losers", day.losers, "neg");
+  if (day.continuing && day.continuing.length)
+    html += moverList("Continuing", day.continuing, "pos");
+  if (day.fading && day.fading.length)
+    html += moverList("Fading", day.fading, "neg");
+  return html + "</div>";
+}
+function loadMovers() {
+  fetch("movers.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var days = data.days || [];
+      if (!days.length) return;
+      var html = "<h2>9:50 Top Movers <span class='who'>(top 3 gainers / losers, 218 F&amp;O)</span></h2>" +
+                 moverDayCard(days[0], "latest");
+      if (days.length > 1) {
+        html += "<h2>Top Movers — last " + (days.length - 1) + " days</h2>";
+        for (var i = 1; i < days.length; i++) html += moverDayCard(days[i], "backtest");
+      }
+      document.getElementById("movers").innerHTML = html;
+    })
+    .catch(function () { /* movers section is optional; stay silent */ });
+}
 loadData();
+loadMovers();
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(function () {});
 }

@@ -40,11 +40,19 @@ jobs:
       - name: Run scanner
         run: python scanner.py
 
+      # 9:50 Top Movers (RJ's criteria, 2026-12-20): top 3 gainers/losers
+      # across the 218 F&O stocks at the 09:45 candle close. Runs after the
+      # main scanner so the candle is available; a failure here must never
+      # block the main scan results.
+      - name: Run 9:50 Top Movers
+        continue-on-error: true
+        run: python movers_scan.py
+
       - name: Commit results
         run: |
           git config user.name "fo-scanner-bot"
           git config user.email "actions@github.com"
-          git add docs/results.json
+          git add docs/results.json docs/movers.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

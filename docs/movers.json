@@ -1,0 +1,838 @@
+{
+ "days": [
+  {
+   "date": "2026-12-18",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "BSE",
+     "move_pct": 5.1,
+     "gap_pct": 5.76,
+     "below_high_pct": 0.87,
+     "rel_vol": 4.4,
+     "price": 4149.0
+    },
+    {
+     "symbol": "YESBANK",
+     "move_pct": 2.66,
+     "gap_pct": 0.79,
+     "below_high_pct": 2.2,
+     "rel_vol": 3.9,
+     "price": 18.15
+    },
+    {
+     "symbol": "NATIONALUM",
+     "move_pct": 2.25,
+     "gap_pct": 2.25,
+     "below_high_pct": 0.8,
+     "rel_vol": 1.0,
+     "price": 300.15
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "WAAREEENER",
+     "move_pct": -5.69,
+     "gap_pct": -0.22,
+     "below_high_pct": 5.8,
+     "rel_vol": 10.6,
+     "price": 2183.3
+    },
+    {
+     "symbol": "PREMIERENE",
+     "move_pct": -4.73,
+     "gap_pct": -2.03,
+     "below_high_pct": 2.84,
+     "rel_vol": 17.3,
+     "price": 751.75
+    },
+    {
+     "symbol": "INDIGO",
+     "move_pct": -4.16,
+     "gap_pct": -3.82,
+     "below_high_pct": 0.87,
+     "rel_vol": 3.6,
+     "price": 5491.5
+    }
+   ],
+   "continuing": [],
+   "fading": [
+    {
+     "symbol": "YESBANK",
+     "move_pct": 2.66,
+     "gap_pct": 0.79,
+     "below_high_pct": 2.2,
+     "rel_vol": 3.9,
+     "price": 18.15
+    },
+    {
+     "symbol": "ADANIGREEN",
+     "move_pct": 1.85,
+     "gap_pct": 1.47,
+     "below_high_pct": 1.59,
+     "rel_vol": 1.2,
+     "price": 1135.5
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "SIEMENS",
+     "move_pct": 6.21,
+     "gap_pct": 1.19,
+     "below_high_pct": 0.05,
+     "rel_vol": 15.5,
+     "price": 4004.1
+    },
+    {
+     "symbol": "CGPOWER",
+     "move_pct": 4.85,
+     "gap_pct": 1.88,
+     "below_high_pct": 0.43,
+     "rel_vol": 7.4,
+     "price": 828.35
+    },
+    {
+     "symbol": "POWERINDIA",
+     "move_pct": 4.3,
+     "gap_pct": 1.8,
+     "below_high_pct": 0.53,
+     "rel_vol": 3.1,
+     "price": 32375.0
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "PATANJALI",
+     "move_pct": -6.12,
+     "gap_pct": 2.16,
+     "below_high_pct": 8.86,
+     "rel_vol": 16.6,
+     "price": 308.85
+    },
+    {
+     "symbol": "AMBER",
+     "move_pct": -3.74,
+     "gap_pct": -0.44,
+     "below_high_pct": 3.59,
+     "rel_vol": 2.0,
+     "price": 6452.0
+    },
+    {
+     "symbol": "SWIGGY",
+     "move_pct": -3.69,
+     "gap_pct": -0.05,
+     "below_high_pct": 4.05,
+     "rel_vol": 2.2,
+     "price": 211.61
+    }
+   ],
+   "continuing": [
+    {
+     "symbol": "SIEMENS",
+     "move_pct": 6.21,
+     "gap_pct": 1.19,
+     "below_high_pct": 0.05,
+     "rel_vol": 15.5,
+     "price": 4004.1
+    }
+   ],
+   "fading": [
+    {
+     "symbol": "APLAPOLLO",
+     "move_pct": 2.04,
+     "gap_pct": 0.17,
+     "below_high_pct": 1.19,
+     "rel_vol": 0.6,
+     "price": 1619.3
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "DATAPATTNS",
+     "move_pct": 7.11,
+     "gap_pct": -0.08,
+     "below_high_pct": 0.08,
+     "rel_vol": 4.7,
+     "price": 4960.0
+    },
+    {
+     "symbol": "BHEL",
+     "move_pct": 1.8,
+     "gap_pct": -0.21,
+     "below_high_pct": 1.43,
+     "rel_vol": 3.6,
+     "price": 441.8
+    },
+    {
+     "symbol": "PATANJALI",
+     "move_pct": 1.46,
+     "gap_pct": 0.46,
+     "below_high_pct": 2.61,
+     "rel_vol": 8.4,
+     "price": 332.8
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "MAHABANK",
+     "move_pct": -9.54,
+     "gap_pct": -2.8,
+     "below_high_pct": 9.01,
+     "rel_vol": 10.5,
+     "price": 94.3
+    },
+    {
+     "symbol": "UJJIVANSFB",
+     "move_pct": -5.76,
+     "gap_pct": -5.28,
+     "below_high_pct": 3.39,
+     "rel_vol": 3.2,
+     "price": 49.28
+    },
+    {
+     "symbol": "BANKINDIA",
+     "move_pct": -3.84,
+     "gap_pct": -0.21,
+     "below_high_pct": 3.78,
+     "rel_vol": 1.5,
+     "price": 167.64
+    }
+   ],
+   "continuing": [],
+   "fading": [
+    {
+     "symbol": "BHEL",
+     "move_pct": 1.8,
+     "gap_pct": -0.21,
+     "below_high_pct": 1.43,
+     "rel_vol": 3.6,
+     "price": 441.8
+    },
+    {
+     "symbol": "PATANJALI",
+     "move_pct": 1.46,
+     "gap_pct": 0.46,
+     "below_high_pct": 2.61,
+     "rel_vol": 8.4,
+     "price": 332.8
+    },
+    {
+     "symbol": "SOLARINDS",
+     "move_pct": 1.15,
+     "gap_pct": 0.55,
+     "below_high_pct": 1.73,
+     "rel_vol": 2.7,
+     "price": 20250.0
+    },
+    {
+     "symbol": "POWERINDIA",
+     "move_pct": 1.08,
+     "gap_pct": -0.75,
+     "below_high_pct": 1.58,
+     "rel_vol": 1.2,
+     "price": 31015.0
+    },
+    {
+     "symbol": "SIEMENS",
+     "move_pct": 1.01,
+     "gap_pct": 0.31,
+     "below_high_pct": 2.28,
+     "rel_vol": 6.8,
+     "price": 3739.3
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "MPHASIS",
+     "move_pct": 3.18,
+     "gap_pct": 1.36,
+     "below_high_pct": 0.13,
+     "rel_vol": 5.3,
+     "price": 2494.0
+    },
+    {
+     "symbol": "IDEA",
+     "move_pct": 3.18,
+     "gap_pct": 2.92,
+     "below_high_pct": 1.8,
+     "rel_vol": 1.5,
+     "price": 11.67
+    },
+    {
+     "symbol": "MOTHERSON",
+     "move_pct": 2.84,
+     "gap_pct": 2.1,
+     "below_high_pct": 1.99,
+     "rel_vol": 5.8,
+     "price": 171.29
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "GAIL",
+     "move_pct": -4.93,
+     "gap_pct": -1.35,
+     "below_high_pct": 3.77,
+     "rel_vol": 5.4,
+     "price": 190.13
+    },
+    {
+     "symbol": "PATANJALI",
+     "move_pct": -3.61,
+     "gap_pct": 0.01,
+     "below_high_pct": 4.91,
+     "rel_vol": 6.0,
+     "price": 339.35
+    },
+    {
+     "symbol": "VMM",
+     "move_pct": -2.55,
+     "gap_pct": 0.86,
+     "below_high_pct": 3.56,
+     "rel_vol": 6.5,
+     "price": 80.6
+    }
+   ],
+   "continuing": [
+    {
+     "symbol": "MPHASIS",
+     "move_pct": 3.18,
+     "gap_pct": 1.36,
+     "below_high_pct": 0.13,
+     "rel_vol": 5.3,
+     "price": 2494.0
+    }
+   ],
+   "fading": [
+    {
+     "symbol": "IDEA",
+     "move_pct": 3.18,
+     "gap_pct": 2.92,
+     "below_high_pct": 1.8,
+     "rel_vol": 1.5,
+     "price": 11.67
+    },
+    {
+     "symbol": "MOTHERSON",
+     "move_pct": 2.84,
+     "gap_pct": 2.1,
+     "below_high_pct": 1.99,
+     "rel_vol": 5.8,
+     "price": 171.29
+    },
+    {
+     "symbol": "SONACOMS",
+     "move_pct": 1.59,
+     "gap_pct": 2.27,
+     "below_high_pct": 2.0,
+     "rel_vol": 3.2,
+     "price": 993.35
+    },
+    {
+     "symbol": "BHARATFORG",
+     "move_pct": 1.44,
+     "gap_pct": 2.67,
+     "below_high_pct": 1.25,
+     "rel_vol": 0.7,
+     "price": 1932.6
+    },
+    {
+     "symbol": "UJJIVANSFB",
+     "move_pct": 1.4,
+     "gap_pct": 0.65,
+     "below_high_pct": 2.63,
+     "rel_vol": 2.7,
+     "price": 52.83
+    }
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "FORCEMOT",
+     "move_pct": 4.47,
+     "gap_pct": 0.45,
+     "below_high_pct": 0.29,
+     "rel_vol": 2.9,
+     "price": 25725.0
+    },
+    {
+     "symbol": "ANGELONE",
+     "move_pct": 4.05,
+     "gap_pct": 0.7,
+     "below_high_pct": 0.2,
+     "rel_vol": 2.1,
+     "price": 402.9
+    },
+    {
+     "symbol": "IREDA",
+     "move_pct": 3.91,
+     "gap_pct": 1.09,
+     "below_high_pct": 0.14,
+     "rel_vol": 0.4,
+     "price": 122.67
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "HEROMOTOCO",
+     "move_pct": -5.36,
+     "gap_pct": -3.41,
+     "below_high_pct": 2.06,
+     "rel_vol": 6.8,
+     "price": 5202.5
+    },
+    {
+     "symbol": "SWIGGY",
+     "move_pct": -4.84,
+     "gap_pct": 1.31,
+     "below_high_pct": 7.03,
+     "rel_vol": 5.4,
+     "price": 206.54
+    },
+    {
+     "symbol": "PNB",
+     "move_pct": -3.29,
+     "gap_pct": -1.49,
+     "below_high_pct": 1.86,
+     "rel_vol": 0.8,
+     "price": 145.99
+    }
+   ],
+   "continuing": [
+    {
+     "symbol": "IREDA",
+     "move_pct": 3.91,
+     "gap_pct": 1.09,
+     "below_high_pct": 0.14,
+     "rel_vol": 0.4,
+     "price": 122.67
+    },
+    {
+     "symbol": "CAMS",
+     "move_pct": 3.85,
+     "gap_pct": 1.05,
+     "below_high_pct": 0.15,
+     "rel_vol": 2.0,
+     "price": 753.35
+    }
+   ],
+   "fading": [
+    {
+     "symbol": "PATANJALI",
+     "move_pct": 3.8,
+     "gap_pct": 4.05,
+     "below_high_pct": 1.25,
+     "rel_vol": 6.6,
+     "price": 347.1
+    },
+    {
+     "symbol": "PRESTIGE",
+     "move_pct": 1.95,
+     "gap_pct": 1.48,
+     "below_high_pct": 2.04,
+     "rel_vol": 0.7,
+     "price": 1788.2
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "FORCEMOT",
+     "move_pct": 2.91,
+     "gap_pct": -1.53,
+     "below_high_pct": 0.24,
+     "rel_vol": 1.7,
+     "price": 24910.0
+    },
+    {
+     "symbol": "GMRAIRPORT",
+     "move_pct": 2.11,
+     "gap_pct": -1.08,
+     "below_high_pct": 0.21,
+     "rel_vol": 1.2,
+     "price": 99.1
+    },
+    {
+     "symbol": "SWIGGY",
+     "move_pct": 1.68,
+     "gap_pct": -0.91,
+     "below_high_pct": 0.57,
+     "rel_vol": 5.4,
+     "price": 197.02
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "KALYANKJIL",
+     "move_pct": -4.58,
+     "gap_pct": -1.61,
+     "below_high_pct": 3.12,
+     "rel_vol": 0.7,
+     "price": 677.1
+    },
+    {
+     "symbol": "CDSL",
+     "move_pct": -3.9,
+     "gap_pct": -0.65,
+     "below_high_pct": 3.38,
+     "rel_vol": 3.1,
+     "price": 1372.8
+    },
+    {
+     "symbol": "GVT&D",
+     "move_pct": -3.34,
+     "gap_pct": -2.9,
+     "below_high_pct": 0.45,
+     "rel_vol": 2.0,
+     "price": 4173.5
+    }
+   ],
+   "continuing": [],
+   "fading": []
+  },
+  {
+   "date": "2026-12-10",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "HAL",
+     "move_pct": 4.11,
+     "gap_pct": 0.4,
+     "below_high_pct": 0.61,
+     "rel_vol": 6.1,
+     "price": 5660.5
+    },
+    {
+     "symbol": "BDL",
+     "move_pct": 4.06,
+     "gap_pct": 0.11,
+     "below_high_pct": 0.94,
+     "rel_vol": 6.6,
+     "price": 1172.7
+    },
+    {
+     "symbol": "POWERINDIA",
+     "move_pct": 3.49,
+     "gap_pct": 1.24,
+     "below_high_pct": 0.9,
+     "rel_vol": 1.3,
+     "price": 32135.0
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "SAIL",
+     "move_pct": -5.1,
+     "gap_pct": -4.14,
+     "below_high_pct": 1.83,
+     "rel_vol": 19.6,
+     "price": 153.85
+    },
+    {
+     "symbol": "MPHASIS",
+     "move_pct": -3.89,
+     "gap_pct": -2.18,
+     "below_high_pct": 1.78,
+     "rel_vol": 5.9,
+     "price": 2436.5
+    },
+    {
+     "symbol": "TATAELXSI",
+     "move_pct": -3.02,
+     "gap_pct": -1.38,
+     "below_high_pct": 1.96,
+     "rel_vol": 2.6,
+     "price": 4053.9
+    }
+   ],
+   "continuing": [],
+   "fading": [
+    {
+     "symbol": "GVT&D",
+     "move_pct": 2.61,
+     "gap_pct": 0.81,
+     "below_high_pct": 1.15,
+     "rel_vol": 2.3,
+     "price": 4420.0
+    },
+    {
+     "symbol": "GRASIM",
+     "move_pct": 2.04,
+     "gap_pct": 0.64,
+     "below_high_pct": 1.3,
+     "rel_vol": 4.9,
+     "price": 3188.6
+    },
+    {
+     "symbol": "SYRMA",
+     "move_pct": 2.02,
+     "gap_pct": -0.37,
+     "below_high_pct": 2.21,
+     "rel_vol": 4.5,
+     "price": 1702.4
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "SWIGGY",
+     "move_pct": 5.82,
+     "gap_pct": -2.56,
+     "below_high_pct": 0.21,
+     "rel_vol": 8.9,
+     "price": 185.07
+    },
+    {
+     "symbol": "ETERNAL",
+     "move_pct": 4.77,
+     "gap_pct": 1.04,
+     "below_high_pct": 0.19,
+     "rel_vol": 4.5,
+     "price": 396.25
+    },
+    {
+     "symbol": "MOTILALOFS",
+     "move_pct": 3.56,
+     "gap_pct": 0.25,
+     "below_high_pct": 1.11,
+     "rel_vol": 3.5,
+     "price": 1265.5
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "PIIND",
+     "move_pct": -2.49,
+     "gap_pct": -0.69,
+     "below_high_pct": 1.85,
+     "rel_vol": 2.6,
+     "price": 1615.7
+    },
+    {
+     "symbol": "PAYTM",
+     "move_pct": -2.31,
+     "gap_pct": -2.21,
+     "below_high_pct": 0.75,
+     "rel_vol": 1.8,
+     "price": 1711.0
+    },
+    {
+     "symbol": "FORCEMOT",
+     "move_pct": -2.27,
+     "gap_pct": -0.29,
+     "below_high_pct": 2.62,
+     "rel_vol": 0.8,
+     "price": 23660.0
+    }
+   ],
+   "continuing": [
+    {
+     "symbol": "ETERNAL",
+     "move_pct": 4.77,
+     "gap_pct": 1.04,
+     "below_high_pct": 0.19,
+     "rel_vol": 4.5,
+     "price": 396.25
+    }
+   ],
+   "fading": [
+    {
+     "symbol": "MOTILALOFS",
+     "move_pct": 3.56,
+     "gap_pct": 0.25,
+     "below_high_pct": 1.11,
+     "rel_vol": 3.5,
+     "price": 1265.5
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "DATAPATTNS",
+     "move_pct": 13.39,
+     "gap_pct": 8.0,
+     "below_high_pct": 0.6,
+     "rel_vol": 10.4,
+     "price": 4960.7
+    },
+    {
+     "symbol": "FORCEMOT",
+     "move_pct": 8.24,
+     "gap_pct": 1.1,
+     "below_high_pct": 0.65,
+     "rel_vol": 6.0,
+     "price": 24505.0
+    },
+    {
+     "symbol": "BHARATFORG",
+     "move_pct": 6.99,
+     "gap_pct": 7.35,
+     "below_high_pct": 1.01,
+     "rel_vol": 17.6,
+     "price": 1967.6
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "TATAELXSI",
+     "move_pct": -3.94,
+     "gap_pct": -0.46,
+     "below_high_pct": 3.63,
+     "rel_vol": 4.6,
+     "price": 3911.0
+    },
+    {
+     "symbol": "BEL",
+     "move_pct": -3.48,
+     "gap_pct": -2.1,
+     "below_high_pct": 1.6,
+     "rel_vol": 6.8,
+     "price": 403.95
+    },
+    {
+     "symbol": "ADANIPOWER",
+     "move_pct": -3.47,
+     "gap_pct": -5.08,
+     "below_high_pct": 2.06,
+     "rel_vol": 329.9,
+     "price": 189.98
+    }
+   ],
+   "continuing": [],
+   "fading": [
+    {
+     "symbol": "BHARATFORG",
+     "move_pct": 6.99,
+     "gap_pct": 7.35,
+     "below_high_pct": 1.01,
+     "rel_vol": 17.6,
+     "price": 1967.6
+    },
+    {
+     "symbol": "CROMPTON",
+     "move_pct": 3.47,
+     "gap_pct": 0.06,
+     "below_high_pct": 2.12,
+     "rel_vol": 6.2,
+     "price": 201.72
+    },
+    {
+     "symbol": "BANKINDIA",
+     "move_pct": 3.33,
+     "gap_pct": 0.22,
+     "below_high_pct": 1.4,
+     "rel_vol": 4.6,
+     "price": 180.92
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "KPITTECH",
+     "move_pct": 6.66,
+     "gap_pct": -0.01,
+     "below_high_pct": 0.56,
+     "rel_vol": 13.0,
+     "price": 545.45
+    },
+    {
+     "symbol": "LTM",
+     "move_pct": 6.34,
+     "gap_pct": 0.78,
+     "below_high_pct": 0.15,
+     "rel_vol": 8.7,
+     "price": 4531.0
+    },
+    {
+     "symbol": "TATAELXSI",
+     "move_pct": 6.01,
+     "gap_pct": 0.42,
+     "below_high_pct": 0.34,
+     "rel_vol": 11.8,
+     "price": 4038.8
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "LODHA",
+     "move_pct": -3.1,
+     "gap_pct": -1.92,
+     "below_high_pct": 1.28,
+     "rel_vol": 0.7,
+     "price": 1205.4
+    },
+    {
+     "symbol": "PRESTIGE",
+     "move_pct": -2.21,
+     "gap_pct": -0.05,
+     "below_high_pct": 2.21,
+     "rel_vol": 0.5,
+     "price": 1770.0
+    },
+    {
+     "symbol": "ANGELONE",
+     "move_pct": -2.16,
+     "gap_pct": 1.5,
+     "below_high_pct": 3.74,
+     "rel_vol": 0.6,
+     "price": 381.05
+    }
+   ],
+   "continuing": [
+    {
+     "symbol": "COFORGE",
+     "move_pct": 3.91,
+     "gap_pct": 1.33,
+     "below_high_pct": 0.06,
+     "rel_vol": 2.1,
+     "price": 2205.0
+    },
+    {
+     "symbol": "INFY",
+     "move_pct": 3.64,
+     "gap_pct": 1.43,
+     "below_high_pct": 0.05,
+     "rel_vol": 2.5,
+     "price": 1213.9
+    }
+   ],
+   "fading": [
+    {
+     "symbol": "CUB",
+     "move_pct": 2.92,
+     "gap_pct": 0.89,
+     "below_high_pct": 1.29,
+     "rel_vol": 2.8,
+     "price": 218.7
+    }
+   ]
+  }
+ ]
+}
