@@ -159,7 +159,8 @@
       "move_pct": 5.79,
       "sl": 5711.0,
       "t1": 6228.5,
-      "return_pct": null
+      "return_pct": -2.06,
+      "close": 5762.5
      },
      {
       "symbol": "ADANIENT",
@@ -169,7 +170,8 @@
       "move_pct": -4.43,
       "sl": 2301.7,
       "t1": 2236.6,
-      "return_pct": null
+      "return_pct": 0.62,
+      "close": 2265.8
      }
     ],
     "near": [
@@ -7017,11 +7019,11 @@
   "strict": {
    "days": 20,
    "picks": 30,
-   "scored": 28,
-   "positive": 11,
-   "pct_positive": 39.3,
-   "avg_return": -0.19
+   "scored": 30,
+   "positive": 12,
+   "pct_positive": 40.0,
+   "avg_return": -0.22
   }
  },
- "updated_at": "2026-12-21T09:51:39+05:30"
+ "updated_at": "2026-12-21T17:17:08+05:30"
 }
