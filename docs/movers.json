@@ -1,6 +1,97 @@
 {
  "days": [
   {
+   "date": "2026-12-21",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "HAL",
+     "move_pct": 6.17,
+     "gap_pct": 3.86,
+     "below_high_pct": 1.38,
+     "rel_vol": 11.8,
+     "price": 5884.0
+    },
+    {
+     "symbol": "SHRIRAMFIN",
+     "move_pct": 2.72,
+     "gap_pct": 3.36,
+     "below_high_pct": 0.62,
+     "rel_vol": 1.6,
+     "price": 888.5
+    },
+    {
+     "symbol": "MAZDOCK",
+     "move_pct": 2.33,
+     "gap_pct": 0.66,
+     "below_high_pct": 1.05,
+     "rel_vol": 2.8,
+     "price": 1898.2
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "CUB",
+     "move_pct": -6.85,
+     "gap_pct": -1.51,
+     "below_high_pct": 6.09,
+     "rel_vol": 7.4,
+     "price": 193.01
+    },
+    {
+     "symbol": "KALYANKJIL",
+     "move_pct": -5.08,
+     "gap_pct": -0.48,
+     "below_high_pct": 4.89,
+     "rel_vol": 2.0,
+     "price": 689.7
+    },
+    {
+     "symbol": "ADANIENT",
+     "move_pct": -4.99,
+     "gap_pct": -4.53,
+     "below_high_pct": 1.0,
+     "rel_vol": 54.5,
+     "price": 2279.0
+    }
+   ],
+   "continuing": [],
+   "fading": [
+    {
+     "symbol": "HAL",
+     "move_pct": 6.17,
+     "gap_pct": 3.86,
+     "below_high_pct": 1.38,
+     "rel_vol": 11.8,
+     "price": 5884.0
+    },
+    {
+     "symbol": "MAZDOCK",
+     "move_pct": 2.33,
+     "gap_pct": 0.66,
+     "below_high_pct": 1.05,
+     "rel_vol": 2.8,
+     "price": 1898.2
+    },
+    {
+     "symbol": "BDL",
+     "move_pct": 2.17,
+     "gap_pct": 0.81,
+     "below_high_pct": 1.21,
+     "rel_vol": 2.7,
+     "price": 1137.1
+    },
+    {
+     "symbol": "SOLARINDS",
+     "move_pct": 1.11,
+     "gap_pct": 0.2,
+     "below_high_pct": 1.79,
+     "rel_vol": 4.7,
+     "price": 20060.0
+    }
+   ]
+  },
+  {
    "date": "2026-12-18",
    "coverage": "218/218",
    "gainers": [
