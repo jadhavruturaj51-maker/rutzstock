@@ -66,7 +66,8 @@
       "oi": "pass",
       "oi_chg_pct": 1.29,
       "event": "no",
-      "return_pct": null
+      "return_pct": -1.05,
+      "close": 18.32
      },
      {
       "symbol": "ANGELONE",
@@ -78,7 +79,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.45,
       "event": "no",
-      "return_pct": null
+      "return_pct": 3.74,
+      "close": 378.3
      },
      {
       "symbol": "SBILIFE",
@@ -90,7 +92,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.13,
       "event": "no",
-      "return_pct": null
+      "return_pct": 1.06,
+      "close": 1747.9
      }
     ],
     "near": [
@@ -151,7 +154,8 @@
       "oi": "pass",
       "oi_chg_pct": 1.29,
       "event": "no",
-      "return_pct": null
+      "return_pct": -1.05,
+      "close": 18.32
      }
     ],
     "near": [
@@ -7310,18 +7314,18 @@
   "claude": {
    "days": 33,
    "picks": 28,
-   "scored": 25,
-   "positive": 17,
-   "pct_positive": 68.0,
-   "avg_return": 0.82
+   "scored": 28,
+   "positive": 19,
+   "pct_positive": 67.9,
+   "avg_return": 0.86
   },
   "trend": {
    "days": 33,
    "picks": 13,
-   "scored": 12,
+   "scored": 13,
    "positive": 8,
-   "pct_positive": 66.7,
-   "avg_return": 1.12
+   "pct_positive": 61.5,
+   "avg_return": 0.95
   },
   "strict": {
    "days": 21,
@@ -7332,5 +7336,5 @@
    "avg_return": -0.22
   }
  },
- "updated_at": "2026-12-22T09:51:58+05:30"
+ "updated_at": "2026-12-22T17:02:27+05:30"
 }
