@@ -1,6 +1,89 @@
 {
  "days": [
   {
+   "date": "2026-12-22",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "LAURUSLABS",
+     "move_pct": 3.77,
+     "gap_pct": 2.24,
+     "below_high_pct": 1.6,
+     "rel_vol": 5.7,
+     "price": 2781.0
+    },
+    {
+     "symbol": "KALYANKJIL",
+     "move_pct": 1.6,
+     "gap_pct": 1.35,
+     "below_high_pct": 0.7,
+     "rel_vol": 1.0,
+     "price": 693.7
+    },
+    {
+     "symbol": "GLENMARK",
+     "move_pct": 1.22,
+     "gap_pct": -0.18,
+     "below_high_pct": 0.2,
+     "rel_vol": 1.9,
+     "price": 3326.0
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "VMM",
+     "move_pct": -3.42,
+     "gap_pct": -0.6,
+     "below_high_pct": 3.08,
+     "rel_vol": 4.7,
+     "price": 82.1
+    },
+    {
+     "symbol": "GAIL",
+     "move_pct": -3.0,
+     "gap_pct": -2.96,
+     "below_high_pct": 0.35,
+     "rel_vol": 1.1,
+     "price": 180.93
+    },
+    {
+     "symbol": "GMRAIRPORT",
+     "move_pct": -2.77,
+     "gap_pct": -0.68,
+     "below_high_pct": 2.15,
+     "rel_vol": 1.5,
+     "price": 90.67
+    }
+   ],
+   "continuing": [],
+   "fading": [
+    {
+     "symbol": "LAURUSLABS",
+     "move_pct": 3.77,
+     "gap_pct": 2.24,
+     "below_high_pct": 1.6,
+     "rel_vol": 5.7,
+     "price": 2781.0
+    },
+    {
+     "symbol": "CUB",
+     "move_pct": 1.12,
+     "gap_pct": 1.28,
+     "below_high_pct": 3.44,
+     "rel_vol": 7.4,
+     "price": 194.25
+    },
+    {
+     "symbol": "VOLTAS",
+     "move_pct": 0.61,
+     "gap_pct": -0.33,
+     "below_high_pct": 1.59,
+     "rel_vol": 1.7,
+     "price": 1182.2
+    }
+   ]
+  },
+  {
    "date": "2026-12-21",
    "coverage": "218/218",
    "gainers": [

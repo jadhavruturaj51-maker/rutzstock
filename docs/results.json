@@ -1,6 +1,313 @@
 {
  "days": [
   {
+   "date": "2026-12-22",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.52,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "SUZLON",
+      "entry": 31.3,
+      "passed": 11,
+      "move_pct": -2.13,
+      "sl": 31.96,
+      "t1": 29.98,
+      "failed": [
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.4,
+      "event": "no"
+     },
+     {
+      "symbol": "DLF",
+      "entry": 776.3,
+      "passed": 10,
+      "move_pct": -2.11,
+      "sl": 790.65,
+      "t1": 747.6,
+      "failed": [
+       "volume 2x",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.17,
+      "event": "no"
+     },
+     {
+      "symbol": "ASHOKLEY",
+      "entry": 142.59,
+      "passed": 11,
+      "move_pct": -1.01,
+      "sl": 144.6,
+      "t1": 138.57,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.07,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [
+     {
+      "symbol": "YESBANK",
+      "entry": 18.13,
+      "passed": 12,
+      "move_pct": -1.84,
+      "sl": 18.65,
+      "t1": 17.09,
+      "oi": "pass",
+      "oi_chg_pct": 1.29,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "ANGELONE",
+      "entry": 393.0,
+      "passed": 12,
+      "move_pct": -2.41,
+      "sl": 401.85,
+      "t1": 375.3,
+      "oi": "pass",
+      "oi_chg_pct": 0.45,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "SBILIFE",
+      "entry": 1766.7,
+      "passed": 12,
+      "move_pct": -2.38,
+      "sl": 1801.1,
+      "t1": 1697.9,
+      "oi": "pass",
+      "oi_chg_pct": 0.13,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "SUZLON",
+      "entry": 31.3,
+      "passed": 10,
+      "move_pct": -2.13,
+      "sl": 31.96,
+      "t1": 29.98,
+      "failed": [
+       "RSI limit",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.4,
+      "event": "no"
+     },
+     {
+      "symbol": "POLYCAB",
+      "entry": 7267.0,
+      "passed": 10,
+      "move_pct": -1.13,
+      "sl": 7346.0,
+      "t1": 7109.0,
+      "failed": [
+       "VWAP distance 0.5%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.04,
+      "event": "no"
+     },
+     {
+      "symbol": "BRITANNIA",
+      "entry": 4778.5,
+      "passed": 12,
+      "move_pct": -2.44,
+      "sl": 4849.0,
+      "t1": 4637.5,
+      "failed": [],
+      "oi": "pass",
+      "oi_chg_pct": 4.81,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "trend": {
+    "picks": [
+     {
+      "symbol": "YESBANK",
+      "entry": 18.13,
+      "passed": 12,
+      "move_pct": -1.84,
+      "sl": 18.65,
+      "t1": 17.09,
+      "oi": "pass",
+      "oi_chg_pct": 1.29,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "SBILIFE",
+      "entry": 1766.7,
+      "passed": 12,
+      "move_pct": -2.38,
+      "sl": 1801.1,
+      "t1": 1697.9,
+      "failed": [
+       "move band 0.8-2.0%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.13,
+      "event": "no"
+     },
+     {
+      "symbol": "BRITANNIA",
+      "entry": 4778.5,
+      "passed": 12,
+      "move_pct": -2.44,
+      "sl": 4849.0,
+      "t1": 4637.5,
+      "failed": [
+       "move band 0.8-2.0%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 4.81,
+      "event": "no"
+     },
+     {
+      "symbol": "ANGELONE",
+      "entry": 393.0,
+      "passed": 12,
+      "move_pct": -2.41,
+      "sl": 401.85,
+      "t1": 375.3,
+      "failed": [
+       "move band 0.8-2.0%",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.45,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "strict": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "LAURUSLABS",
+      "side": "LONG",
+      "entry": 2779.3,
+      "passed": 11,
+      "move_pct": 3.3,
+      "sl": 2721.5,
+      "t1": 2894.9,
+      "failed": [
+       "EMA20 distance 3%"
+      ]
+     },
+     {
+      "symbol": "LICHSGFIN",
+      "side": "SHORT",
+      "entry": 546.55,
+      "passed": 11,
+      "move_pct": -4.1,
+      "sl": 551.95,
+      "t1": 535.75,
+      "failed": [
+       "EMA20 distance 3%"
+      ]
+     },
+     {
+      "symbol": "SUZLON",
+      "side": "SHORT",
+      "entry": 31.3,
+      "passed": 10,
+      "move_pct": -2.13,
+      "sl": 31.96,
+      "t1": 29.98,
+      "failed": [
+       "volume 3x",
+       "move 3%"
+      ]
+     }
+    ],
+    "no_pick": true
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "HAVELLS",
+      "side": "SHORT",
+      "entry": 1043.75,
+      "move_pct": -2.63,
+      "passed": 11,
+      "of": 13,
+      "sl": 1053.85,
+      "t1": 1023.55,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.19,
+      "event": "no"
+     },
+     {
+      "symbol": "TIINDIA",
+      "side": "SHORT",
+      "entry": 2034.95,
+      "move_pct": -3.33,
+      "passed": 10,
+      "of": 13,
+      "sl": 2058.35,
+      "t1": 1988.15,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "move under 2.5%",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.16,
+      "event": "no"
+     },
+     {
+      "symbol": "SHREECEM",
+      "side": "SHORT",
+      "entry": 22134.95,
+      "move_pct": -5.23,
+      "passed": 9,
+      "of": 13,
+      "sl": 22275.05,
+      "t1": 21854.75,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "opening range",
+       "gap under 3%",
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.02,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "BEARISH",
+    "market_score": -4
+   }
+  },
+  {
    "date": "2026-12-21",
    "source": "live",
    "side": "SHORT",
@@ -6985,7 +7292,7 @@
  ],
  "scoreboard": {
   "og": {
-   "days": 8,
+   "days": 9,
    "picks": 0,
    "scored": 0,
    "positive": 0,
@@ -6993,7 +7300,7 @@
    "avg_return": null
   },
   "rj": {
-   "days": 32,
+   "days": 33,
    "picks": 19,
    "scored": 19,
    "positive": 10,
@@ -7001,23 +7308,23 @@
    "avg_return": 0.22
   },
   "claude": {
-   "days": 32,
-   "picks": 25,
+   "days": 33,
+   "picks": 28,
    "scored": 25,
    "positive": 17,
    "pct_positive": 68.0,
    "avg_return": 0.82
   },
   "trend": {
-   "days": 32,
-   "picks": 12,
+   "days": 33,
+   "picks": 13,
    "scored": 12,
    "positive": 8,
    "pct_positive": 66.7,
    "avg_return": 1.12
   },
   "strict": {
-   "days": 20,
+   "days": 21,
    "picks": 30,
    "scored": 30,
    "positive": 12,
@@ -7025,5 +7332,5 @@
    "avg_return": -0.22
   }
  },
- "updated_at": "2026-12-21T17:52:49+05:30"
+ "updated_at": "2026-12-22T09:51:58+05:30"
 }
