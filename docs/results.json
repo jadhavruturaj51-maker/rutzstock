@@ -1,6 +1,302 @@
 {
  "days": [
   {
+   "date": "2026-12-23",
+   "source": "live",
+   "side": "LONG",
+   "nifty_move_pct": 0.0,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "PHOENIXLTD",
+      "entry": 2291.2,
+      "passed": 11,
+      "move_pct": 2.42,
+      "sl": 2219.9,
+      "t1": 2433.8,
+      "failed": [
+       "previous week high"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 3.54,
+      "event": "no"
+     },
+     {
+      "symbol": "ACUTAAS",
+      "entry": 4555.0,
+      "passed": 10,
+      "move_pct": 2.51,
+      "sl": 4450.3,
+      "t1": 4764.4,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "na",
+      "event": "no"
+     },
+     {
+      "symbol": "LAURUSLABS",
+      "entry": 2879.7,
+      "passed": 10,
+      "move_pct": 0.69,
+      "sl": 2838.6,
+      "t1": 2961.9,
+      "failed": [
+       "volume 2x",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -5.93,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [
+     {
+      "symbol": "PHOENIXLTD",
+      "entry": 2291.2,
+      "passed": 12,
+      "move_pct": 2.42,
+      "sl": 2219.9,
+      "t1": 2433.8,
+      "oi": "pass",
+      "oi_chg_pct": 3.54,
+      "event": "no",
+      "return_pct": null
+     },
+     {
+      "symbol": "PRESTIGE",
+      "entry": 1670.9,
+      "passed": 12,
+      "move_pct": 1.62,
+      "sl": 1638.2,
+      "t1": 1736.3,
+      "oi": "pass",
+      "oi_chg_pct": 0.33,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "DRREDDY",
+      "entry": 1351.1,
+      "passed": 10,
+      "move_pct": 2.26,
+      "sl": 1297.3,
+      "t1": 1458.7,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -1.62,
+      "event": "no"
+     },
+     {
+      "symbol": "FORTIS",
+      "entry": 897.35,
+      "passed": 10,
+      "move_pct": 1.86,
+      "sl": 873.0,
+      "t1": 946.05,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.18,
+      "event": "no"
+     },
+     {
+      "symbol": "OFSS",
+      "entry": 9690.0,
+      "passed": 10,
+      "move_pct": 1.73,
+      "sl": 9440.0,
+      "t1": 10190.0,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.84,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "trend": {
+    "picks": [
+     {
+      "symbol": "PRESTIGE",
+      "entry": 1670.9,
+      "passed": 12,
+      "move_pct": 1.62,
+      "sl": 1638.2,
+      "t1": 1736.3,
+      "oi": "pass",
+      "oi_chg_pct": 0.33,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "PHOENIXLTD",
+      "entry": 2291.2,
+      "passed": 12,
+      "move_pct": 2.42,
+      "sl": 2219.9,
+      "t1": 2433.8,
+      "failed": [
+       "move band 0.8-2.0%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 3.54,
+      "event": "no"
+     },
+     {
+      "symbol": "FORTIS",
+      "entry": 897.35,
+      "passed": 10,
+      "move_pct": 1.86,
+      "sl": 873.0,
+      "t1": 946.05,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.18,
+      "event": "no"
+     },
+     {
+      "symbol": "OFSS",
+      "entry": 9690.0,
+      "passed": 10,
+      "move_pct": 1.73,
+      "sl": 9440.0,
+      "t1": 10190.0,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.84,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "strict": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "KAYNES",
+      "side": "LONG",
+      "entry": 2732.0,
+      "passed": 11,
+      "move_pct": 5.56,
+      "sl": 2586.0,
+      "t1": 3024.0,
+      "failed": [
+       "wick cross"
+      ]
+     },
+     {
+      "symbol": "NAUKRI",
+      "side": "SHORT",
+      "entry": 1192.4,
+      "passed": 11,
+      "move_pct": -3.62,
+      "sl": 1223.9,
+      "t1": 1129.4,
+      "failed": [
+       "EMA20 distance 3%"
+      ]
+     },
+     {
+      "symbol": "PHOENIXLTD",
+      "side": "LONG",
+      "entry": 2291.2,
+      "passed": 10,
+      "move_pct": 2.42,
+      "sl": 2219.9,
+      "t1": 2433.8,
+      "failed": [
+       "gap",
+       "move 3%"
+      ]
+     }
+    ],
+    "no_pick": true
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "INDIGO",
+      "side": "SHORT",
+      "entry": 5339.95,
+      "move_pct": -2.35,
+      "passed": 12,
+      "of": 13,
+      "sl": 5396.05,
+      "t1": 5227.75,
+      "failed": [
+       "market direction"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.1,
+      "event": "no"
+     },
+     {
+      "symbol": "PHOENIXLTD",
+      "side": "LONG",
+      "entry": 2294.75,
+      "move_pct": 2.42,
+      "passed": 10,
+      "of": 13,
+      "sl": 2239.95,
+      "t1": 2404.35,
+      "failed": [
+       "market direction",
+       "PWH breakout (15m close)",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 3.54,
+      "event": "no"
+     },
+     {
+      "symbol": "HAVELLS",
+      "side": "SHORT",
+      "entry": 1027.35,
+      "move_pct": -1.43,
+      "passed": 10,
+      "of": 13,
+      "sl": 1030.25,
+      "t1": 1021.55,
+      "failed": [
+       "market direction",
+       "VWAP",
+       "opening range"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.75,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "SIDEWAYS",
+    "market_score": 0
+   }
+  },
+  {
    "date": "2026-12-22",
    "source": "live",
    "side": "SHORT",
@@ -7296,7 +7592,7 @@
  ],
  "scoreboard": {
   "og": {
-   "days": 9,
+   "days": 10,
    "picks": 0,
    "scored": 0,
    "positive": 0,
@@ -7304,7 +7600,7 @@
    "avg_return": null
   },
   "rj": {
-   "days": 33,
+   "days": 34,
    "picks": 19,
    "scored": 19,
    "positive": 10,
@@ -7312,23 +7608,23 @@
    "avg_return": 0.22
   },
   "claude": {
-   "days": 33,
-   "picks": 28,
+   "days": 34,
+   "picks": 30,
    "scored": 28,
    "positive": 19,
    "pct_positive": 67.9,
    "avg_return": 0.86
   },
   "trend": {
-   "days": 33,
-   "picks": 13,
+   "days": 34,
+   "picks": 14,
    "scored": 13,
    "positive": 8,
    "pct_positive": 61.5,
    "avg_return": 0.95
   },
   "strict": {
-   "days": 21,
+   "days": 22,
    "picks": 30,
    "scored": 30,
    "positive": 12,
@@ -7336,5 +7632,5 @@
    "avg_return": -0.22
   }
  },
- "updated_at": "2026-12-22T17:38:30+05:30"
+ "updated_at": "2026-12-23T09:52:41+05:30"
 }
