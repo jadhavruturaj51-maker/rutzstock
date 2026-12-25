@@ -584,6 +584,25 @@ def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
     top5 = {k for k, _ in ranked_desc[:5]}
     bottom5 = {k for k, _ in ranked_desc[-5:]}
 
+    # Advance/Decline + sector % for display (RJ, 2026-12-25): 09:45 close
+    # vs previous close across the F&O universe. Corporate-action artefacts
+    # (|move| > 25%, e.g. split/bonus ex-date) are excluded from these
+    # display stats only; scanner criteria above are unchanged.
+    disp = {sym: mv for sym, mv in moves.items() if abs(mv) <= 25}
+    disp_sec = {}
+    for sym, mv in disp.items():
+        disp_sec.setdefault(sectors.get(sym, "Unknown"), []).append(mv)
+    breadth = {
+        "advance": sum(1 for mv in disp.values() if mv > 0),
+        "decline": sum(1 for mv in disp.values() if mv < 0),
+        "flat": sum(1 for mv in disp.values() if mv == 0),
+        "evaluated": len(disp),
+        "sectors": [{"sector": k, "stocks": len(v),
+                     "mean_pct": round(float(np.mean(v)), 2)}
+                    for k, v in sorted(disp_sec.items(),
+                                       key=lambda x: -float(np.mean(x[1])))],
+    }
+
     rows = []
     for sym, b in base.items():
         d, past, st = b["d"], b["past"], b["st"]
@@ -1200,6 +1219,7 @@ def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
     og_near = [_og_clean(x, False) for x in og_near_rows]
 
     return {"date": ds, "side": side, "nifty_move_pct": round(float(nmove), 2),
+            "breadth": breadth,
             "rj": {"picks": a_picks, "near": a_near, "no_pick": len(a_picks) == 0},
             "claude": {"picks": b_picks, "near": b_near, "no_pick": len(b_picks) == 0},
             "trend": {"picks": c_picks, "near": c_near, "no_pick": len(c_picks) == 0},
@@ -1266,6 +1286,7 @@ def record_day(store, day, source, rows_by_symbol):
     """Insert/replace a day entry, scoring its picks when closes are known."""
     entry = {"date": day["date"], "source": source, "side": day["side"],
              "nifty_move_pct": day["nifty_move_pct"],
+             "breadth": day.get("breadth"),
              "rj": day["rj"], "claude": day["claude"], "trend": day["trend"],
              "strict": day["strict"], "og": day["og"]}
     for key in ("og", "rj", "claude", "trend", "strict"):
@@ -1360,6 +1381,7 @@ def main():
     print("Data ready: daily", len(daily), "intraday", len(m5), flush=True)
 
     store = load_results()
+    store["sector_map"] = sectors
     if not args.dry_run:
         score_pending(store, daily)
     if live and any(d["date"] == date.strftime("%Y-%m-%d")
