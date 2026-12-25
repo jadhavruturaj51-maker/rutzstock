@@ -5,6 +5,89 @@
    "source": "live",
    "side": "SHORT",
    "nifty_move_pct": -0.54,
+   "breadth": {
+    "advance": 98,
+    "decline": 118,
+    "flat": 1,
+    "evaluated": 217
+   },
+   "top": {
+    "sectors": [
+     {
+      "name": "METAL",
+      "pct": 0.57
+     },
+     {
+      "name": "ENERGY",
+      "pct": 0.42
+     },
+     {
+      "name": "COMMODITIES",
+      "pct": 0.34
+     },
+     {
+      "name": "PSU BANK",
+      "pct": 0.25
+     },
+     {
+      "name": "BANKNIFTY",
+      "pct": 0.07
+     },
+     {
+      "name": "FINNIFTY",
+      "pct": -0.04
+     },
+     {
+      "name": "REALTY",
+      "pct": -0.06
+     },
+     {
+      "name": "MIDCAP SELECT",
+      "pct": -0.14
+     },
+     {
+      "name": "PHARMA",
+      "pct": -0.3
+     },
+     {
+      "name": "CONSUMER DURABLES",
+      "pct": -0.48
+     },
+     {
+      "name": "NIFTY IT",
+      "pct": -0.5
+     },
+     {
+      "name": "AUTO",
+      "pct": -0.56
+     },
+     {
+      "name": "MEDIA",
+      "pct": -0.62
+     },
+     {
+      "name": "FMCG",
+      "pct": -0.81
+     }
+    ],
+    "categories": [
+     {
+      "name": "FNO Stocks",
+      "advance": 98,
+      "decline": 118
+     },
+     {
+      "name": "NIFTY",
+      "advance": 19,
+      "decline": 31
+     },
+     {
+      "name": "BANKNIFTY",
+      "advance": 10,
+      "decline": 4
+     }
+    ]
+   },
    "rj": {
     "picks": [
      {
@@ -289,69 +372,6 @@
     "no_pick": false,
     "market_dir": "BEARISH",
     "market_score": -2
-   },
-   "breadth": {
-    "advance": 98,
-    "decline": 118,
-    "flat": 1,
-    "evaluated": 217,
-    "sectors": [
-     {
-      "sector": "Utilities",
-      "stocks": 10,
-      "mean_pct": 0.89
-     },
-     {
-      "sector": "Energy",
-      "stocks": 9,
-      "mean_pct": 0.47
-     },
-     {
-      "sector": "Financial Services",
-      "stocks": 55,
-      "mean_pct": 0.26
-     },
-     {
-      "sector": "Basic Materials",
-      "stocks": 21,
-      "mean_pct": 0.22
-     },
-     {
-      "sector": "Real Estate",
-      "stocks": 6,
-      "mean_pct": 0.05
-     },
-     {
-      "sector": "Industrials",
-      "stocks": 33,
-      "mean_pct": -0.03
-     },
-     {
-      "sector": "Consumer Cyclical",
-      "stocks": 26,
-      "mean_pct": -0.17
-     },
-     {
-      "sector": "Healthcare",
-      "stocks": 17,
-      "mean_pct": -0.21
-     },
-     {
-      "sector": "Technology",
-      "stocks": 21,
-      "mean_pct": -0.37
-     },
-     {
-      "sector": "Consumer Defensive",
-      "stocks": 15,
-      "mean_pct": -0.73
-     },
-     {
-      "sector": "Communication Services",
-      "stocks": 4,
-      "mean_pct": -0.89
-     }
-    ]
    }
   },
   {

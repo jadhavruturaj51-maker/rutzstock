@@ -589,18 +589,11 @@ def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
     # (|move| > 25%, e.g. split/bonus ex-date) are excluded from these
     # display stats only; scanner criteria above are unchanged.
     disp = {sym: mv for sym, mv in moves.items() if abs(mv) <= 25}
-    disp_sec = {}
-    for sym, mv in disp.items():
-        disp_sec.setdefault(sectors.get(sym, "Unknown"), []).append(mv)
     breadth = {
         "advance": sum(1 for mv in disp.values() if mv > 0),
         "decline": sum(1 for mv in disp.values() if mv < 0),
         "flat": sum(1 for mv in disp.values() if mv == 0),
         "evaluated": len(disp),
-        "sectors": [{"sector": k, "stocks": len(v),
-                     "mean_pct": round(float(np.mean(v)), 2)}
-                    for k, v in sorted(disp_sec.items(),
-                                       key=lambda x: -float(np.mean(x[1])))],
     }
 
     rows = []
@@ -1282,11 +1275,105 @@ def score_pending(store, daily):
                     p["return_pct"] = round(psgn * (close / p["entry"] - 1) * 100, 2)
 
 
+# ------------------------------------------------- top section (RJ, 2026-12-25)
+# Screenshot-style tables above the scanners: NSE sector indices
+# (Sector | Price %) and Category | Adv / Dec. Percentages are the 09:45
+# candle close vs the previous trading day's last 5m close (Yahoo daily
+# closes for sector indices are stale/missing, so the 5m series is used
+# for both sides). Display only; scanner criteria are unchanged.
+SECTOR_INDICES = [
+    ("METAL", "^CNXMETAL"), ("ENERGY", "^CNXENERGY"),
+    ("COMMODITIES", "^CNXCMDT"), ("PSU BANK", "^CNXPSUBANK"),
+    ("BANKNIFTY", "^NSEBANK"), ("FINNIFTY", "^CNXFIN"),
+    ("REALTY", "^CNXREALTY"), ("MIDCAP SELECT", "^NSEMDCP50"),
+    ("PHARMA", "^CNXPHARMA"), ("CONSUMER DURABLES", "^CNXCONSUM"),
+    ("NIFTY IT", "^CNXIT"), ("AUTO", "^CNXAUTO"),
+    ("MEDIA", "^CNXMEDIA"), ("FMCG", "^CNXFMCG"),
+]
+# Nifty 50 constituents (current list since 30 Sep 2026: BSE in, Wipro
+# out, TMPV for Tata Motors PV).
+NIFTY50 = ["ADANIENT", "ADANIPORTS", "APOLLOHOSP", "ASIANPAINT",
+           "AXISBANK", "BAJAJ-AUTO", "BAJFINANCE", "BAJAJFINSV", "BEL",
+           "BHARTIARTL", "BSE", "CIPLA", "COALINDIA", "DRREDDY",
+           "EICHERMOT", "ETERNAL", "GRASIM", "HCLTECH", "HDFCBANK",
+           "HDFCLIFE", "HINDALCO", "HINDUNILVR", "ICICIBANK", "INDIGO",
+           "INFY", "ITC", "JIOFIN", "JSWSTEEL", "KOTAKBANK", "LT",
+           "M&M", "MARUTI", "MAXHEALTH", "NESTLEIND", "NTPC", "ONGC",
+           "POWERGRID", "RELIANCE", "SBIN", "SBILIFE", "SHRIRAMFIN",
+           "SUNPHARMA", "TATACONSUM", "TATASTEEL", "TCS", "TECHM",
+           "TITAN", "TMPV", "TRENT", "ULTRACEMCO"]
+BANKNIFTY_CONS = ["HDFCBANK", "ICICIBANK", "SBIN", "AXISBANK",
+                  "KOTAKBANK", "INDUSINDBK", "BANKBARODA", "PNB",
+                  "CANBK", "FEDERALBNK", "IDFCFIRSTB", "AUBANK",
+                  "BANDHANBNK", "RBLBANK"]
+
+
+def _move_950(df, ds):
+    """% move of the 09:45 candle close on ds vs the previous trading
+    day's last 5m close; None when either side is missing."""
+    try:
+        d = norm_intra(df).dropna(subset=["Close"])
+        days = d.index.strftime("%Y-%m-%d")
+        cur = d[(days == ds) & (d.index.strftime("%H:%M") == "09:45")]
+        prev_days = sorted({x for x in days if x < ds})
+        if not len(cur) or not prev_days:
+            return None
+        prev = d[days == prev_days[-1]]
+        if not len(prev):
+            return None
+        return (float(cur["Close"].iloc[0])
+                / float(prev["Close"].iloc[-1]) - 1) * 100
+    except Exception:
+        return None
+
+
+def fetch_top_section(date, breadth):
+    """Sector index table + Adv/Dec categories for the day. Any fetch
+    failure omits that row; this must never break the scan."""
+    ds = date.strftime("%Y-%m-%d")
+    tickers = ([t for _, t in SECTOR_INDICES]
+               + [s + ".NS" for s in NIFTY50 + BANKNIFTY_CONS])
+    try:
+        raw = download_all(sorted(set(tickers)), "5m", "10d")
+    except Exception as e:
+        print("top section download failed:", e, flush=True)
+        raw = {}
+    sectors = []
+    for name, t in SECTOR_INDICES:
+        mv = _move_950(raw[t], ds) if t in raw else None
+        if mv is not None:
+            sectors.append({"name": name, "pct": round(float(mv), 2)})
+    sectors.sort(key=lambda x: -x["pct"])
+
+    def adv_dec(syms):
+        adv = dec = 0
+        for sym in syms:
+            t = sym + ".NS"
+            mv = _move_950(raw[t], ds) if t in raw else None
+            if mv is None:
+                continue
+            if mv > 0:
+                adv += 1
+            elif mv < 0:
+                dec += 1
+        return adv, dec
+
+    categories = [{"name": "FNO Stocks",
+                   "advance": breadth["advance"],
+                   "decline": breadth["decline"]}]
+    for label, syms in (("NIFTY", NIFTY50), ("BANKNIFTY", BANKNIFTY_CONS)):
+        adv, dec = adv_dec(syms)
+        if adv + dec:
+            categories.append({"name": label, "advance": adv, "decline": dec})
+    return {"sectors": sectors, "categories": categories}
+
+
 def record_day(store, day, source, rows_by_symbol):
     """Insert/replace a day entry, scoring its picks when closes are known."""
     entry = {"date": day["date"], "source": source, "side": day["side"],
              "nifty_move_pct": day["nifty_move_pct"],
              "breadth": day.get("breadth"),
+             "top": day.get("top"),
              "rj": day["rj"], "claude": day["claude"], "trend": day["trend"],
              "strict": day["strict"], "og": day["og"]}
     for key in ("og", "rj", "claude", "trend", "strict"):
@@ -1404,6 +1491,7 @@ def main():
             save_results(store)   # still persist any scoring updates
         return
 
+    day["top"] = fetch_top_section(date, day["breadth"])
     rows_by_symbol = {r["symbol"]: r for r in day.pop("_rows")}
     print(f"{day['date']} side={day['side']} nifty={day['nifty_move_pct']:+.2f}%")
     print("RJ Scanner picks:    ", [p["symbol"] for p in day["rj"]["picks"]] or "no pick")

@@ -72,27 +72,27 @@
   .sector-pill { display: inline-block; font-size: 10.5px; font-weight: 400;
                  color: var(--dim); border: 1px solid var(--line);
                  border-radius: 20px; padding: 0 7px; margin-top: 3px; }
-  .ad-row { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-  .ad-num { font-size: 26px; font-weight: 800; }
-  .ad-label { color: var(--dim); font-size: 11px; font-weight: 600;
-              text-transform: uppercase; letter-spacing: .05em; }
-  .ad-bar { display: flex; height: 8px; border-radius: 6px; overflow: hidden;
-            margin: 10px 0 8px; background: var(--line); }
-  .ad-bar .a { background: var(--green); } .ad-bar .d { background: var(--red); }
-  .sort-btns { display: flex; gap: 8px; margin: 4px 0 8px; }
-  .sort-btn { background: transparent; color: var(--dim); border: 1px solid var(--line);
-              border-radius: 20px; padding: 4px 14px; font-size: 12.5px;
-              font-weight: 600; cursor: pointer; }
-  .sort-btn.active { background: rgba(63,185,80,.22); color: var(--green);
-                     border-color: rgba(63,185,80,.55); }
-  .sec-row { display: flex; align-items: center; gap: 10px; padding: 7px 0;
-             border-top: 1px solid var(--line); font-size: 13.5px; }
-  .sec-name { flex: 1 1 auto; min-width: 0; }
-  .sec-name .cnt { color: var(--dim); font-size: 11.5px; }
-  .sec-bar-wrap { flex: 0 0 90px; height: 6px; background: var(--line);
-                  border-radius: 4px; overflow: hidden; }
-  .sec-bar { height: 100%; }
-  .sec-pct { flex: 0 0 64px; text-align: right; font-weight: 700; }
+  .top-table { width: 100%; border-collapse: separate; border-spacing: 0;
+               background: var(--card); border: 1px solid var(--line);
+               border-radius: 14px; overflow: hidden; font-size: 14px;
+               margin-bottom: 14px; }
+  .top-table th { text-transform: none; letter-spacing: 0; font-size: 14px;
+                  color: var(--txt); font-weight: 600; text-align: center;
+                  padding: 11px 10px; border-top: 0; }
+  .top-table td { padding: 11px 12px; vertical-align: middle; }
+  .top-table th.blue, .top-table td.blue { background: #16265c; }
+  .top-table td.blue { text-align: center; font-weight: 700; width: 42%; }
+  .top-table td.pct-pos { color: #3fb950; }
+  .top-table td.pct-neg { color: #f28b82; }
+  .top-table .sec-cell { display: flex; align-items: center; gap: 12px;
+                         font-weight: 600; letter-spacing: .02em; }
+  .top-table .sec-icon { flex: 0 0 22px; width: 22px; height: 22px;
+                         color: var(--txt); }
+  .top-table .sec-icon svg { width: 22px; height: 22px; display: block; }
+  .top-table th.sortable { cursor: pointer; user-select: none; }
+  .top-table .arrow { color: #5b8cff; font-size: 12px; }
+  .top-table .adv { color: #3fb950; } .top-table .dec { color: #f28b82; }
+  .top-table .sep { color: var(--dim); font-weight: 400; }
   @media (max-width: 560px) { td, th { padding-right: 4px; } }
 </style>
 </head>
@@ -121,54 +121,61 @@ function sectorPill(sym) {
   return sec ? '<div><span class="sector-pill">' + esc(sec) + "</span></div>" : "";
 }
 var sectorSortDesc = true;
-var latestBreadth = null;
-function sectorRowsHtml(sectors) {
+var latestTop = null;
+var SECTOR_ICONS = {
+  "METAL": '<path d="M4 20 L9 8 L13 14 L16 6 L21 20 Z"/>',
+  "ENERGY": '<path d="M13 2 L5 13 H11 L9 22 L19 10 H13 Z"/>',
+  "COMMODITIES": '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+  "PSU BANK": '<path d="M3 9 L12 3 L21 9 M5 9 V19 M9.5 9 V19 M14.5 9 V19 M19 9 V19 M3 19 H21"/>',
+  "BANKNIFTY": '<ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6 V12 C3 14 15 14 15 12 V6 M3 12 V18 C3 20 15 20 15 18 V12"/><circle cx="17" cy="17" r="4"/>',
+  "FINNIFTY": '<path d="M5 20 V10 M12 20 V4 M19 20 V13"/>',
+  "REALTY": '<path d="M4 21 V8 L12 3 L20 8 V21 M9 21 V14 H15 V21"/>',
+  "MIDCAP SELECT": '<path d="M4 18 L9 10 L13 14 L20 5 M15 5 H20 V10"/>',
+  "PHARMA": '<path d="M10 3 H14 V10 H21 V14 H14 V21 H10 V14 H3 V10 H10 Z"/>',
+  "CONSUMER DURABLES": '<path d="M4 7 H20 L18 20 H6 Z M8 7 C8 3 16 3 16 7"/>',
+  "NIFTY IT": '<rect x="6" y="6" width="12" height="12"/><path d="M9 2 V6 M15 2 V6 M9 18 V22 M15 18 V22 M2 9 H6 M2 15 H6 M18 9 H22 M18 15 H22"/>',
+  "AUTO": '<path d="M4 16 L6 8 H18 L20 16 M4 16 H20 M4 16 V19 M20 16 V19"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/>',
+  "MEDIA": '<rect x="3" y="6" width="18" height="13"/><path d="M10 10 L15 12.5 L10 15 Z"/>',
+  "FMCG": '<path d="M5 21 V10 L12 4 L19 10 V21 M5 14 H19"/>'
+};
+function sectorIcon(name) {
+  var body = SECTOR_ICONS[name] || '<circle cx="12" cy="12" r="8"/>';
+  return '<span class="sec-icon"><svg viewBox="0 0 24 24" fill="none" ' +
+         'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" ' +
+         'stroke-linejoin="round">' + body + "</svg></span>";
+}
+function sectorTableRows(sectors) {
   var list = sectors.slice().sort(function (a, b) {
-    return sectorSortDesc ? b.mean_pct - a.mean_pct : a.mean_pct - b.mean_pct;
+    return sectorSortDesc ? b.pct - a.pct : a.pct - b.pct;
   });
-  var maxAbs = Math.max.apply(null, list.map(function (x) { return Math.abs(x.mean_pct); }).concat([0.01]));
   return list.map(function (x) {
-    var cls = x.mean_pct > 0 ? "pos" : (x.mean_pct < 0 ? "neg" : "");
-    var barColor = x.mean_pct >= 0 ? "var(--green)" : "var(--red)";
-    var w = Math.round(Math.abs(x.mean_pct) / maxAbs * 100);
-    return '<div class="sec-row"><div class="sec-name">' + esc(x.sector) +
-           ' <span class="cnt">(' + x.stocks + ' stocks)</span></div>' +
-           '<div class="sec-bar-wrap"><div class="sec-bar" style="width:' + w +
-           '%;background:' + barColor + '"></div></div>' +
-           '<div class="sec-pct ' + cls + '">' + fmtMove(x.mean_pct) + "</div></div>";
+    var cls = x.pct > 0 ? "pct-pos" : (x.pct < 0 ? "pct-neg" : "");
+    return '<tr><td><div class="sec-cell">' + sectorIcon(x.name) +
+           "<span>" + esc(x.name) + "</span></div></td>" +
+           '<td class="blue ' + cls + '">' + fmtMove(x.pct) + "</td></tr>";
   }).join("");
 }
 function renderBreadth(day) {
-  var b = day && day.breadth;
+  var top = day && day.top;
   var el = document.getElementById("breadth");
-  if (!b) { el.innerHTML = ""; return; }
-  latestBreadth = b;
-  var total = (b.advance + b.decline + (b.flat || 0)) || 1;
-  var aW = (b.advance / total * 100).toFixed(1);
-  var dW = (b.decline / total * 100).toFixed(1);
+  if (!top || !top.sectors || !top.sectors.length) { el.innerHTML = ""; return; }
+  latestTop = top;
+  var arrow = sectorSortDesc ? "\u25BC" : "\u25B2";
+  var catRows = (top.categories || []).map(function (c) {
+    return "<tr><td>" + esc(c.name) + '</td><td class="blue">' +
+           '<span class="adv">' + c.advance + '</span> <span class="sep">/</span> ' +
+           '<span class="dec">' + c.decline + "</span></td></tr>";
+  }).join("");
   el.innerHTML =
-    "<h2>Advance / Decline <span class='who'>(9:50, " + b.evaluated + " F&amp;O stocks)</span></h2>" +
-    '<div class="card"><div class="ad-row">' +
-    '<div><div class="ad-label">Advance</div><div class="ad-num pos">' + b.advance + "</div></div>" +
-    '<div><div class="ad-label">Decline</div><div class="ad-num neg">' + b.decline + "</div></div>" +
-    (b.flat ? '<div><div class="ad-label">Flat</div><div class="ad-num">' + b.flat + "</div></div>" : "") +
-    "</div>" +
-    '<div class="ad-bar"><div class="a" style="width:' + aW + '%"></div>' +
-    '<div class="d" style="width:' + dW + '%"></div></div></div>' +
-    "<h2>Sector | Price %</h2>" +
-    '<div class="card"><div class="sort-btns">' +
-    '<button class="sort-btn' + (sectorSortDesc ? " active" : "") + '" id="sort-desc">Highest \u2192 Lowest \u2193</button>' +
-    '<button class="sort-btn' + (!sectorSortDesc ? " active" : "") + '" id="sort-asc">Lowest \u2192 Highest \u2191</button>' +
-    '</div><div id="sector-list">' + sectorRowsHtml(b.sectors || []) + "</div></div>";
-  document.getElementById("sort-desc").onclick = function () { setSectorSort(true); };
-  document.getElementById("sort-asc").onclick = function () { setSectorSort(false); };
-}
-function setSectorSort(desc) {
-  sectorSortDesc = desc;
-  if (!latestBreadth) return;
-  document.getElementById("sector-list").innerHTML = sectorRowsHtml(latestBreadth.sectors || []);
-  document.getElementById("sort-desc").className = "sort-btn" + (desc ? " active" : "");
-  document.getElementById("sort-asc").className = "sort-btn" + (!desc ? " active" : "");
+    '<table class="top-table"><thead><tr><th>Sector</th>' +
+    '<th class="blue sortable" id="price-sort">Price % <span class="arrow">' + arrow + "</span></th>" +
+    '</tr></thead><tbody id="sector-rows">' + sectorTableRows(top.sectors) + "</tbody></table>" +
+    '<table class="top-table"><thead><tr><th>Category</th>' +
+    '<th class="blue">Adv / Dec</th></tr></thead><tbody>' + catRows + "</tbody></table>";
+  document.getElementById("price-sort").onclick = function () {
+    sectorSortDesc = !sectorSortDesc;
+    renderBreadth({ top: latestTop });
+  };
 }
 function sideHtml(side) {
   return '<span class="' + (side === "LONG" ? "side-long" : "side-short") + '">' + side + "</span>";
