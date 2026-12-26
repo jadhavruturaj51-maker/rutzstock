@@ -84,13 +84,29 @@
   .top-table td.blue { text-align: center; font-weight: 700; width: 42%; }
   .top-table td.pct-pos { color: #3fb950; }
   .top-table td.pct-neg { color: #f28b82; }
-  .top-table .sec-cell { display: flex; align-items: center; gap: 12px;
-                         font-weight: 600; letter-spacing: .02em; }
-  .top-table .sec-icon { flex: 0 0 22px; width: 22px; height: 22px;
-                         color: var(--txt); }
-  .top-table .sec-icon svg { width: 22px; height: 22px; display: block; }
-  .top-table th.sortable { cursor: pointer; user-select: none; }
-  .top-table .arrow { color: #5b8cff; font-size: 12px; }
+  .sector-cols { display: flex; background: var(--card);
+                 border: 1px solid var(--line); border-radius: 14px;
+                 overflow: hidden; margin-bottom: 6px; }
+  .sector-col { flex: 1 1 0; min-width: 0; }
+  .sector-col + .sector-col { border-left: 1px solid var(--line); }
+  .sector-col h3 { margin: 0; padding: 11px 10px; text-align: center;
+                   font-size: 15px; font-weight: 700; }
+  .sector-col h3.pos-head { background: #0f2e1a; color: #3fb950; }
+  .sector-col h3.neg-head { background: #3a1717; color: #f28b82; }
+  .sector-row { display: flex; align-items: center; gap: 10px;
+                padding: 10px 12px; border-top: 1px solid var(--line); }
+  .sector-cols .sec-icon { flex: 0 0 34px; width: 34px; height: 34px;
+                           border: 1px solid var(--dim); border-radius: 50%;
+                           display: flex; align-items: center;
+                           justify-content: center; color: var(--txt); }
+  .sector-cols .sec-icon svg { width: 18px; height: 18px; display: block; }
+  .sector-row .sec-name { font-weight: 700; font-size: 14px;
+                          letter-spacing: .02em; overflow-wrap: anywhere; }
+  .sector-row .sec-pct { font-weight: 700; margin-top: 2px; }
+  .sector-row .pct-pos { color: #3fb950; }
+  .sector-row .pct-neg { color: #f28b82; }
+  .sector-caption { color: var(--dim); font-size: 13px; text-align: center;
+                    margin: 0 0 14px; }
   .top-table .adv { color: #3fb950; } .top-table .dec { color: #f28b82; }
   .top-table .sep { color: var(--dim); font-weight: 400; }
   @media (max-width: 560px) { td, th { padding-right: 4px; } }
@@ -120,8 +136,6 @@ function sectorPill(sym) {
   var sec = SECTOR_MAP[sym];
   return sec ? '<div><span class="sector-pill">' + esc(sec) + "</span></div>" : "";
 }
-var sectorSortDesc = true;
-var latestTop = null;
 var SECTOR_ICONS = {
   "METAL": '<path d="M4 20 L9 8 L13 14 L16 6 L21 20 Z"/>',
   "ENERGY": '<path d="M13 2 L5 13 H11 L9 22 L19 10 H13 Z"/>',
@@ -144,38 +158,43 @@ function sectorIcon(name) {
          'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" ' +
          'stroke-linejoin="round">' + body + "</svg></span>";
 }
-function sectorTableRows(sectors) {
-  var list = sectors.slice().sort(function (a, b) {
-    return sectorSortDesc ? b.pct - a.pct : a.pct - b.pct;
-  });
-  return list.map(function (x) {
-    var cls = x.pct > 0 ? "pct-pos" : (x.pct < 0 ? "pct-neg" : "");
-    return '<tr><td><div class="sec-cell">' + sectorIcon(x.name) +
-           "<span>" + esc(x.name) + "</span></div></td>" +
-           '<td class="blue ' + cls + '">' + fmtMove(x.pct) + "</td></tr>";
+function sectorColumn(title, headCls, list) {
+  var rows = list.map(function (x) {
+    var cls = x.pct > 0 ? "pct-pos" : "pct-neg";
+    return '<div class="sector-row">' + sectorIcon(x.name) +
+           '<div><div class="sec-name">' + esc(x.name) + "</div>" +
+           '<div class="sec-pct ' + cls + '">' + fmtMove(x.pct) +
+           "</div></div></div>";
   }).join("");
+  return '<div class="sector-col"><h3 class="' + headCls + '">' + title +
+         "</h3>" + rows + "</div>";
 }
 function renderBreadth(day) {
   var top = day && day.top;
   var el = document.getElementById("breadth");
   if (!top || !top.sectors || !top.sectors.length) { el.innerHTML = ""; return; }
-  latestTop = top;
-  var arrow = sectorSortDesc ? "\u25BC" : "\u25B2";
+  // Top 4 positive (strongest first) and top 4 negative (most negative
+  // first). Strictly what exists — no fill on one-sided days, and an
+  // exactly-zero sector sits in neither column.
+  var pos = top.sectors.filter(function (x) { return x.pct > 0; })
+    .sort(function (a, b) { return b.pct - a.pct; }).slice(0, 4);
+  var neg = top.sectors.filter(function (x) { return x.pct < 0; })
+    .sort(function (a, b) { return a.pct - b.pct; }).slice(0, 4);
+  var sectorHtml = "";
+  if (pos.length || neg.length) {
+    sectorHtml = '<div class="sector-cols">' +
+      sectorColumn("Positive", "pos-head", pos) +
+      sectorColumn("Negative", "neg-head", neg) + "</div>" +
+      '<div class="sector-caption">Top 4 positive \u00B7 Top 4 negative sectors</div>';
+  }
   var catRows = (top.categories || []).map(function (c) {
     return "<tr><td>" + esc(c.name) + '</td><td class="blue">' +
            '<span class="adv">' + c.advance + '</span> <span class="sep">/</span> ' +
            '<span class="dec">' + c.decline + "</span></td></tr>";
   }).join("");
-  el.innerHTML =
-    '<table class="top-table"><thead><tr><th>Sector</th>' +
-    '<th class="blue sortable" id="price-sort">Price % <span class="arrow">' + arrow + "</span></th>" +
-    '</tr></thead><tbody id="sector-rows">' + sectorTableRows(top.sectors) + "</tbody></table>" +
+  el.innerHTML = sectorHtml +
     '<table class="top-table"><thead><tr><th>Category</th>' +
     '<th class="blue">Adv / Dec</th></tr></thead><tbody>' + catRows + "</tbody></table>";
-  document.getElementById("price-sort").onclick = function () {
-    sectorSortDesc = !sectorSortDesc;
-    renderBreadth({ top: latestTop });
-  };
 }
 function sideHtml(side) {
   return '<span class="' + (side === "LONG" ? "side-long" : "side-short") + '">' + side + "</span>";
