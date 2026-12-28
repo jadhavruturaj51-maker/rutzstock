@@ -1362,7 +1362,8 @@ SECTOR_STOCKS = {
 def sector_members(name, sectors, universe):
     """F&O stock list for a sector index (see SECTOR_STOCKS note)."""
     if name in SECTOR_STOCKS:
-        return list(SECTOR_STOCKS[name])
+        # F&O only (RJ 28 Dec 2026): never show non-F&O stocks in a sector.
+        return [s for s in SECTOR_STOCKS[name] if s in set(universe)]
     if name == "COMMODITIES":
         return [s for s in universe
                 if sectors.get(s) in ("Basic Materials", "Energy")]

@@ -163,11 +163,6 @@
       "pct": -0.13,
       "turnover": 14.73
      },
-     "ACUTAAS": {
-      "price": 4452.9,
-      "pct": -1.92,
-      "turnover": 42.57
-     },
      "BLUESTARCO": {
       "price": 1620.1,
       "pct": 0.32,
@@ -212,11 +207,6 @@
       "price": 1531.5,
       "pct": -0.33,
       "turnover": 4.16
-     },
-     "APARINDS": {
-      "price": 14855.0,
-      "pct": -0.7,
-      "turnover": 9.66
      },
      "ABCAPITAL": {
       "price": 403.1,
@@ -1312,14 +1302,12 @@
       "BANKINDIA",
       "BHEL",
       "BIOCON",
-      "ACUTAAS",
       "BLUESTARCO",
       "BOSCHLTD",
       "CDSL",
       "CHOLAFIN",
       "BDL",
       "BHARATFORG",
-      "APARINDS",
       "ABCAPITAL",
       "CROMPTON",
       "COCHINSHIP",
