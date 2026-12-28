@@ -95,11 +95,11 @@
   .sector-col h3.neg-head { background: #3a1717; color: #f28b82; }
   .sector-row { display: flex; align-items: center; gap: 10px;
                 padding: 10px 12px; border-top: 1px solid var(--line); }
-  .sector-cols .sec-icon { flex: 0 0 34px; width: 34px; height: 34px;
+  .sec-icon { flex: 0 0 34px; width: 34px; height: 34px;
                            border: 1px solid var(--dim); border-radius: 50%;
                            display: flex; align-items: center;
                            justify-content: center; color: var(--txt); }
-  .sector-cols .sec-icon svg { width: 18px; height: 18px; display: block; }
+  .sec-icon svg { width: 18px; height: 18px; display: block; }
   .sector-row .sec-name { font-weight: 700; font-size: 14px;
                           letter-spacing: .02em; overflow-wrap: anywhere; }
   .sector-row .sec-pct { font-weight: 700; margin-top: 2px; }
@@ -109,6 +109,45 @@
                     margin: 0 0 14px; }
   .top-table .adv { color: #3fb950; } .top-table .dec { color: #f28b82; }
   .top-table .sep { color: var(--dim); font-weight: 400; }
+
+  /* Compartments (RJ, 2026-12-28): left rail, Sectors / Scanners.
+     Scanner card styles above are unchanged. */
+  .layout { display: flex; gap: 12px; align-items: flex-start; }
+  .rail { flex: 0 0 76px; position: sticky; top: 12px; display: flex;
+          flex-direction: column; gap: 8px; }
+  .rail button { background: var(--card); border: 1px solid var(--line);
+                 border-radius: 14px; color: var(--dim); cursor: pointer;
+                 font: inherit; font-size: 12.5px; font-weight: 700;
+                 padding: 14px 4px; text-align: center; }
+  .rail button .rail-icon { display: block; font-size: 20px; margin-bottom: 5px; }
+  .rail button.active { color: #f5c542; border-color: #f5c542;
+                        box-shadow: inset 3px 0 0 #f5c542; }
+  .main { flex: 1 1 0; min-width: 0; }
+  .sector-hint { color: var(--dim); font-size: 13px; text-align: center;
+                 margin: 0 0 10px; }
+  .top-table tr.sector-pick { cursor: pointer; }
+  .top-table tr.sector-selected td { background: #1c2333; }
+  .top-table tr.sector-selected td.blue { background: #1d326e; }
+  .sector-close { display: inline-flex; align-items: center; justify-content: center;
+                  width: 22px; height: 22px; border-radius: 50%; border: 0;
+                  background: #f85149; color: #fff; font-size: 13px;
+                  font-weight: 800; cursor: pointer; margin-left: 8px;
+                  vertical-align: middle; }
+  .top-table th.sortable { cursor: pointer; user-select: none; }
+  .heatmap { position: relative; height: 340px; border: 1px solid var(--line);
+             border-radius: 14px; overflow: hidden; margin-bottom: 6px;
+             background: var(--card); }
+  .heat-tile { position: absolute; display: flex; flex-direction: column;
+               align-items: center; justify-content: center; gap: 3px;
+               color: #fff; text-align: center; padding: 4px;
+               border: 1px solid rgba(13,17,23,.65); overflow: hidden; }
+  .heat-badge { background: rgba(255,255,255,.92); color: #0d1117;
+                font-weight: 800; font-size: 12px; border-radius: 6px;
+                padding: 3px 7px; letter-spacing: .04em; }
+  .heat-name { font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
+  .heat-pct { font-weight: 700; font-size: 13px; }
+  .heat-note { color: var(--dim); font-size: 12.5px; text-align: center;
+               margin: 0 0 14px; }
   @media (max-width: 560px) { td, th { padding-right: 4px; } }
 </style>
 </head>
@@ -118,8 +157,18 @@
   <div class="brand-sub">F&amp;O criteria · 9:50 list</div>
   <div class="snapshot" id="snapshot">Loading…</div>
 
-  <div id="breadth"></div>
-
+  <div class="layout">
+    <nav class="rail" aria-label="Sections">
+      <button id="rail-sectors" class="active" onclick="showCompartment('sectors')">
+        <span class="rail-icon">&#9638;</span>Sectors</button>
+      <button id="rail-scanners" onclick="showCompartment('scanners')">
+        <span class="rail-icon">&#128269;</span>Scanners</button>
+    </nav>
+    <div class="main">
+      <section id="comp-sectors">
+        <div id="breadth"></div>
+      </section>
+      <section id="comp-scanners" hidden>
   <div id="scanners"></div>
 
   <div id="movers"></div>
@@ -127,6 +176,9 @@
   <div class="foot">PASSED is counted out of 12. Live scans check OI buildup from Moneycontrol's live OI data (maximum 11/12) and, from 19 Nov 2026, same-day events too — board meetings via Moneycontrol, results and ex-dividend dates via Yahoo — so the maximum is then 12/12. Backtest days check neither (maximum 10/12). Unchecked criteria are not failed; they are marked "not checked" in the Failed column. OG Scanner uses all 13 criteria (5-signal market mood, top 20 F&O, 2x vol vs 10d & 15d avg, PWH/PDH with 15m close, 15m EMA10/20, top-5 sector beating Nifty, VWAP, opening range, gap < 3%, move < 2.5%, live OI buildup, no event today, and 1:2 R:R vs 60d pivots). Scanner D (Strict) uses price/volume criteria only — it does not check OI or events, and each stock is judged in its own direction (Nifty ignored).</div>
   <div class="foot"><a href="backtest.html" style="color:#8b949e;">Backtest results →</a></div>
   <div class="foot">own risk, not advice. This scan is for information only; the decisions and the losses are yours.</div>
+      </section>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -158,41 +210,134 @@ function sectorIcon(name) {
          'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" ' +
          'stroke-linejoin="round">' + body + "</svg></span>";
 }
-function sectorColumn(title, headCls, list) {
-  var rows = list.map(function (x) {
-    var cls = x.pct > 0 ? "pct-pos" : "pct-neg";
-    return '<div class="sector-row">' + sectorIcon(x.name) +
-           '<div><div class="sec-name">' + esc(x.name) + "</div>" +
-           '<div class="sec-pct ' + cls + '">' + fmtMove(x.pct) +
-           "</div></div></div>";
+function showCompartment(name) {
+  document.getElementById("comp-sectors").hidden = name !== "sectors";
+  document.getElementById("comp-scanners").hidden = name !== "scanners";
+  document.getElementById("rail-sectors").classList.toggle("active", name === "sectors");
+  document.getElementById("rail-scanners").classList.toggle("active", name === "scanners");
+}
+// Sector compartment state (RJ, 2026-12-28): tap a sector row to open
+// its stock heatmap above the list; red X closes it. No sector is
+// selected on load.
+var SECTOR_DAY = null, SECTOR_SELECTED = null, SECTOR_SORT_DESC = true;
+function selectSector(name) {
+  SECTOR_SELECTED = SECTOR_SELECTED === name ? null : name;
+  renderBreadth(SECTOR_DAY);
+}
+function closeSector(ev) {
+  ev.stopPropagation();
+  SECTOR_SELECTED = null;
+  renderBreadth(SECTOR_DAY);
+}
+function toggleSectorSort() {
+  SECTOR_SORT_DESC = !SECTOR_SORT_DESC;
+  renderBreadth(SECTOR_DAY);
+}
+function heatColor(pct) {
+  var t = Math.min(Math.abs(pct) / 3, 1);
+  if (pct > 0) return "rgb(" + Math.round(24 + 10 * t) + "," +
+                      Math.round(105 + 65 * t) + "," + Math.round(45 + 25 * t) + ")";
+  if (pct < 0) return "rgb(" + Math.round(150 + 55 * t) + "," +
+                      Math.round(70 - 35 * t) + "," + Math.round(70 - 30 * t) + ")";
+  return "#3a4149";
+}
+// Squarified treemap: tile area proportional to morning turnover.
+function treemapTiles(items, W, H) {
+  var total = items.reduce(function (a, x) { return a + x.w; }, 0) || 1;
+  var nodes = items.map(function (x) {
+    return { item: x, area: x.w / total * W * H };
+  });
+  var out = [], x0 = 0, y0 = 0, w = W, h = H, row = [];
+  function worst(row, side) {
+    var sum = row.reduce(function (a, n) { return a + n.area; }, 0);
+    var mx = Math.max.apply(null, row.map(function (n) { return n.area; }));
+    var mn = Math.min.apply(null, row.map(function (n) { return n.area; }));
+    return Math.max(side * side * mx / (sum * sum),
+                    sum * sum / (side * side * mn));
+  }
+  function layoutRow() {
+    var sum = row.reduce(function (a, n) { return a + n.area; }, 0);
+    if (w >= h) {
+      var rw = sum / h, y = y0;
+      row.forEach(function (n) {
+        var nh = n.area / rw;
+        out.push({ item: n.item, x: x0, y: y, w: rw, h: nh }); y += nh;
+      });
+      x0 += rw; w -= rw;
+    } else {
+      var rh = sum / w, x = x0;
+      row.forEach(function (n) {
+        var nw = n.area / rh;
+        out.push({ item: n.item, x: x, y: y0, w: nw, h: rh }); x += nw;
+      });
+      y0 += rh; h -= rh;
+    }
+    row = [];
+  }
+  nodes.forEach(function (n) {
+    var side = Math.min(w, h);
+    if (row.length && worst(row.concat([n]), side) > worst(row, side)) layoutRow();
+    row.push(n);
+  });
+  if (row.length) layoutRow();
+  return out;
+}
+function heatmapHtml(top, name) {
+  var members = (top.sector_members || {})[name] || [];
+  var stocks = top.stocks || {};
+  var list = members.filter(function (s) { return stocks[s]; })
+    .map(function (s) { return { symbol: s, pct: stocks[s].pct,
+                                 w: Math.max(stocks[s].turnover || 0, 0.01) }; })
+    .sort(function (a, b) { return b.w - a.w; });
+  if (!list.length) return "";
+  var shown = list.slice(0, 12);
+  var tiles = treemapTiles(shown, 100, 100).map(function (t) {
+    var initials = t.item.symbol.replace(/[^A-Z]/g, "").slice(0, 2) || t.item.symbol.slice(0, 2);
+    return '<div class="heat-tile" style="left:' + t.x + "%;top:" + t.y +
+           "%;width:" + t.w + "%;height:" + t.h + "%;background:" +
+           heatColor(t.item.pct) + '"><span class="heat-badge">' + esc(initials) +
+           '</span><span class="heat-name">' + esc(t.item.symbol) +
+           '</span><span class="heat-pct">' + fmtMove(t.item.pct) + "</span></div>";
   }).join("");
-  return '<div class="sector-col"><h3 class="' + headCls + '">' + title +
-         "</h3>" + rows + "</div>";
+  var note = list.length > shown.length
+    ? "Top " + shown.length + " of " + list.length + " stocks by morning turnover"
+    : list.length + " stocks";
+  return '<div class="heatmap">' + tiles + "</div>" +
+         '<div class="heat-note">' + esc(name) + " — " + note + "</div>";
 }
 function renderBreadth(day) {
+  SECTOR_DAY = day;
   var top = day && day.top;
   var el = document.getElementById("breadth");
   if (!top || !top.sectors || !top.sectors.length) { el.innerHTML = ""; return; }
-  // Top 4 positive (strongest first) and top 4 negative (most negative
-  // first). Strictly what exists — no fill on one-sided days, and an
-  // exactly-zero sector sits in neither column.
-  var pos = top.sectors.filter(function (x) { return x.pct > 0; })
-    .sort(function (a, b) { return b.pct - a.pct; }).slice(0, 4);
-  var neg = top.sectors.filter(function (x) { return x.pct < 0; })
-    .sort(function (a, b) { return a.pct - b.pct; }).slice(0, 4);
-  var sectorHtml = "";
-  if (pos.length || neg.length) {
-    sectorHtml = '<div class="sector-cols">' +
-      sectorColumn("Positive", "pos-head", pos) +
-      sectorColumn("Negative", "neg-head", neg) + "</div>" +
-      '<div class="sector-caption">Top 4 positive \u00B7 Top 4 negative sectors</div>';
-  }
+  var sectors = top.sectors.slice().sort(function (a, b) {
+    return SECTOR_SORT_DESC ? b.pct - a.pct : a.pct - b.pct;
+  });
+  var rows = sectors.map(function (x) {
+    var sel = x.name === SECTOR_SELECTED;
+    var cls = x.pct > 0 ? "pct-pos" : (x.pct < 0 ? "pct-neg" : "");
+    return '<tr class="sector-pick' + (sel ? " sector-selected" : "") +
+           '" onclick="selectSector(\'' + esc(x.name) + '\')"><td>' +
+           '<span style="display:inline-flex;align-items:center;gap:10px;">' +
+           sectorIcon(x.name) + "<b>" + esc(x.name) + "</b>" +
+           (sel ? '<button class="sector-close" aria-label="Close" ' +
+                  'onclick="closeSector(event)">&times;</button>' : "") +
+           '</span></td><td class="blue ' + cls + '">' + fmtMove(x.pct) +
+           "</td></tr>";
+  }).join("");
+  var heat = SECTOR_SELECTED ? heatmapHtml(top, SECTOR_SELECTED) : "";
+  var hint = SECTOR_SELECTED ? "" :
+    '<div class="sector-hint">Tap a sector to see its stocks</div>';
   var catRows = (top.categories || []).map(function (c) {
     return "<tr><td>" + esc(c.name) + '</td><td class="blue">' +
            '<span class="adv">' + c.advance + '</span> <span class="sep">/</span> ' +
            '<span class="dec">' + c.decline + "</span></td></tr>";
   }).join("");
-  el.innerHTML = sectorHtml +
+  el.innerHTML = heat + hint +
+    '<table class="top-table"><thead><tr><th>Sector</th>' +
+    '<th class="blue sortable" onclick="toggleSectorSort()">Price % ' +
+    (SECTOR_SORT_DESC ? "&#9660;" : "&#9650;") + "</th></tr></thead><tbody>" +
+    rows + "</tbody></table>" +
     '<table class="top-table"><thead><tr><th>Category</th>' +
     '<th class="blue">Adv / Dec</th></tr></thead><tbody>' + catRows + "</tbody></table>";
 }

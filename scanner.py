@@ -595,6 +595,20 @@ def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
         "flat": sum(1 for mv in disp.values() if mv == 0),
         "evaluated": len(disp),
     }
+    # Per-stock 9:50 stats for the sector heatmap (RJ, 2026-12-28):
+    # price, % move vs previous close, morning turnover 09:15-09:45
+    # (typical price x volume, Rs crore) as the tile-size weight.
+    stock_stats = {}
+    for sym, mv in disp.items():
+        intr = base[sym]["intr"]
+        iday = intr[intr.index.strftime("%Y-%m-%d") == ds]
+        early = iday[np.isin(iday.index.strftime("%H:%M"), list(EARLY))]
+        tp = (early["High"] + early["Low"] + early["Close"]) / 3
+        stock_stats[sym] = {
+            "price": round(float(base[sym]["st"]["p950"]), 2),
+            "pct": round(float(mv), 2),
+            "turnover": round(float((tp * early["Volume"]).sum()) / 1e7, 2),
+        }
 
     rows = []
     for sym, b in base.items():
@@ -1212,7 +1226,7 @@ def evaluate(date, daily, m5, nifty_d, nifty_5, sectors, syms, live_oi=False,
     og_near = [_og_clean(x, False) for x in og_near_rows]
 
     return {"date": ds, "side": side, "nifty_move_pct": round(float(nmove), 2),
-            "breadth": breadth,
+            "breadth": breadth, "stock_stats": stock_stats,
             "rj": {"picks": a_picks, "near": a_near, "no_pick": len(a_picks) == 0},
             "claude": {"picks": b_picks, "near": b_near, "no_pick": len(b_picks) == 0},
             "trend": {"picks": c_picks, "near": c_near, "no_pick": len(c_picks) == 0},
@@ -1306,6 +1320,58 @@ BANKNIFTY_CONS = ["HDFCBANK", "ICICIBANK", "SBIN", "AXISBANK",
                   "KOTAKBANK", "INDUSINDBK", "BANKBARODA", "PNB",
                   "CANBK", "FEDERALBNK", "IDFCFIRSTB", "AUBANK",
                   "BANDHANBNK", "RBLBANK"]
+# Sector index -> F&O stocks for the click-to-open heatmap (RJ,
+# 2026-12-28). Approximation built from sectors.json groups + known
+# constituents (official index membership is not in the free data);
+# a stock can sit in several sectors, as in the real indices.
+# MIDCAP SELECT has no midcap flag in the data: proxy = F&O stocks
+# outside the Nifty 50, heatmap shows its top turnover tiles.
+SECTOR_STOCKS = {
+    "METAL": ["ADANIENT", "APLAPOLLO", "COALINDIA", "HINDALCO",
+              "HINDZINC", "JINDALSTEL", "JSWSTEEL", "NATIONALUM",
+              "NMDC", "SAIL", "TATASTEEL", "VEDL"],
+    "ENERGY": ["ADANIENT", "ADANIPOWER", "BPCL", "COALINDIA", "GAIL",
+               "HINDPETRO", "IOC", "JSWENERGY", "NTPC", "OIL", "ONGC",
+               "PETRONET", "POWERGRID", "RELIANCE", "TATAPOWER"],
+    "PSU BANK": ["BANKBARODA", "BANKINDIA", "CANBK", "INDIANB",
+                 "MAHABANK", "PNB", "SBIN", "UNIONBANK"],
+    "BANKNIFTY": BANKNIFTY_CONS,
+    "FINNIFTY": ["AXISBANK", "BAJAJFINSV", "BAJFINANCE", "BSE",
+                 "CHOLAFIN", "HDFCBANK", "HDFCLIFE", "ICICIBANK",
+                 "IRFC", "JIOFIN", "KOTAKBANK", "LICHSGFIN", "LTF",
+                 "MUTHOOTFIN", "PFC", "RECLTD", "SBILIFE", "SBIN",
+                 "SHRIRAMFIN"],
+    "REALTY": ["DLF", "GODREJPROP", "LODHA", "OBEROIRLTY",
+               "PHOENIXLTD", "PRESTIGE"],
+    "PHARMA": ["ALKEM", "AUROPHARMA", "BIOCON", "CIPLA", "DIVISLAB",
+               "DRREDDY", "GLENMARK", "LAURUSLABS", "LUPIN", "MANKIND",
+               "SUNPHARMA", "TORNTPHARM", "ZYDUSLIFE"],
+    "CONSUMER DURABLES": ["AMBER", "BLUESTARCO", "CROMPTON", "DIXON",
+                          "HAVELLS", "KALYANKJIL", "PAGEIND", "TITAN",
+                          "VOLTAS"],
+    "NIFTY IT": ["COFORGE", "HCLTECH", "INFY", "KPITTECH", "LTM",
+                 "MPHASIS", "OFSS", "PERSISTENT", "TATAELXSI", "TCS",
+                 "TECHM", "WIPRO"],
+    "AUTO": ["ASHOKLEY", "BAJAJ-AUTO", "BOSCHLTD", "EICHERMOT",
+             "FORCEMOT", "HEROMOTOCO", "HYUNDAI", "M&M", "MARUTI",
+             "MOTHERSON", "SONACOMS", "TMPV", "TVSMOTOR", "UNOMINDA"],
+    "MEDIA": ["BHARTIARTL", "IDEA", "INDUSTOWER", "NAUKRI"],
+}
+
+
+def sector_members(name, sectors, universe):
+    """F&O stock list for a sector index (see SECTOR_STOCKS note)."""
+    if name in SECTOR_STOCKS:
+        return list(SECTOR_STOCKS[name])
+    if name == "COMMODITIES":
+        return [s for s in universe
+                if sectors.get(s) in ("Basic Materials", "Energy")]
+    if name == "FMCG":
+        return [s for s in universe
+                if sectors.get(s) == "Consumer Defensive"]
+    if name == "MIDCAP SELECT":
+        return [s for s in universe if s not in NIFTY50]
+    return []
 
 
 def _move_950(df, ds):
@@ -1327,7 +1393,8 @@ def _move_950(df, ds):
         return None
 
 
-def fetch_top_section(date, breadth):
+def fetch_top_section(date, breadth, stock_stats=None, generic_sectors=None,
+                      universe=None):
     """Sector index table + Adv/Dec categories for the day. Any fetch
     failure omits that row; this must never break the scan."""
     ds = date.strftime("%Y-%m-%d")
@@ -1365,7 +1432,16 @@ def fetch_top_section(date, breadth):
         adv, dec = adv_dec(syms)
         if adv + dec:
             categories.append({"name": label, "advance": adv, "decline": dec})
-    return {"sectors": sectors, "categories": categories}
+    top = {"sectors": sectors, "categories": categories}
+    if stock_stats:
+        # Heatmap data: per-stock stats once + sector membership lists.
+        top["stocks"] = stock_stats
+        top["sector_members"] = {
+            name: [s for s in sector_members(name, generic_sectors or {},
+                                             universe or [])
+                   if s in stock_stats]
+            for name, _ in SECTOR_INDICES}
+    return top
 
 
 def record_day(store, day, source, rows_by_symbol):
@@ -1491,7 +1567,9 @@ def main():
             save_results(store)   # still persist any scoring updates
         return
 
-    day["top"] = fetch_top_section(date, day["breadth"])
+    day["top"] = fetch_top_section(date, day["breadth"],
+                                   day.pop("stock_stats", None),
+                                   sectors, syms)
     rows_by_symbol = {r["symbol"]: r for r in day.pop("_rows")}
     print(f"{day['date']} side={day['side']} nifty={day['nifty_move_pct']:+.2f}%")
     print("RJ Scanner picks:    ", [p["symbol"] for p in day["rj"]["picks"]] or "no pick")
