@@ -1,6 +1,81 @@
 {
  "days": [
   {
+   "date": "2026-12-28",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "INOXWIND",
+     "move_pct": 3.23,
+     "gap_pct": -0.49,
+     "below_high_pct": 1.08,
+     "rel_vol": 9.9,
+     "price": 54.71
+    },
+    {
+     "symbol": "YESBANK",
+     "move_pct": 2.04,
+     "gap_pct": 4.78,
+     "below_high_pct": 3.19,
+     "rel_vol": 18.1,
+     "price": 20.05
+    },
+    {
+     "symbol": "UNOMINDA",
+     "move_pct": 1.56,
+     "gap_pct": -0.13,
+     "below_high_pct": 0.01,
+     "rel_vol": 0.9,
+     "price": 1357.6
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "SYRMA",
+     "move_pct": -6.25,
+     "gap_pct": -1.89,
+     "below_high_pct": 5.81,
+     "rel_vol": 2.2,
+     "price": 1577.7
+    },
+    {
+     "symbol": "BOSCHLTD",
+     "move_pct": -4.95,
+     "gap_pct": -3.41,
+     "below_high_pct": 2.33,
+     "rel_vol": 6.6,
+     "price": 2785.0
+    },
+    {
+     "symbol": "LAURUSLABS",
+     "move_pct": -3.43,
+     "gap_pct": -0.95,
+     "below_high_pct": 2.73,
+     "rel_vol": 1.1,
+     "price": 2822.8
+    }
+   ],
+   "continuing": [],
+   "fading": [
+    {
+     "symbol": "INOXWIND",
+     "move_pct": 3.23,
+     "gap_pct": -0.49,
+     "below_high_pct": 1.08,
+     "rel_vol": 9.9,
+     "price": 54.71
+    },
+    {
+     "symbol": "YESBANK",
+     "move_pct": 2.04,
+     "gap_pct": 4.78,
+     "below_high_pct": 3.19,
+     "rel_vol": 18.1,
+     "price": 20.05
+    }
+   ]
+  },
+  {
    "date": "2026-12-24",
    "coverage": "218/218",
    "gainers": [

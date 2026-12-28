@@ -1,6 +1,351 @@
 {
  "days": [
   {
+   "date": "2026-12-28",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.28,
+   "breadth": {
+    "advance": 56,
+    "decline": 162,
+    "flat": 0,
+    "evaluated": 218
+   },
+   "top": {
+    "sectors": [
+     {
+      "name": "NIFTY IT",
+      "pct": 0.04
+     },
+     {
+      "name": "CONSUMER DURABLES",
+      "pct": -0.25
+     },
+     {
+      "name": "FMCG",
+      "pct": -0.3
+     },
+     {
+      "name": "AUTO",
+      "pct": -0.33
+     },
+     {
+      "name": "BANKNIFTY",
+      "pct": -0.35
+     },
+     {
+      "name": "FINNIFTY",
+      "pct": -0.42
+     },
+     {
+      "name": "ENERGY",
+      "pct": -0.45
+     },
+     {
+      "name": "COMMODITIES",
+      "pct": -0.52
+     },
+     {
+      "name": "REALTY",
+      "pct": -0.52
+     },
+     {
+      "name": "PHARMA",
+      "pct": -0.52
+     },
+     {
+      "name": "MIDCAP SELECT",
+      "pct": -0.56
+     },
+     {
+      "name": "PSU BANK",
+      "pct": -0.75
+     },
+     {
+      "name": "METAL",
+      "pct": -0.83
+     },
+     {
+      "name": "MEDIA",
+      "pct": -2.01
+     }
+    ],
+    "categories": [
+     {
+      "name": "FNO Stocks",
+      "advance": 56,
+      "decline": 162
+     },
+     {
+      "name": "NIFTY",
+      "advance": 11,
+      "decline": 38
+     },
+     {
+      "name": "BANKNIFTY",
+      "advance": 2,
+      "decline": 12
+     }
+    ]
+   },
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "DIXON",
+      "entry": 12155.0,
+      "passed": 10,
+      "move_pct": -1.85,
+      "sl": 12400.0,
+      "t1": 11665.0,
+      "failed": [
+       "volume 2x",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.58,
+      "event": "no"
+     },
+     {
+      "symbol": "PGEL",
+      "entry": 533.5,
+      "passed": 11,
+      "move_pct": -1.08,
+      "sl": 557.4,
+      "t1": 485.7,
+      "failed": [
+       "previous week low"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.58,
+      "event": "no"
+     },
+     {
+      "symbol": "TATAELXSI",
+      "entry": 3669.6,
+      "passed": 10,
+      "move_pct": -1.85,
+      "sl": 3755.5,
+      "t1": 3497.8,
+      "failed": [
+       "volume 2x",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -1.57,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "PGEL",
+      "entry": 533.5,
+      "passed": 11,
+      "move_pct": -1.08,
+      "sl": 557.4,
+      "t1": 485.7,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.58,
+      "event": "no"
+     },
+     {
+      "symbol": "JUBLFOOD",
+      "entry": 409.0,
+      "passed": 10,
+      "move_pct": -0.84,
+      "sl": 413.8,
+      "t1": 399.4,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -1.22,
+      "event": "no"
+     },
+     {
+      "symbol": "AMBUJACEM",
+      "entry": 321.3,
+      "passed": 9,
+      "move_pct": -2.01,
+      "sl": 328.95,
+      "t1": 306.0,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.43,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "PGEL",
+      "entry": 533.5,
+      "passed": 11,
+      "move_pct": -1.08,
+      "sl": 557.4,
+      "t1": 485.7,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.58,
+      "event": "no"
+     },
+     {
+      "symbol": "JUBLFOOD",
+      "entry": 409.0,
+      "passed": 10,
+      "move_pct": -0.84,
+      "sl": 413.8,
+      "t1": 399.4,
+      "failed": [
+       "sector strength 1%",
+       "OI buildup",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -1.22,
+      "event": "no"
+     },
+     {
+      "symbol": "AMBUJACEM",
+      "entry": 321.3,
+      "passed": 9,
+      "move_pct": -2.01,
+      "sl": 328.95,
+      "t1": 306.0,
+      "failed": [
+       "move band 0.8-2.0%",
+       "VWAP distance 0.5%",
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.43,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "BOSCHLTD",
+      "side": "SHORT",
+      "entry": 2785.0,
+      "passed": 11,
+      "move_pct": -3.97,
+      "sl": 2850.0,
+      "t1": 2655.0,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "SYRMA",
+      "side": "SHORT",
+      "entry": 1577.7,
+      "passed": 11,
+      "move_pct": -6.26,
+      "sl": 1669.3,
+      "t1": 1394.5,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "LAURUSLABS",
+      "side": "SHORT",
+      "entry": 2825.4,
+      "passed": 10,
+      "move_pct": -3.11,
+      "sl": 2900.0,
+      "t1": 2676.2,
+      "failed": [
+       "EMA20 distance 3%",
+       "volume 3x"
+      ]
+     }
+    ],
+    "no_pick": true
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "SAIL",
+      "side": "SHORT",
+      "entry": 149.55,
+      "move_pct": -2.24,
+      "passed": 11,
+      "of": 13,
+      "sl": 151.45,
+      "t1": 145.75,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.54,
+      "event": "no"
+     },
+     {
+      "symbol": "OFSS",
+      "side": "SHORT",
+      "entry": 9167.95,
+      "move_pct": -1.91,
+      "passed": 11,
+      "of": 13,
+      "sl": 9269.05,
+      "t1": 8965.75,
+      "failed": [
+       "opening range",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": 0.0,
+      "event": "no"
+     },
+     {
+      "symbol": "DIXON",
+      "side": "SHORT",
+      "entry": 12062.95,
+      "move_pct": -1.85,
+      "passed": 11,
+      "of": 13,
+      "sl": 12359.05,
+      "t1": 11470.75,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.58,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "BEARISH",
+    "market_score": -5
+   }
+  },
+  {
    "date": "2026-12-24",
    "source": "live",
    "side": "SHORT",
@@ -7969,7 +8314,7 @@
  ],
  "scoreboard": {
   "og": {
-   "days": 11,
+   "days": 12,
    "picks": 1,
    "scored": 1,
    "positive": 1,
@@ -7977,7 +8322,7 @@
    "avg_return": 0.41
   },
   "rj": {
-   "days": 35,
+   "days": 36,
    "picks": 20,
    "scored": 20,
    "positive": 11,
@@ -7985,7 +8330,7 @@
    "avg_return": 0.23
   },
   "claude": {
-   "days": 35,
+   "days": 36,
    "picks": 30,
    "scored": 30,
    "positive": 21,
@@ -7993,7 +8338,7 @@
    "avg_return": 0.83
   },
   "trend": {
-   "days": 35,
+   "days": 36,
    "picks": 14,
    "scored": 14,
    "positive": 9,
@@ -8001,7 +8346,7 @@
    "avg_return": 0.91
   },
   "strict": {
-   "days": 23,
+   "days": 24,
    "picks": 30,
    "scored": 30,
    "positive": 12,
@@ -8009,7 +8354,7 @@
    "avg_return": -0.22
   }
  },
- "updated_at": "2026-12-24T17:28:11+05:30",
+ "updated_at": "2026-12-28T09:51:47+05:30",
  "sector_map": {
   "360ONE": "Financial Services",
   "ABB": "Industrials",
