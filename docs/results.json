@@ -1,6 +1,1837 @@
 {
  "days": [
   {
+   "date": "2026-12-29",
+   "source": "live",
+   "side": "LONG",
+   "nifty_move_pct": 0.1,
+   "breadth": {
+    "advance": 124,
+    "decline": 93,
+    "flat": 1,
+    "evaluated": 218
+   },
+   "top": {
+    "sectors": [
+     {
+      "name": "AUTO",
+      "pct": 1.1
+     },
+     {
+      "name": "PHARMA",
+      "pct": 0.51
+     },
+     {
+      "name": "CONSUMER DURABLES",
+      "pct": 0.38
+     },
+     {
+      "name": "FINNIFTY",
+      "pct": 0.35
+     },
+     {
+      "name": "MIDCAP SELECT",
+      "pct": 0.33
+     },
+     {
+      "name": "ENERGY",
+      "pct": 0.23
+     },
+     {
+      "name": "BANKNIFTY",
+      "pct": 0.2
+     },
+     {
+      "name": "METAL",
+      "pct": 0.15
+     },
+     {
+      "name": "NIFTY IT",
+      "pct": 0.09
+     },
+     {
+      "name": "REALTY",
+      "pct": 0.08
+     },
+     {
+      "name": "COMMODITIES",
+      "pct": 0.06
+     },
+     {
+      "name": "PSU BANK",
+      "pct": -0.21
+     },
+     {
+      "name": "FMCG",
+      "pct": -0.22
+     },
+     {
+      "name": "MEDIA",
+      "pct": -0.31
+     }
+    ],
+    "categories": [
+     {
+      "name": "FNO Stocks",
+      "advance": 124,
+      "decline": 93
+     },
+     {
+      "name": "NIFTY",
+      "advance": 36,
+      "decline": 14
+     },
+     {
+      "name": "BANKNIFTY",
+      "advance": 6,
+      "decline": 8
+     }
+    ],
+    "stocks": {
+     "360ONE": {
+      "price": 1274.8,
+      "pct": 3.33,
+      "turnover": 14.78
+     },
+     "AMBER": {
+      "price": 6352.5,
+      "pct": -0.56,
+      "turnover": 9.84
+     },
+     "ANANDRATHI": {
+      "price": 2483.3,
+      "pct": 0.13,
+      "turnover": 5.75
+     },
+     "APLAPOLLO": {
+      "price": 1590.4,
+      "pct": -0.29,
+      "turnover": 37.38
+     },
+     "APOLLOHOSP": {
+      "price": 9515.0,
+      "pct": 0.61,
+      "turnover": 18.19
+     },
+     "ASHOKLEY": {
+      "price": 139.44,
+      "pct": 0.39,
+      "turnover": 39.65
+     },
+     "ASTRAL": {
+      "price": 1130.2,
+      "pct": -0.07,
+      "turnover": 5.08
+     },
+     "ADANIPORTS": {
+      "price": 1830.0,
+      "pct": 1.82,
+      "turnover": 22.84
+     },
+     "AUBANK": {
+      "price": 962.3,
+      "pct": 1.08,
+      "turnover": 19.99
+     },
+     "ADANIPOWER": {
+      "price": 188.34,
+      "pct": 0.09,
+      "turnover": 37.07
+     },
+     "ALKEM": {
+      "price": 5320.0,
+      "pct": 0.84,
+      "turnover": 4.07
+     },
+     "BANDHANBNK": {
+      "price": 148.9,
+      "pct": -1.06,
+      "turnover": 36.56
+     },
+     "BANKINDIA": {
+      "price": 158.56,
+      "pct": -0.41,
+      "turnover": 13.85
+     },
+     "BHEL": {
+      "price": 455.05,
+      "pct": 0.36,
+      "turnover": 32.59
+     },
+     "BIOCON": {
+      "price": 431.9,
+      "pct": 0.44,
+      "turnover": 24.67
+     },
+     "ACUTAAS": {
+      "price": 4492.2,
+      "pct": 0.04,
+      "turnover": 16.47
+     },
+     "BLUESTARCO": {
+      "price": 1654.4,
+      "pct": 0.88,
+      "turnover": 6.63
+     },
+     "BOSCHLTD": {
+      "price": 2840.0,
+      "pct": 2.71,
+      "turnover": 184.66
+     },
+     "BAJFINANCE": {
+      "price": 1089.0,
+      "pct": 1.3,
+      "turnover": 25.45
+     },
+     "BSE": {
+      "price": 4222.0,
+      "pct": -0.01,
+      "turnover": 191.05
+     },
+     "CDSL": {
+      "price": 1344.0,
+      "pct": 0.46,
+      "turnover": 21.5
+     },
+     "CHOLAFIN": {
+      "price": 1754.5,
+      "pct": 0.65,
+      "turnover": 13.82
+     },
+     "BDL": {
+      "price": 1095.8,
+      "pct": -0.74,
+      "turnover": 14.99
+     },
+     "BHARATFORG": {
+      "price": 1865.1,
+      "pct": 0.1,
+      "turnover": 17.39
+     },
+     "CIPLA": {
+      "price": 1532.2,
+      "pct": -0.29,
+      "turnover": 21.19
+     },
+     "APARINDS": {
+      "price": 14862.0,
+      "pct": -0.66,
+      "turnover": 19.98
+     },
+     "ABCAPITAL": {
+      "price": 406.5,
+      "pct": 0.33,
+      "turnover": 8.43
+     },
+     "CROMPTON": {
+      "price": 215.84,
+      "pct": 0.67,
+      "turnover": 20.29
+     },
+     "COCHINSHIP": {
+      "price": 1058.9,
+      "pct": -0.68,
+      "turnover": 11.36
+     },
+     "CUB": {
+      "price": 197.77,
+      "pct": -0.11,
+      "turnover": 5.31
+     },
+     "COLPAL": {
+      "price": 1596.3,
+      "pct": -0.12,
+      "turnover": 4.51
+     },
+     "DELHIVERY": {
+      "price": 459.15,
+      "pct": 0.0,
+      "turnover": 3.54
+     },
+     "DIVISLAB": {
+      "price": 13106.0,
+      "pct": 1.17,
+      "turnover": 265.67
+     },
+     "DIXON": {
+      "price": 12254.0,
+      "pct": -1.05,
+      "turnover": 58.0
+     },
+     "ADANIGREEN": {
+      "price": 1065.7,
+      "pct": 0.07,
+      "turnover": 34.76
+     },
+     "DLF": {
+      "price": 783.05,
+      "pct": 0.39,
+      "turnover": 9.77
+     },
+     "DRREDDY": {
+      "price": 1362.0,
+      "pct": 2.44,
+      "turnover": 78.88
+     },
+     "ETERNAL": {
+      "price": 411.65,
+      "pct": -0.12,
+      "turnover": 99.99
+     },
+     "EICHERMOT": {
+      "price": 8481.5,
+      "pct": 1.76,
+      "turnover": 35.56
+     },
+     "FORTIS": {
+      "price": 920.5,
+      "pct": 0.27,
+      "turnover": 24.05
+     },
+     "ABB": {
+      "price": 7650.0,
+      "pct": 1.06,
+      "turnover": 25.72
+     },
+     "GLENMARK": {
+      "price": 3291.4,
+      "pct": 0.61,
+      "turnover": 19.09
+     },
+     "GMRAIRPORT": {
+      "price": 93.0,
+      "pct": 0.11,
+      "turnover": 12.76
+     },
+     "BAJAJFINSV": {
+      "price": 1826.3,
+      "pct": 0.07,
+      "turnover": 7.25
+     },
+     "GVT&D": {
+      "price": 4151.7,
+      "pct": 0.79,
+      "turnover": 27.89
+     },
+     "HAVELLS": {
+      "price": 1033.7,
+      "pct": 1.57,
+      "turnover": 3.96
+     },
+     "HDFCAMC": {
+      "price": 2657.4,
+      "pct": 1.43,
+      "turnover": 6.17
+     },
+     "HEROMOTOCO": {
+      "price": 5288.0,
+      "pct": 0.72,
+      "turnover": 40.47
+     },
+     "GRASIM": {
+      "price": 3121.3,
+      "pct": -0.07,
+      "turnover": 19.12
+     },
+     "ADANIENT": {
+      "price": 2274.2,
+      "pct": 0.47,
+      "turnover": 44.54
+     },
+     "HAL": {
+      "price": 5482.0,
+      "pct": -2.89,
+      "turnover": 136.47
+     },
+     "HINDZINC": {
+      "price": 529.25,
+      "pct": -0.96,
+      "turnover": 9.25
+     },
+     "ANGELONE": {
+      "price": 384.0,
+      "pct": 1.05,
+      "turnover": 25.42
+     },
+     "IDFCFIRSTB": {
+      "price": 80.78,
+      "pct": -0.23,
+      "turnover": 12.71
+     },
+     "BRITANNIA": {
+      "price": 4649.8,
+      "pct": -0.89,
+      "turnover": 5.44
+     },
+     "INDIGO": {
+      "price": 5364.5,
+      "pct": 1.22,
+      "turnover": 75.62
+     },
+     "INDUSINDBK": {
+      "price": 1007.8,
+      "pct": -0.73,
+      "turnover": 17.63
+     },
+     "ADANIENSOL": {
+      "price": 1263.0,
+      "pct": 1.06,
+      "turnover": 55.52
+     },
+     "HYUNDAI": {
+      "price": 1835.6,
+      "pct": 0.69,
+      "turnover": 8.0
+     },
+     "ICICIBANK": {
+      "price": 1654.5,
+      "pct": 0.52,
+      "turnover": 63.53
+     },
+     "ICICIGI": {
+      "price": 1677.5,
+      "pct": 0.7,
+      "turnover": 3.92
+     },
+     "JSWENERGY": {
+      "price": 477.25,
+      "pct": -0.79,
+      "turnover": 7.73
+     },
+     "KALYANKJIL": {
+      "price": 717.55,
+      "pct": 0.51,
+      "turnover": 82.03
+     },
+     "KAYNES": {
+      "price": 2718.3,
+      "pct": -0.21,
+      "turnover": 23.05
+     },
+     "LAURUSLABS": {
+      "price": 2853.6,
+      "pct": 0.48,
+      "turnover": 46.19
+     },
+     "INOXWIND": {
+      "price": 51.58,
+      "pct": -4.3,
+      "turnover": 52.17
+     },
+     "LT": {
+      "price": 4224.9,
+      "pct": 0.12,
+      "turnover": 30.09
+     },
+     "LTF": {
+      "price": 266.8,
+      "pct": 1.81,
+      "turnover": 5.57
+     },
+     "LUPIN": {
+      "price": 2106.0,
+      "pct": -0.21,
+      "turnover": 8.59
+     },
+     "DABUR": {
+      "price": 380.7,
+      "pct": 0.11,
+      "turnover": 6.71
+     },
+     "IOC": {
+      "price": 147.32,
+      "pct": 0.23,
+      "turnover": 29.07
+     },
+     "ASIANPAINT": {
+      "price": 2473.4,
+      "pct": 0.14,
+      "turnover": 10.46
+     },
+     "MARUTI": {
+      "price": 13204.0,
+      "pct": 0.41,
+      "turnover": 84.11
+     },
+     "MAXHEALTH": {
+      "price": 1109.7,
+      "pct": -0.96,
+      "turnover": 24.85
+     },
+     "JSWSTEEL": {
+      "price": 1310.9,
+      "pct": 0.08,
+      "turnover": 9.58
+     },
+     "JUBLFOOD": {
+      "price": 409.3,
+      "pct": -0.41,
+      "turnover": 6.12
+     },
+     "KOTAKBANK": {
+      "price": 517.95,
+      "pct": 0.23,
+      "turnover": 31.35
+     },
+     "NAVINFLUOR": {
+      "price": 11854.0,
+      "pct": -0.45,
+      "turnover": 12.42
+     },
+     "NTPC": {
+      "price": 317.35,
+      "pct": -0.52,
+      "turnover": 21.65
+     },
+     "ATHERENERG": {
+      "price": 2201.5,
+      "pct": 1.92,
+      "turnover": 96.02
+     },
+     "DMART": {
+      "price": 3439.4,
+      "pct": 0.27,
+      "turnover": 13.23
+     },
+     "LICHSGFIN": {
+      "price": 558.6,
+      "pct": -0.69,
+      "turnover": 8.22
+     },
+     "PAGEIND": {
+      "price": 29390.0,
+      "pct": -0.46,
+      "turnover": 5.7
+     },
+     "PATANJALI": {
+      "price": 295.05,
+      "pct": 0.03,
+      "turnover": 16.95
+     },
+     "M&M": {
+      "price": 3473.9,
+      "pct": 0.63,
+      "turnover": 52.61
+     },
+     "MANKIND": {
+      "price": 2849.1,
+      "pct": 0.29,
+      "turnover": 6.01
+     },
+     "PAYTM": {
+      "price": 1621.4,
+      "pct": 0.65,
+      "turnover": 45.45
+     },
+     "PGEL": {
+      "price": 549.55,
+      "pct": 0.02,
+      "turnover": 5.9
+     },
+     "AUROPHARMA": {
+      "price": 1943.2,
+      "pct": 0.63,
+      "turnover": 23.61
+     },
+     "AMBUJACEM": {
+      "price": 330.75,
+      "pct": -0.29,
+      "turnover": 65.34
+     },
+     "MCX": {
+      "price": 3849.5,
+      "pct": 0.57,
+      "turnover": 96.64
+     },
+     "PIIND": {
+      "price": 1290.0,
+      "pct": 0.94,
+      "turnover": 7.73
+     },
+     "PNBHOUSING": {
+      "price": 1115.3,
+      "pct": 0.13,
+      "turnover": 3.24
+     },
+     "AXISBANK": {
+      "price": 1408.3,
+      "pct": 1.03,
+      "turnover": 64.49
+     },
+     "PREMIERENE": {
+      "price": 706.9,
+      "pct": -0.44,
+      "turnover": 14.66
+     },
+     "GODREJCP": {
+      "price": 845.65,
+      "pct": -0.16,
+      "turnover": 4.51
+     },
+     "NAUKRI": {
+      "price": 1147.3,
+      "pct": -0.21,
+      "turnover": 10.56
+     },
+     "RVNL": {
+      "price": 181.7,
+      "pct": -0.57,
+      "turnover": 33.8
+     },
+     "SAIL": {
+      "price": 150.35,
+      "pct": 0.37,
+      "turnover": 32.17
+     },
+     "SBILIFE": {
+      "price": 1742.7,
+      "pct": 0.18,
+      "turnover": 9.05
+     },
+     "SBIN": {
+      "price": 1098.1,
+      "pct": -0.34,
+      "turnover": 72.13
+     },
+     "BANKBARODA": {
+      "price": 293.05,
+      "pct": -0.49,
+      "turnover": 15.09
+     },
+     "SHRIRAMFIN": {
+      "price": 863.9,
+      "pct": 0.22,
+      "turnover": 21.04
+     },
+     "SONACOMS": {
+      "price": 1011.2,
+      "pct": 0.62,
+      "turnover": 56.66
+     },
+     "NYKAA": {
+      "price": 376.75,
+      "pct": 0.27,
+      "turnover": 14.38
+     },
+     "SUPREMEIND": {
+      "price": 2928.8,
+      "pct": 1.28,
+      "turnover": 5.42
+     },
+     "SWIGGY": {
+      "price": 210.64,
+      "pct": -0.17,
+      "turnover": 85.48
+     },
+     "TATAELXSI": {
+      "price": 3732.9,
+      "pct": 0.3,
+      "turnover": 24.07
+     },
+     "TATASTEEL": {
+      "price": 158.57,
+      "pct": 0.01,
+      "turnover": 34.8
+     },
+     "TRENT": {
+      "price": 3242.2,
+      "pct": 0.97,
+      "turnover": 27.65
+     },
+     "PNB": {
+      "price": 142.62,
+      "pct": 0.09,
+      "turnover": 22.78
+     },
+     "POLICYBZR": {
+      "price": 1252.2,
+      "pct": 2.09,
+      "turnover": 30.88
+     },
+     "HINDUNILVR": {
+      "price": 2134.3,
+      "pct": -0.68,
+      "turnover": 16.22
+     },
+     "TVSMOTOR": {
+      "price": 4342.8,
+      "pct": 2.42,
+      "turnover": 98.2
+     },
+     "PRESTIGE": {
+      "price": 1663.3,
+      "pct": -0.69,
+      "turnover": 5.87
+     },
+     "RECLTD": {
+      "price": 281.75,
+      "pct": 0.32,
+      "turnover": 7.26
+     },
+     "UNOMINDA": {
+      "price": 1411.4,
+      "pct": 5.72,
+      "turnover": 39.83
+     },
+     "UPL": {
+      "price": 489.2,
+      "pct": -0.16,
+      "turnover": 4.76
+     },
+     "SBICARD": {
+      "price": 533.5,
+      "pct": -0.82,
+      "turnover": 4.45
+     },
+     "SHREECEM": {
+      "price": 22120.0,
+      "pct": 0.57,
+      "turnover": 4.93
+     },
+     "BAJAJ-AUTO": {
+      "price": 10471.0,
+      "pct": 0.83,
+      "turnover": 89.94
+     },
+     "SOLARINDS": {
+      "price": 19605.0,
+      "pct": 0.85,
+      "turnover": 10.13
+     },
+     "VEDL": {
+      "price": 224.62,
+      "pct": 1.0,
+      "turnover": 26.71
+     },
+     "VOLTAS": {
+      "price": 1145.6,
+      "pct": 1.79,
+      "turnover": 4.65
+     },
+     "ICICILIFE": {
+      "price": 449.7,
+      "pct": 0.55,
+      "turnover": 2.95
+     },
+     "SUNPHARMA": {
+      "price": 2160.1,
+      "pct": 1.39,
+      "turnover": 60.19
+     },
+     "ZYDUSLIFE": {
+      "price": 1301.2,
+      "pct": -0.69,
+      "turnover": 9.18
+     },
+     "TCS": {
+      "price": 2489.0,
+      "pct": -0.14,
+      "turnover": 45.0
+     },
+     "ITC": {
+      "price": 298.35,
+      "pct": 0.39,
+      "turnover": 72.42
+     },
+     "TITAN": {
+      "price": 4778.3,
+      "pct": 0.05,
+      "turnover": 16.85
+     },
+     "BEL": {
+      "price": 409.1,
+      "pct": -1.14,
+      "turnover": 60.73
+     },
+     "TORNTPHARM": {
+      "price": 5151.5,
+      "pct": -0.55,
+      "turnover": 12.79
+     },
+     "BHARTIARTL": {
+      "price": 1949.5,
+      "pct": 0.16,
+      "turnover": 62.23
+     },
+     "KEI": {
+      "price": 3475.5,
+      "pct": 0.16,
+      "turnover": 24.18
+     },
+     "CAMS": {
+      "price": 702.45,
+      "pct": -1.0,
+      "turnover": 14.1
+     },
+     "VMM": {
+      "price": 84.76,
+      "pct": -0.92,
+      "turnover": 6.95
+     },
+     "CANBK": {
+      "price": 122.86,
+      "pct": -0.97,
+      "turnover": 34.25
+     },
+     "WAAREEENER": {
+      "price": 1947.2,
+      "pct": -0.6,
+      "turnover": 36.15
+     },
+     "WIPRO": {
+      "price": 182.27,
+      "pct": -0.53,
+      "turnover": 12.48
+     },
+     "CGPOWER": {
+      "price": 784.55,
+      "pct": 0.5,
+      "turnover": 10.1
+     },
+     "COROMANDEL": {
+      "price": 2097.0,
+      "pct": 1.2,
+      "turnover": 25.18
+     },
+     "CUMMINSIND": {
+      "price": 4372.6,
+      "pct": 0.59,
+      "turnover": 28.04
+     },
+     "MARICO": {
+      "price": 948.65,
+      "pct": -1.02,
+      "turnover": 8.78
+     },
+     "NATIONALUM": {
+      "price": 291.8,
+      "pct": -0.38,
+      "turnover": 7.95
+     },
+     "NESTLEIND": {
+      "price": 1291.3,
+      "pct": 0.76,
+      "turnover": 13.48
+     },
+     "COFORGE": {
+      "price": 2225.9,
+      "pct": 0.18,
+      "turnover": 28.37
+     },
+     "FEDERALBNK": {
+      "price": 340.75,
+      "pct": -0.37,
+      "turnover": 6.48
+     },
+     "CONCOR": {
+      "price": 395.5,
+      "pct": -1.12,
+      "turnover": 7.1
+     },
+     "NMDC": {
+      "price": 65.08,
+      "pct": -0.18,
+      "turnover": 7.93
+     },
+     "OFSS": {
+      "price": 9151.5,
+      "pct": -2.12,
+      "turnover": 9.93
+     },
+     "ONGC": {
+      "price": 216.15,
+      "pct": -0.39,
+      "turnover": 10.62
+     },
+     "GODFRYPHLP": {
+      "price": 1602.9,
+      "pct": -1.18,
+      "turnover": 6.64
+     },
+     "HDFCLIFE": {
+      "price": 592.1,
+      "pct": 1.53,
+      "turnover": 10.55
+     },
+     "RADICO": {
+      "price": 4215.4,
+      "pct": -0.33,
+      "turnover": 6.36
+     },
+     "HINDALCO": {
+      "price": 915.65,
+      "pct": -0.26,
+      "turnover": 26.69
+     },
+     "TATACONSUM": {
+      "price": 1077.6,
+      "pct": -4.2,
+      "turnover": 83.22
+     },
+     "INDHOTEL": {
+      "price": 907.85,
+      "pct": 3.16,
+      "turnover": 28.33
+     },
+     "TATAPOWER": {
+      "price": 317.05,
+      "pct": -0.2,
+      "turnover": 11.05
+     },
+     "INDIANB": {
+      "price": 866.0,
+      "pct": -0.23,
+      "turnover": 8.69
+     },
+     "INDUSTOWER": {
+      "price": 359.85,
+      "pct": -0.42,
+      "turnover": 9.4
+     },
+     "IRFC": {
+      "price": 76.48,
+      "pct": -0.4,
+      "turnover": 20.42
+     },
+     "JINDALSTEL": {
+      "price": 1091.7,
+      "pct": 0.46,
+      "turnover": 5.62
+     },
+     "UNITDSPR": {
+      "price": 1322.7,
+      "pct": -0.98,
+      "turnover": 6.57
+     },
+     "HCLTECH": {
+      "price": 1406.4,
+      "pct": -0.26,
+      "turnover": 12.73
+     },
+     "KPITTECH": {
+      "price": 542.15,
+      "pct": 0.42,
+      "turnover": 4.5
+     },
+     "LICI": {
+      "price": 402.5,
+      "pct": 0.25,
+      "turnover": 11.51
+     },
+     "LODHA": {
+      "price": 1203.3,
+      "pct": -0.06,
+      "turnover": 11.55
+     },
+     "MAHABANK": {
+      "price": 87.23,
+      "pct": -0.42,
+      "turnover": 15.65
+     },
+     "ENRIN": {
+      "price": 3337.1,
+      "pct": 0.51,
+      "turnover": 5.42
+     },
+     "MAZDOCK": {
+      "price": 1855.5,
+      "pct": -0.95,
+      "turnover": 20.05
+     },
+     "GODREJPROP": {
+      "price": 1764.8,
+      "pct": -0.99,
+      "turnover": 11.7
+     },
+     "MOTILALOFS": {
+      "price": 1297.9,
+      "pct": 0.66,
+      "turnover": 17.46
+     },
+     "MUTHOOTFIN": {
+      "price": 2450.9,
+      "pct": -0.85,
+      "turnover": 9.76
+     },
+     "JIOFIN": {
+      "price": 203.62,
+      "pct": -0.09,
+      "turnover": 23.93
+     },
+     "NBCC": {
+      "price": 71.25,
+      "pct": 0.32,
+      "turnover": 8.94
+     },
+     "HDFCBANK": {
+      "price": 862.3,
+      "pct": 0.55,
+      "turnover": 260.36
+     },
+     "NHPC": {
+      "price": 76.8,
+      "pct": 0.42,
+      "turnover": 3.3
+     },
+     "MANAPPURAM": {
+      "price": 249.45,
+      "pct": -2.54,
+      "turnover": 47.02
+     },
+     "OBEROIRLTY": {
+      "price": 1733.8,
+      "pct": -1.49,
+      "turnover": 3.57
+     },
+     "INFY": {
+      "price": 1086.2,
+      "pct": -0.65,
+      "turnover": 74.14
+     },
+     "PERSISTENT": {
+      "price": 6130.5,
+      "pct": 1.58,
+      "turnover": 12.65
+     },
+     "PFC": {
+      "price": 309.05,
+      "pct": 0.08,
+      "turnover": 8.67
+     },
+     "MOTHERSON": {
+      "price": 169.16,
+      "pct": 1.83,
+      "turnover": 46.88
+     },
+     "PHOENIXLTD": {
+      "price": 2356.1,
+      "pct": 2.58,
+      "turnover": 24.86
+     },
+     "NAM-INDIA": {
+      "price": 972.95,
+      "pct": 0.1,
+      "turnover": 8.46
+     },
+     "PIDILITIND": {
+      "price": 1597.5,
+      "pct": 0.14,
+      "turnover": 10.0
+     },
+     "KARURVYSYA": {
+      "price": 312.2,
+      "pct": 1.23,
+      "turnover": 5.64
+     },
+     "KFINTECH": {
+      "price": 983.4,
+      "pct": 1.98,
+      "turnover": 11.55
+     },
+     "OIL": {
+      "price": 421.0,
+      "pct": 0.17,
+      "turnover": 2.55
+     },
+     "LTM": {
+      "price": 4116.3,
+      "pct": 0.08,
+      "turnover": 9.11
+     },
+     "POWERGRID": {
+      "price": 267.7,
+      "pct": -0.74,
+      "turnover": 22.91
+     },
+     "RBLBANK": {
+      "price": 413.85,
+      "pct": -0.4,
+      "turnover": 14.12
+     },
+     "RELIANCE": {
+      "price": 1226.5,
+      "pct": -0.32,
+      "turnover": 132.43
+     },
+     "MPHASIS": {
+      "price": 2273.0,
+      "pct": 0.44,
+      "turnover": 6.04
+     },
+     "SUZLON": {
+      "price": 31.75,
+      "pct": -1.4,
+      "turnover": 36.71
+     },
+     "SAGILITY": {
+      "price": 40.25,
+      "pct": 0.63,
+      "turnover": 16.11
+     },
+     "TIINDIA": {
+      "price": 2017.7,
+      "pct": -0.38,
+      "turnover": 7.31
+     },
+     "UJJIVANSFB": {
+      "price": 52.84,
+      "pct": -0.17,
+      "turnover": 6.06
+     },
+     "POWERINDIA": {
+      "price": 31175.0,
+      "pct": 1.55,
+      "turnover": 41.35
+     },
+     "ULTRACEMCO": {
+      "price": 11773.0,
+      "pct": -0.2,
+      "turnover": 14.75
+     },
+     "UNIONBANK": {
+      "price": 196.49,
+      "pct": -0.21,
+      "turnover": 17.46
+     },
+     "VBL": {
+      "price": 418.3,
+      "pct": -1.05,
+      "turnover": 9.41
+     },
+     "SYRMA": {
+      "price": 1635.4,
+      "pct": 0.71,
+      "turnover": 27.77
+     },
+     "TECHM": {
+      "price": 901.1,
+      "pct": -0.34,
+      "turnover": 30.0
+     },
+     "FORCEMOT": {
+      "price": 26720.0,
+      "pct": 0.36,
+      "turnover": 40.34
+     },
+     "GAIL": {
+      "price": 180.08,
+      "pct": -0.59,
+      "turnover": 5.72
+     },
+     "HINDPETRO": {
+      "price": 394.15,
+      "pct": 0.24,
+      "turnover": 12.69
+     },
+     "DATAPATTNS": {
+      "price": 5166.4,
+      "pct": -0.49,
+      "turnover": 64.91
+     },
+     "PETRONET": {
+      "price": 338.8,
+      "pct": -1.74,
+      "turnover": 10.73
+     },
+     "SRF": {
+      "price": 2455.5,
+      "pct": 1.01,
+      "turnover": 4.97
+     },
+     "BPCL": {
+      "price": 291.85,
+      "pct": 0.02,
+      "turnover": 16.2
+     },
+     "POLYCAB": {
+      "price": 7101.5,
+      "pct": 0.23,
+      "turnover": 54.13
+     },
+     "SIEMENS": {
+      "price": 3786.5,
+      "pct": 0.08,
+      "turnover": 8.8
+     },
+     "MFSL": {
+      "price": 1428.1,
+      "pct": 1.84,
+      "turnover": 16.48
+     },
+     "COALINDIA": {
+      "price": 382.35,
+      "pct": -0.62,
+      "turnover": 24.86
+     },
+     "TMPV": {
+      "price": 250.2,
+      "pct": 0.24,
+      "turnover": 25.93
+     },
+     "IDEA": {
+      "price": 10.73,
+      "pct": -0.09,
+      "turnover": 55.15
+     },
+     "YESBANK": {
+      "price": 21.07,
+      "pct": -0.61,
+      "turnover": 143.01
+     }
+    },
+    "sector_members": {
+     "METAL": [
+      "ADANIENT",
+      "APLAPOLLO",
+      "COALINDIA",
+      "HINDALCO",
+      "HINDZINC",
+      "JINDALSTEL",
+      "JSWSTEEL",
+      "NATIONALUM",
+      "NMDC",
+      "SAIL",
+      "TATASTEEL",
+      "VEDL"
+     ],
+     "ENERGY": [
+      "ADANIENT",
+      "ADANIPOWER",
+      "BPCL",
+      "COALINDIA",
+      "GAIL",
+      "HINDPETRO",
+      "IOC",
+      "JSWENERGY",
+      "NTPC",
+      "OIL",
+      "ONGC",
+      "PETRONET",
+      "POWERGRID",
+      "RELIANCE",
+      "TATAPOWER"
+     ],
+     "COMMODITIES": [
+      "APLAPOLLO",
+      "GRASIM",
+      "ADANIENT",
+      "HINDZINC",
+      "IOC",
+      "ASIANPAINT",
+      "JSWSTEEL",
+      "NAVINFLUOR",
+      "AMBUJACEM",
+      "PIIND",
+      "SAIL",
+      "TATASTEEL",
+      "UPL",
+      "SHREECEM",
+      "SOLARINDS",
+      "VEDL",
+      "COROMANDEL",
+      "NATIONALUM",
+      "NMDC",
+      "ONGC",
+      "HINDALCO",
+      "JINDALSTEL",
+      "PIDILITIND",
+      "OIL",
+      "RELIANCE",
+      "ULTRACEMCO",
+      "HINDPETRO",
+      "PETRONET",
+      "BPCL",
+      "COALINDIA"
+     ],
+     "PSU BANK": [
+      "BANKBARODA",
+      "BANKINDIA",
+      "CANBK",
+      "INDIANB",
+      "MAHABANK",
+      "PNB",
+      "SBIN",
+      "UNIONBANK"
+     ],
+     "BANKNIFTY": [
+      "HDFCBANK",
+      "ICICIBANK",
+      "SBIN",
+      "AXISBANK",
+      "KOTAKBANK",
+      "INDUSINDBK",
+      "BANKBARODA",
+      "PNB",
+      "CANBK",
+      "FEDERALBNK",
+      "IDFCFIRSTB",
+      "AUBANK",
+      "BANDHANBNK",
+      "RBLBANK"
+     ],
+     "FINNIFTY": [
+      "AXISBANK",
+      "BAJAJFINSV",
+      "BAJFINANCE",
+      "BSE",
+      "CHOLAFIN",
+      "HDFCBANK",
+      "HDFCLIFE",
+      "ICICIBANK",
+      "IRFC",
+      "JIOFIN",
+      "KOTAKBANK",
+      "LICHSGFIN",
+      "LTF",
+      "MUTHOOTFIN",
+      "PFC",
+      "RECLTD",
+      "SBILIFE",
+      "SBIN",
+      "SHRIRAMFIN"
+     ],
+     "REALTY": [
+      "DLF",
+      "GODREJPROP",
+      "LODHA",
+      "OBEROIRLTY",
+      "PHOENIXLTD",
+      "PRESTIGE"
+     ],
+     "MIDCAP SELECT": [
+      "360ONE",
+      "AMBER",
+      "ANANDRATHI",
+      "APLAPOLLO",
+      "ASHOKLEY",
+      "ASTRAL",
+      "AUBANK",
+      "ADANIPOWER",
+      "ALKEM",
+      "BANDHANBNK",
+      "BANKINDIA",
+      "BHEL",
+      "BIOCON",
+      "ACUTAAS",
+      "BLUESTARCO",
+      "BOSCHLTD",
+      "CDSL",
+      "CHOLAFIN",
+      "BDL",
+      "BHARATFORG",
+      "APARINDS",
+      "ABCAPITAL",
+      "CROMPTON",
+      "COCHINSHIP",
+      "CUB",
+      "COLPAL",
+      "DELHIVERY",
+      "DIVISLAB",
+      "DIXON",
+      "ADANIGREEN",
+      "DLF",
+      "FORTIS",
+      "ABB",
+      "GLENMARK",
+      "GMRAIRPORT",
+      "GVT&D",
+      "HAVELLS",
+      "HDFCAMC",
+      "HEROMOTOCO",
+      "HAL",
+      "HINDZINC",
+      "ANGELONE",
+      "IDFCFIRSTB",
+      "BRITANNIA",
+      "INDUSINDBK",
+      "ADANIENSOL",
+      "HYUNDAI",
+      "ICICIGI",
+      "JSWENERGY",
+      "KALYANKJIL",
+      "KAYNES",
+      "LAURUSLABS",
+      "INOXWIND",
+      "LTF",
+      "LUPIN",
+      "DABUR",
+      "IOC",
+      "JUBLFOOD",
+      "NAVINFLUOR",
+      "ATHERENERG",
+      "DMART",
+      "LICHSGFIN",
+      "PAGEIND",
+      "PATANJALI",
+      "MANKIND",
+      "PAYTM",
+      "PGEL",
+      "AUROPHARMA",
+      "AMBUJACEM",
+      "MCX",
+      "PIIND",
+      "PNBHOUSING",
+      "PREMIERENE",
+      "GODREJCP",
+      "NAUKRI",
+      "RVNL",
+      "SAIL",
+      "BANKBARODA",
+      "SONACOMS",
+      "NYKAA",
+      "SUPREMEIND",
+      "SWIGGY",
+      "TATAELXSI",
+      "PNB",
+      "POLICYBZR",
+      "TVSMOTOR",
+      "PRESTIGE",
+      "RECLTD",
+      "UNOMINDA",
+      "UPL",
+      "SBICARD",
+      "SHREECEM",
+      "SOLARINDS",
+      "VEDL",
+      "VOLTAS",
+      "ICICILIFE",
+      "ZYDUSLIFE",
+      "TORNTPHARM",
+      "KEI",
+      "CAMS",
+      "VMM",
+      "CANBK",
+      "WAAREEENER",
+      "WIPRO",
+      "CGPOWER",
+      "COROMANDEL",
+      "CUMMINSIND",
+      "MARICO",
+      "NATIONALUM",
+      "COFORGE",
+      "FEDERALBNK",
+      "CONCOR",
+      "NMDC",
+      "OFSS",
+      "GODFRYPHLP",
+      "RADICO",
+      "INDHOTEL",
+      "TATAPOWER",
+      "INDIANB",
+      "INDUSTOWER",
+      "IRFC",
+      "JINDALSTEL",
+      "UNITDSPR",
+      "KPITTECH",
+      "LICI",
+      "LODHA",
+      "MAHABANK",
+      "ENRIN",
+      "MAZDOCK",
+      "GODREJPROP",
+      "MOTILALOFS",
+      "MUTHOOTFIN",
+      "NBCC",
+      "NHPC",
+      "MANAPPURAM",
+      "OBEROIRLTY",
+      "PERSISTENT",
+      "PFC",
+      "MOTHERSON",
+      "PHOENIXLTD",
+      "NAM-INDIA",
+      "PIDILITIND",
+      "KARURVYSYA",
+      "KFINTECH",
+      "OIL",
+      "LTM",
+      "RBLBANK",
+      "MPHASIS",
+      "SUZLON",
+      "SAGILITY",
+      "TIINDIA",
+      "UJJIVANSFB",
+      "POWERINDIA",
+      "UNIONBANK",
+      "VBL",
+      "SYRMA",
+      "FORCEMOT",
+      "GAIL",
+      "HINDPETRO",
+      "DATAPATTNS",
+      "PETRONET",
+      "SRF",
+      "BPCL",
+      "POLYCAB",
+      "SIEMENS",
+      "MFSL",
+      "IDEA",
+      "YESBANK"
+     ],
+     "PHARMA": [
+      "ALKEM",
+      "AUROPHARMA",
+      "BIOCON",
+      "CIPLA",
+      "DIVISLAB",
+      "DRREDDY",
+      "GLENMARK",
+      "LAURUSLABS",
+      "LUPIN",
+      "MANKIND",
+      "SUNPHARMA",
+      "TORNTPHARM",
+      "ZYDUSLIFE"
+     ],
+     "CONSUMER DURABLES": [
+      "AMBER",
+      "BLUESTARCO",
+      "CROMPTON",
+      "DIXON",
+      "HAVELLS",
+      "KALYANKJIL",
+      "PAGEIND",
+      "TITAN",
+      "VOLTAS"
+     ],
+     "NIFTY IT": [
+      "COFORGE",
+      "HCLTECH",
+      "INFY",
+      "KPITTECH",
+      "LTM",
+      "MPHASIS",
+      "OFSS",
+      "PERSISTENT",
+      "TATAELXSI",
+      "TCS",
+      "TECHM",
+      "WIPRO"
+     ],
+     "AUTO": [
+      "ASHOKLEY",
+      "BAJAJ-AUTO",
+      "BOSCHLTD",
+      "EICHERMOT",
+      "FORCEMOT",
+      "HEROMOTOCO",
+      "HYUNDAI",
+      "M&M",
+      "MARUTI",
+      "MOTHERSON",
+      "SONACOMS",
+      "TMPV",
+      "TVSMOTOR",
+      "UNOMINDA"
+     ],
+     "MEDIA": [
+      "BHARTIARTL",
+      "IDEA",
+      "INDUSTOWER",
+      "NAUKRI"
+     ],
+     "FMCG": [
+      "COLPAL",
+      "BRITANNIA",
+      "DABUR",
+      "DMART",
+      "PATANJALI",
+      "GODREJCP",
+      "HINDUNILVR",
+      "ITC",
+      "MARICO",
+      "NESTLEIND",
+      "GODFRYPHLP",
+      "RADICO",
+      "TATACONSUM",
+      "UNITDSPR",
+      "VBL"
+     ]
+    }
+   },
+   "rj": {
+    "picks": [
+     {
+      "symbol": "CUMMINSIND",
+      "entry": 4372.6,
+      "passed": 12,
+      "move_pct": 0.59,
+      "sl": 4302.5,
+      "t1": 4512.8,
+      "oi": "pass",
+      "oi_chg_pct": 1.07,
+      "event": "no",
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "SONACOMS",
+      "entry": 1011.2,
+      "passed": 10,
+      "move_pct": 0.62,
+      "sl": 993.6,
+      "t1": 1046.4,
+      "failed": [
+       "volume 2x",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.72,
+      "event": "no"
+     },
+     {
+      "symbol": "MOTHERSON",
+      "entry": 169.16,
+      "passed": 11,
+      "move_pct": 1.83,
+      "sl": 165.54,
+      "t1": 176.4,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.99,
+      "event": "no"
+     },
+     {
+      "symbol": "DIVISLAB",
+      "entry": 13106.0,
+      "passed": 10,
+      "move_pct": 1.17,
+      "sl": 12974.0,
+      "t1": 13370.0,
+      "failed": [
+       "opening range",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.78,
+      "event": "no"
+     }
+    ],
+    "no_pick": false
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "TVSMOTOR",
+      "entry": 4342.8,
+      "passed": 10,
+      "move_pct": 2.42,
+      "sl": 4234.0,
+      "t1": 4560.4,
+      "failed": [
+       "sector strength 1%",
+       "RSI limit"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 6.52,
+      "event": "no"
+     },
+     {
+      "symbol": "MOTHERSON",
+      "entry": 169.16,
+      "passed": 11,
+      "move_pct": 1.83,
+      "sl": 165.54,
+      "t1": 176.4,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.99,
+      "event": "no"
+     },
+     {
+      "symbol": "SONACOMS",
+      "entry": 1011.2,
+      "passed": 9,
+      "move_pct": 0.62,
+      "sl": 993.6,
+      "t1": 1046.4,
+      "failed": [
+       "VWAP distance 0.5%",
+       "sector strength 1%",
+       "OI buildup"
+      ],
+      "oi": "fail",
+      "oi_chg_pct": -0.72,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "MOTHERSON",
+      "entry": 169.16,
+      "passed": 11,
+      "move_pct": 1.83,
+      "sl": 165.54,
+      "t1": 176.4,
+      "failed": [
+       "sector strength 1%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.99,
+      "event": "no"
+     },
+     {
+      "symbol": "TVSMOTOR",
+      "entry": 4342.8,
+      "passed": 10,
+      "move_pct": 2.42,
+      "sl": 4234.0,
+      "t1": 4560.4,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%",
+       "RSI limit"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 6.52,
+      "event": "no"
+     },
+     {
+      "symbol": "CUMMINSIND",
+      "entry": 4372.6,
+      "passed": 11,
+      "move_pct": 0.59,
+      "sl": 4302.5,
+      "t1": 4512.8,
+      "failed": [
+       "move band 0.8-2.0%",
+       "sector strength 1%",
+       "efficiency ratio 0.5+"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.07,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [
+     {
+      "symbol": "TATACONSUM",
+      "side": "SHORT",
+      "entry": 1077.6,
+      "passed": 12,
+      "move_pct": -4.2,
+      "sl": 1088.6,
+      "t1": 1055.6,
+      "return_pct": null
+     }
+    ],
+    "near": [
+     {
+      "symbol": "INOXWIND",
+      "side": "SHORT",
+      "entry": 51.58,
+      "passed": 11,
+      "move_pct": -4.3,
+      "sl": 53.84,
+      "t1": 47.06,
+      "failed": [
+       "volume 3x"
+      ]
+     },
+     {
+      "symbol": "UNOMINDA",
+      "side": "LONG",
+      "entry": 1411.4,
+      "passed": 11,
+      "move_pct": 5.72,
+      "sl": 1386.9,
+      "t1": 1460.4,
+      "failed": [
+       "EMA20 distance 3%"
+      ]
+     },
+     {
+      "symbol": "DIVISLAB",
+      "side": "LONG",
+      "entry": 13106.0,
+      "passed": 10,
+      "move_pct": 1.17,
+      "sl": 12974.0,
+      "t1": 13370.0,
+      "failed": [
+       "EMA20 distance 3%",
+       "move 3%"
+      ]
+     }
+    ],
+    "no_pick": false
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "MOTHERSON",
+      "side": "LONG",
+      "entry": 169.45,
+      "move_pct": 1.83,
+      "passed": 11,
+      "of": 13,
+      "sl": 166.25,
+      "t1": 175.85,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.99,
+      "event": "no"
+     },
+     {
+      "symbol": "UNOMINDA",
+      "side": "LONG",
+      "entry": 1411.55,
+      "move_pct": 5.72,
+      "passed": 10,
+      "of": 13,
+      "sl": 1387.35,
+      "t1": 1459.95,
+      "failed": [
+       "gap under 3%",
+       "move under 2.5%",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.21,
+      "event": "no"
+     },
+     {
+      "symbol": "DRREDDY",
+      "side": "LONG",
+      "entry": 1362.75,
+      "move_pct": 2.44,
+      "passed": 10,
+      "of": 13,
+      "sl": 1353.85,
+      "t1": 1380.55,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "PWH breakout (15m close)",
+       "opening range"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 2.23,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "BULLISH",
+    "market_score": 2
+   }
+  },
+  {
    "date": "2026-12-28",
    "source": "live",
    "side": "SHORT",
@@ -9763,7 +11594,7 @@
  ],
  "scoreboard": {
   "og": {
-   "days": 12,
+   "days": 13,
    "picks": 1,
    "scored": 1,
    "positive": 1,
@@ -9771,15 +11602,15 @@
    "avg_return": 0.41
   },
   "rj": {
-   "days": 36,
-   "picks": 20,
+   "days": 37,
+   "picks": 21,
    "scored": 20,
    "positive": 11,
    "pct_positive": 55.0,
    "avg_return": 0.23
   },
   "claude": {
-   "days": 36,
+   "days": 37,
    "picks": 30,
    "scored": 30,
    "positive": 21,
@@ -9787,7 +11618,7 @@
    "avg_return": 0.83
   },
   "trend": {
-   "days": 36,
+   "days": 37,
    "picks": 14,
    "scored": 14,
    "positive": 9,
@@ -9795,15 +11626,15 @@
    "avg_return": 0.91
   },
   "strict": {
-   "days": 24,
-   "picks": 30,
+   "days": 25,
+   "picks": 31,
    "scored": 30,
    "positive": 12,
    "pct_positive": 40.0,
    "avg_return": -0.22
   }
  },
- "updated_at": "2026-12-28T19:13:26+05:30",
+ "updated_at": "2026-12-29T09:51:31+05:30",
  "sector_map": {
   "360ONE": "Financial Services",
   "ABB": "Industrials",

@@ -1,6 +1,64 @@
 {
  "days": [
   {
+   "date": "2026-12-29",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "IREDA",
+     "move_pct": 4.21,
+     "gap_pct": 0.48,
+     "below_high_pct": 0.79,
+     "rel_vol": 5.8,
+     "price": 118.9
+    },
+    {
+     "symbol": "BOSCHLTD",
+     "move_pct": 3.08,
+     "gap_pct": -0.18,
+     "below_high_pct": 0.35,
+     "rel_vol": 4.9,
+     "price": 2845.0
+    },
+    {
+     "symbol": "MOTHERSON",
+     "move_pct": 2.33,
+     "gap_pct": 0.11,
+     "below_high_pct": 0.24,
+     "rel_vol": 1.4,
+     "price": 169.2
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "INOXWIND",
+     "move_pct": -4.64,
+     "gap_pct": -0.5,
+     "below_high_pct": 4.42,
+     "rel_vol": 3.5,
+     "price": 51.56
+    },
+    {
+     "symbol": "TATACONSUM",
+     "move_pct": -3.78,
+     "gap_pct": -3.32,
+     "below_high_pct": 1.02,
+     "rel_vol": 10.4,
+     "price": 1077.6
+    },
+    {
+     "symbol": "MANAPPURAM",
+     "move_pct": -2.56,
+     "gap_pct": -0.39,
+     "below_high_pct": 2.91,
+     "rel_vol": 1.9,
+     "price": 249.45
+    }
+   ],
+   "continuing": [],
+   "fading": []
+  },
+  {
    "date": "2026-12-28",
    "coverage": "218/218",
    "gainers": [
@@ -1178,90 +1236,6 @@
      "below_high_pct": 1.4,
      "rel_vol": 4.6,
      "price": 180.92
-    }
-   ]
-  },
-  {
-   "date": "2026-12-07",
-   "coverage": "218/218",
-   "gainers": [
-    {
-     "symbol": "KPITTECH",
-     "move_pct": 6.66,
-     "gap_pct": -0.01,
-     "below_high_pct": 0.56,
-     "rel_vol": 13.0,
-     "price": 545.45
-    },
-    {
-     "symbol": "LTM",
-     "move_pct": 6.34,
-     "gap_pct": 0.78,
-     "below_high_pct": 0.15,
-     "rel_vol": 8.7,
-     "price": 4531.0
-    },
-    {
-     "symbol": "TATAELXSI",
-     "move_pct": 6.01,
-     "gap_pct": 0.42,
-     "below_high_pct": 0.34,
-     "rel_vol": 11.8,
-     "price": 4038.8
-    }
-   ],
-   "losers": [
-    {
-     "symbol": "LODHA",
-     "move_pct": -3.1,
-     "gap_pct": -1.92,
-     "below_high_pct": 1.28,
-     "rel_vol": 0.7,
-     "price": 1205.4
-    },
-    {
-     "symbol": "PRESTIGE",
-     "move_pct": -2.21,
-     "gap_pct": -0.05,
-     "below_high_pct": 2.21,
-     "rel_vol": 0.5,
-     "price": 1770.0
-    },
-    {
-     "symbol": "ANGELONE",
-     "move_pct": -2.16,
-     "gap_pct": 1.5,
-     "below_high_pct": 3.74,
-     "rel_vol": 0.6,
-     "price": 381.05
-    }
-   ],
-   "continuing": [
-    {
-     "symbol": "COFORGE",
-     "move_pct": 3.91,
-     "gap_pct": 1.33,
-     "below_high_pct": 0.06,
-     "rel_vol": 2.1,
-     "price": 2205.0
-    },
-    {
-     "symbol": "INFY",
-     "move_pct": 3.64,
-     "gap_pct": 1.43,
-     "below_high_pct": 0.05,
-     "rel_vol": 2.5,
-     "price": 1213.9
-    }
-   ],
-   "fading": [
-    {
-     "symbol": "CUB",
-     "move_pct": 2.92,
-     "gap_pct": 0.89,
-     "below_high_pct": 1.29,
-     "rel_vol": 2.8,
-     "price": 218.7
     }
    ]
   }
