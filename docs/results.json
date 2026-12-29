@@ -1561,7 +1561,8 @@
       "oi": "pass",
       "oi_chg_pct": 1.07,
       "event": "no",
-      "return_pct": null
+      "return_pct": -0.97,
+      "close": 4330.4
      }
     ],
     "near": [
@@ -1725,7 +1726,8 @@
       "move_pct": -4.2,
       "sl": 1088.6,
       "t1": 1055.6,
-      "return_pct": null
+      "return_pct": -1.69,
+      "close": 1095.8
      }
     ],
     "near": [
@@ -11604,10 +11606,10 @@
   "rj": {
    "days": 37,
    "picks": 21,
-   "scored": 20,
+   "scored": 21,
    "positive": 11,
-   "pct_positive": 55.0,
-   "avg_return": 0.23
+   "pct_positive": 52.4,
+   "avg_return": 0.18
   },
   "claude": {
    "days": 37,
@@ -11628,13 +11630,13 @@
   "strict": {
    "days": 25,
    "picks": 31,
-   "scored": 30,
+   "scored": 31,
    "positive": 12,
-   "pct_positive": 40.0,
-   "avg_return": -0.22
+   "pct_positive": 38.7,
+   "avg_return": -0.27
   }
  },
- "updated_at": "2026-12-29T09:51:31+05:30",
+ "updated_at": "2026-12-29T17:59:08+05:30",
  "sector_map": {
   "360ONE": "Financial Services",
   "ABB": "Industrials",
