@@ -1597,7 +1597,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.56,
       "event": "no",
-      "return_pct": null
+      "return_pct": 0.17,
+      "close": 1115.4
      },
      {
       "symbol": "HINDPETRO",
@@ -1609,7 +1610,8 @@
       "oi": "pass",
       "oi_chg_pct": 0.09,
       "event": "no",
-      "return_pct": null
+      "return_pct": -1.56,
+      "close": 394.95
      }
     ],
     "near": [
@@ -1770,7 +1772,8 @@
       "move_pct": -6.53,
       "sl": 2578.4,
       "t1": 2091.2,
-      "return_pct": null
+      "return_pct": 3.64,
+      "close": 2328.0
      }
     ],
     "near": [
@@ -13481,10 +13484,10 @@
   "rj": {
    "days": 38,
    "picks": 23,
-   "scored": 21,
-   "positive": 11,
-   "pct_positive": 52.4,
-   "avg_return": 0.18
+   "scored": 23,
+   "positive": 12,
+   "pct_positive": 52.2,
+   "avg_return": 0.1
   },
   "claude": {
    "days": 38,
@@ -13505,13 +13508,13 @@
   "strict": {
    "days": 26,
    "picks": 32,
-   "scored": 31,
-   "positive": 12,
-   "pct_positive": 38.7,
-   "avg_return": -0.27
+   "scored": 32,
+   "positive": 13,
+   "pct_positive": 40.6,
+   "avg_return": -0.15
   }
  },
- "updated_at": "2026-12-30T09:51:44+05:30",
+ "updated_at": "2026-12-30T17:21:21+05:30",
  "sector_map": {
   "360ONE": "Financial Services",
   "ABB": "Industrials",
