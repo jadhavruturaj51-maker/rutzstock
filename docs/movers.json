@@ -1,6 +1,97 @@
 {
  "days": [
   {
+   "date": "2026-12-31",
+   "coverage": "218/218",
+   "gainers": [
+    {
+     "symbol": "POLYCAB",
+     "move_pct": 7.39,
+     "gap_pct": 3.75,
+     "below_high_pct": 0.34,
+     "rel_vol": 35.5,
+     "price": 7410.0
+    },
+    {
+     "symbol": "KEI",
+     "move_pct": 6.58,
+     "gap_pct": 3.59,
+     "below_high_pct": 0.43,
+     "rel_vol": 11.3,
+     "price": 3737.9
+    },
+    {
+     "symbol": "NATIONALUM",
+     "move_pct": 4.76,
+     "gap_pct": 1.03,
+     "below_high_pct": 0.16,
+     "rel_vol": 9.5,
+     "price": 289.4
+    }
+   ],
+   "losers": [
+    {
+     "symbol": "KALYANKJIL",
+     "move_pct": -4.97,
+     "gap_pct": -0.68,
+     "below_high_pct": 5.75,
+     "rel_vol": 3.3,
+     "price": 686.1
+    },
+    {
+     "symbol": "PGEL",
+     "move_pct": -4.65,
+     "gap_pct": -1.2,
+     "below_high_pct": 3.62,
+     "rel_vol": 2.1,
+     "price": 502.95
+    },
+    {
+     "symbol": "VOLTAS",
+     "move_pct": -4.33,
+     "gap_pct": -3.97,
+     "below_high_pct": 0.37,
+     "rel_vol": 4.3,
+     "price": 1069.2
+    }
+   ],
+   "continuing": [
+    {
+     "symbol": "NATIONALUM",
+     "move_pct": 4.76,
+     "gap_pct": 1.03,
+     "below_high_pct": 0.16,
+     "rel_vol": 9.5,
+     "price": 289.4
+    },
+    {
+     "symbol": "VEDL",
+     "move_pct": 4.33,
+     "gap_pct": 1.16,
+     "below_high_pct": 0.12,
+     "rel_vol": 7.7,
+     "price": 228.49
+    },
+    {
+     "symbol": "HINDZINC",
+     "move_pct": 3.45,
+     "gap_pct": 1.98,
+     "below_high_pct": 0.1,
+     "rel_vol": 2.8,
+     "price": 534.85
+    },
+    {
+     "symbol": "HINDALCO",
+     "move_pct": 3.38,
+     "gap_pct": 1.52,
+     "below_high_pct": 0.27,
+     "rel_vol": 5.2,
+     "price": 916.5
+    }
+   ],
+   "fading": []
+  },
+  {
    "date": "2026-12-30",
    "coverage": "218/218",
    "gainers": [
@@ -1144,82 +1235,6 @@
      "below_high_pct": 2.21,
      "rel_vol": 4.5,
      "price": 1702.4
-    }
-   ]
-  },
-  {
-   "date": "2026-12-09",
-   "coverage": "218/218",
-   "gainers": [
-    {
-     "symbol": "SWIGGY",
-     "move_pct": 5.82,
-     "gap_pct": -2.56,
-     "below_high_pct": 0.21,
-     "rel_vol": 8.9,
-     "price": 185.07
-    },
-    {
-     "symbol": "ETERNAL",
-     "move_pct": 4.77,
-     "gap_pct": 1.04,
-     "below_high_pct": 0.19,
-     "rel_vol": 4.5,
-     "price": 396.25
-    },
-    {
-     "symbol": "MOTILALOFS",
-     "move_pct": 3.56,
-     "gap_pct": 0.25,
-     "below_high_pct": 1.11,
-     "rel_vol": 3.5,
-     "price": 1265.5
-    }
-   ],
-   "losers": [
-    {
-     "symbol": "PIIND",
-     "move_pct": -2.49,
-     "gap_pct": -0.69,
-     "below_high_pct": 1.85,
-     "rel_vol": 2.6,
-     "price": 1615.7
-    },
-    {
-     "symbol": "PAYTM",
-     "move_pct": -2.31,
-     "gap_pct": -2.21,
-     "below_high_pct": 0.75,
-     "rel_vol": 1.8,
-     "price": 1711.0
-    },
-    {
-     "symbol": "FORCEMOT",
-     "move_pct": -2.27,
-     "gap_pct": -0.29,
-     "below_high_pct": 2.62,
-     "rel_vol": 0.8,
-     "price": 23660.0
-    }
-   ],
-   "continuing": [
-    {
-     "symbol": "ETERNAL",
-     "move_pct": 4.77,
-     "gap_pct": 1.04,
-     "below_high_pct": 0.19,
-     "rel_vol": 4.5,
-     "price": 396.25
-    }
-   ],
-   "fading": [
-    {
-     "symbol": "MOTILALOFS",
-     "move_pct": 3.56,
-     "gap_pct": 0.25,
-     "below_high_pct": 1.11,
-     "rel_vol": 3.5,
-     "price": 1265.5
     }
    ]
   }
