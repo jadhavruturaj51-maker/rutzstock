@@ -61,7 +61,8 @@
       "t1": 1225.4,
       "oi": "na",
       "event": "no",
-      "return_pct": null
+      "return_pct": -0.67,
+      "close": 1296.0
      }
     ],
     "near": [
@@ -119,7 +120,8 @@
       "t1": 1225.4,
       "oi": "na",
       "event": "no",
-      "return_pct": null
+      "return_pct": -0.67,
+      "close": 1296.0
      }
     ],
     "near": [
@@ -177,7 +179,8 @@
       "move_pct": 8.21,
       "sl": 3576.7,
       "t1": 4060.3,
-      "return_pct": null
+      "return_pct": -0.53,
+      "close": 3718.0
      },
      {
       "symbol": "POLYCAB",
@@ -187,7 +190,8 @@
       "move_pct": 9.79,
       "sl": 7150.0,
       "t1": 7930.0,
-      "return_pct": null
+      "return_pct": -1.48,
+      "close": 7300.0
      },
      {
       "symbol": "VOLTAS",
@@ -197,7 +201,8 @@
       "move_pct": -3.66,
       "sl": 1073.2,
       "t1": 1061.2,
-      "return_pct": null
+      "return_pct": -0.49,
+      "close": 1074.4
      }
     ],
     "near": [
@@ -13790,29 +13795,29 @@
   "claude": {
    "days": 39,
    "picks": 31,
-   "scored": 30,
+   "scored": 31,
    "positive": 21,
-   "pct_positive": 70.0,
-   "avg_return": 0.83
+   "pct_positive": 67.7,
+   "avg_return": 0.78
   },
   "trend": {
    "days": 39,
    "picks": 15,
-   "scored": 14,
+   "scored": 15,
    "positive": 9,
-   "pct_positive": 64.3,
-   "avg_return": 0.91
+   "pct_positive": 60.0,
+   "avg_return": 0.81
   },
   "strict": {
    "days": 27,
    "picks": 35,
-   "scored": 32,
+   "scored": 35,
    "positive": 13,
-   "pct_positive": 40.6,
-   "avg_return": -0.15
+   "pct_positive": 37.1,
+   "avg_return": -0.21
   }
  },
- "updated_at": "2026-12-31T09:51:04+05:30",
+ "updated_at": "2026-12-31T17:47:31+05:30",
  "sector_map": {
   "360ONE": "Financial Services",
   "ABB": "Industrials",
