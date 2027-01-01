@@ -1,6 +1,265 @@
 {
  "days": [
   {
+   "date": "2027-01-01",
+   "source": "live",
+   "side": "SHORT",
+   "nifty_move_pct": -0.34,
+   "rj": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "BPCL",
+      "entry": 290.55,
+      "passed": 11,
+      "move_pct": -1.84,
+      "sl": 292.75,
+      "t1": 286.15,
+      "failed": [
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.3,
+      "event": "no"
+     },
+     {
+      "symbol": "DELHIVERY",
+      "entry": 450.65,
+      "passed": 11,
+      "move_pct": -2.88,
+      "sl": 461.7,
+      "t1": 428.55,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.16,
+      "event": "no"
+     },
+     {
+      "symbol": "IOC",
+      "entry": 144.01,
+      "passed": 10,
+      "move_pct": -2.23,
+      "sl": 145.78,
+      "t1": 140.47,
+      "failed": [
+       "previous week low",
+       "volume 2x"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.19,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "claude": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "IOC",
+      "entry": 144.01,
+      "passed": 11,
+      "move_pct": -2.23,
+      "sl": 145.78,
+      "t1": 140.47,
+      "failed": [
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.19,
+      "event": "no"
+     },
+     {
+      "symbol": "BPCL",
+      "entry": 290.55,
+      "passed": 10,
+      "move_pct": -1.84,
+      "sl": 292.75,
+      "t1": 286.15,
+      "failed": [
+       "volume 1x",
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.3,
+      "event": "no"
+     },
+     {
+      "symbol": "PETRONET",
+      "entry": 327.2,
+      "passed": 11,
+      "move_pct": -2.89,
+      "sl": 332.1,
+      "t1": 317.4,
+      "failed": [
+       "move under 2.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.27,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "trend": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "PETRONET",
+      "entry": 327.2,
+      "passed": 11,
+      "move_pct": -2.89,
+      "sl": 332.1,
+      "t1": 317.4,
+      "failed": [
+       "move band 0.8-2.0%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.27,
+      "event": "no"
+     },
+     {
+      "symbol": "BPCL",
+      "entry": 290.55,
+      "passed": 10,
+      "move_pct": -1.84,
+      "sl": 292.75,
+      "t1": 286.15,
+      "failed": [
+       "volume 1x",
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.3,
+      "event": "no"
+     },
+     {
+      "symbol": "IOC",
+      "entry": 144.01,
+      "passed": 11,
+      "move_pct": -2.23,
+      "sl": 145.78,
+      "t1": 140.47,
+      "failed": [
+       "move band 0.8-2.0%",
+       "VWAP distance 0.5%"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.19,
+      "event": "no"
+     }
+    ],
+    "no_pick": true
+   },
+   "strict": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "MCX",
+      "side": "LONG",
+      "entry": 4044.2,
+      "passed": 10,
+      "move_pct": 3.47,
+      "sl": 3875.7,
+      "t1": 4381.2,
+      "failed": [
+       "wick cross",
+       "gap"
+      ]
+     },
+     {
+      "symbol": "FORCEMOT",
+      "side": "LONG",
+      "entry": 27835.0,
+      "passed": 10,
+      "move_pct": 2.33,
+      "sl": 27315.0,
+      "t1": 28875.0,
+      "failed": [
+       "5m body",
+       "move 3%"
+      ]
+     },
+     {
+      "symbol": "DELHIVERY",
+      "side": "SHORT",
+      "entry": 450.65,
+      "passed": 10,
+      "move_pct": -2.88,
+      "sl": 461.7,
+      "t1": 428.55,
+      "failed": [
+       "EMA20 distance 3%",
+       "move 3%"
+      ]
+     }
+    ],
+    "no_pick": true
+   },
+   "og": {
+    "picks": [],
+    "near": [
+     {
+      "symbol": "DELHIVERY",
+      "side": "SHORT",
+      "entry": 447.15,
+      "move_pct": -2.88,
+      "passed": 11,
+      "of": 13,
+      "sl": 456.25,
+      "t1": 428.95,
+      "failed": [
+       "move under 2.5%",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 1.16,
+      "event": "no"
+     },
+     {
+      "symbol": "BPCL",
+      "side": "SHORT",
+      "entry": 290.15,
+      "move_pct": -1.84,
+      "passed": 11,
+      "of": 13,
+      "sl": 291.7,
+      "t1": 287.05,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.3,
+      "event": "no"
+     },
+     {
+      "symbol": "PETRONET",
+      "side": "SHORT",
+      "entry": 327.15,
+      "move_pct": -2.89,
+      "passed": 10,
+      "of": 13,
+      "sl": 331.4,
+      "t1": 318.65,
+      "failed": [
+       "volume 2x (10d & 15d)",
+       "move under 2.5%",
+       "risk:reward 1:2"
+      ],
+      "oi": "pass",
+      "oi_chg_pct": 0.27,
+      "event": "no"
+     }
+    ],
+    "no_pick": true,
+    "market_dir": "BEARISH",
+    "market_score": -2
+   }
+  },
+  {
    "date": "2026-12-31",
    "source": "live",
    "side": "SHORT",
@@ -13777,7 +14036,7 @@
  ],
  "scoreboard": {
   "og": {
-   "days": 15,
+   "days": 16,
    "picks": 1,
    "scored": 1,
    "positive": 1,
@@ -13785,7 +14044,7 @@
    "avg_return": 0.41
   },
   "rj": {
-   "days": 39,
+   "days": 40,
    "picks": 23,
    "scored": 23,
    "positive": 12,
@@ -13793,7 +14052,7 @@
    "avg_return": 0.1
   },
   "claude": {
-   "days": 39,
+   "days": 40,
    "picks": 31,
    "scored": 31,
    "positive": 21,
@@ -13801,7 +14060,7 @@
    "avg_return": 0.78
   },
   "trend": {
-   "days": 39,
+   "days": 40,
    "picks": 15,
    "scored": 15,
    "positive": 9,
@@ -13809,7 +14068,7 @@
    "avg_return": 0.81
   },
   "strict": {
-   "days": 27,
+   "days": 28,
    "picks": 35,
    "scored": 35,
    "positive": 13,
@@ -13817,7 +14076,7 @@
    "avg_return": -0.21
   }
  },
- "updated_at": "2026-12-31T18:15:15+05:30",
+ "updated_at": "2027-01-01T09:51:25+05:30",
  "sector_map": {
   "360ONE": "Financial Services",
   "ABB": "Industrials",
